@@ -5318,5 +5318,156 @@
         ]
       }
     }
+  },
+  {
+    "name": "gusmixer",
+    "source": "audio/gusmixer",
+    "flags": "/5r /s /of+ /ot /ol /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "a165446eca8005255d85f8cf04917a60254fb5a2a067a652bfa8b5f58ce19ac9",
+          "section": 1
+        },
+        "address": 528992,
+        "section": 1,
+        "bindings": {
+          "_mixer_mask": [
+            3,
+            2504716
+          ],
+          "_gf1_mix_control": [
+            3,
+            68380
+          ],
+          "outp_": [
+            1,
+            606751
+          ],
+          "gf1_enable_line_in_": [
+            1,
+            463456
+          ],
+          "gf1_disable_line_in_": [
+            1,
+            463496
+          ],
+          "gf1_enable_mic_in_": [
+            1,
+            463536
+          ],
+          "gf1_disable_mic_in_": [
+            1,
+            463576
+          ],
+          "gf1_enable_output_": [
+            1,
+            463616
+          ],
+          "gf1_disable_output_": [
+            1,
+            463656
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            38
+          ],
+          [
+            40,
+            38
+          ],
+          [
+            80,
+            38
+          ],
+          [
+            120,
+            38
+          ],
+          [
+            160,
+            38
+          ],
+          [
+            200,
+            38
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "a165446eca8005255d85f8cf04917a60254fb5a2a067a652bfa8b5f58ce19ac9",
+          "section": 1
+        },
+        "address": 517920,
+        "section": 1,
+        "bindings": {
+          "_mixer_mask": [
+            3,
+            3100444
+          ],
+          "_gf1_mix_control": [
+            3,
+            68540
+          ],
+          "outp_": [
+            1,
+            595679
+          ],
+          "gf1_enable_line_in_": [
+            1,
+            452384
+          ],
+          "gf1_disable_line_in_": [
+            1,
+            452424
+          ],
+          "gf1_enable_mic_in_": [
+            1,
+            452464
+          ],
+          "gf1_disable_mic_in_": [
+            1,
+            452504
+          ],
+          "gf1_enable_output_": [
+            1,
+            452544
+          ],
+          "gf1_disable_output_": [
+            1,
+            452584
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            38
+          ],
+          [
+            40,
+            38
+          ],
+          [
+            80,
+            38
+          ],
+          [
+            120,
+            38
+          ],
+          [
+            160,
+            38
+          ],
+          [
+            200,
+            38
+          ]
+        ]
+      }
+    }
   }
 ]

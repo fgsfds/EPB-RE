@@ -9,3 +9,5 @@ The EPB adaptation supplies the exact compiler intrinsic declarations instead of
 The GUS wrappers `gusuart.c` and `gusdma.c` are reconstructed directly from the pinned EPB object modules, with original runtime helpers retained. They do not import a Duke implementation. Their complete section, ABI, packed-state and implicit flag contracts are recorded in the same restoration audit.
 
 `ultracfg.c` likewise reconstructs the complete native `gf1utils.c` parser directly from pinned EPB OMF bytes. Its environment string, relocated pointer and cursor remain original objects; no upstream implementation is imported.
+
+`gusmixer.c` reconstructs the six complete native mixer controls from pinned EPB `gf1mixer.c` OMF. It retains the original shared mask, control-port object and port-output helper.
