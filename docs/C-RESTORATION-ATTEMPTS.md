@@ -41,3 +41,7 @@ Earlier probes assigning and reading an ordinary row local in different argument
 ## strcpy intrinsic
 
 `work/omf-misc/variants/copy/` retains the Watcom10.5 `/4r /s /or /bt=dos /ms /r` probe:37 versus native31 bytes. The intrinsic uses ESI/EDI and an extra saved-return sequence rather than EAX/EDX/CL. Other string intrinsics in this mode qualify. Next: ordinary unrolled C or a documented intrinsic variant preserving the native input/return lifetimes, without authored push/pop. No production registration or coverage credit.
+
+## Per-stream output formatter
+
+`work/omf-scan/variants/format/` retains three complete 144-byte C variants against native 144. Moving temporary-buffering initialization after allocation resolves the initial scheduling mismatch. The first remaining difference is +0x45: OR AL,1 and MOV EDI,1 are swapped. An explicit initialized EDI boolean identity leaves that order unchanged. Next: preserve the real flag and temporary-buffering lifetimes with the native schedule, without arbitrary clobbers or authored instructions. The separate native stream formatter initializes callback stream/count before output callbacks; no context-initialization guess is needed. This adapter remains unregistered and uncredited.

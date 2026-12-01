@@ -2434,5 +2434,161 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtsscan",
+    "name": "rtsscan",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "2de0d81f96d5e38b91f74dfb0a58338966fe9d1e743a8b2852523548f99b67e1",
+          "section": 1
+        },
+        "address": 673402,
+        "section": 1,
+        "bindings": {
+          "read_string_": [
+            1,
+            607866
+          ],
+          "unread_string_": [
+            1,
+            607907
+          ],
+          "scan_core_": [
+            1,
+            615438
+          ],
+          "scan_string_arguments_": [
+            1,
+            607911
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            117
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "2de0d81f96d5e38b91f74dfb0a58338966fe9d1e743a8b2852523548f99b67e1",
+          "section": 1
+        },
+        "address": 662330,
+        "section": 1,
+        "bindings": {
+          "read_string_": [
+            1,
+            596794
+          ],
+          "unread_string_": [
+            1,
+            596835
+          ],
+          "scan_core_": [
+            1,
+            604366
+          ],
+          "scan_string_arguments_": [
+            1,
+            596839
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            117
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtfscan",
+    "name": "rtfscan",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "9adcd2483abd7c24895a92bfa5bb76c8ca47e68cd5703003e6323ad08757d6c1",
+          "section": 1
+        },
+        "address": 667979,
+        "section": 1,
+        "bindings": {
+          "read_file_": [
+            1,
+            602443
+          ],
+          "unread_file_": [
+            1,
+            602527
+          ],
+          "scan_core_": [
+            1,
+            615438
+          ],
+          "scan_file_arguments_": [
+            1,
+            602535
+          ],
+          "read_character_": [
+            1,
+            614937
+          ],
+          "push_back_character_": [
+            1,
+            615293
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            164
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "9adcd2483abd7c24895a92bfa5bb76c8ca47e68cd5703003e6323ad08757d6c1",
+          "section": 1
+        },
+        "address": 656893,
+        "section": 1,
+        "bindings": {
+          "read_file_": [
+            1,
+            591357
+          ],
+          "unread_file_": [
+            1,
+            591441
+          ],
+          "scan_core_": [
+            1,
+            604366
+          ],
+          "scan_file_arguments_": [
+            1,
+            591449
+          ],
+          "read_character_": [
+            1,
+            603865
+          ],
+          "push_back_character_": [
+            1,
+            604221
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            164
+          ]
+        ]
+      }
+    }
   }
 ]
