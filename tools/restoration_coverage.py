@@ -10,7 +10,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 import build_epb
-from c_restoration import registrations, select_section
+from c_restoration import registrations, select_section, select_omf_section, instruction_count
+from link_omf import omf_key
 from omf_sections import read_object
 from restoration_build import ROOT, TOOLS, digest, dependencies, staged_sources, load_units
 
@@ -58,6 +59,16 @@ def has_inline(source):
     return bool(re.search(r'\b(?:__asm|_asm|asm)\b|#pragma\s+aux[^;]*=\s*(?:"|[0-9])', text, re.S))
 
 
+def omf_counts(placement, size, inline=False):
+    instructions = instruction_count(placement, size)
+    result = Counter(data_or_padding=size-instructions)
+    if inline:
+        result['inline_or_mixed_upper_bound'] = instructions
+    else:
+        result['c'] = instructions
+    return result
+
+
 def audit():
     runtime=json.loads((TOOLS/'inputs/runtime-layout.json').read_text())
     versions=json.loads((TOOLS/'inputs/versions.json').read_text())
@@ -68,12 +79,16 @@ def audit():
     with TemporaryDirectory(prefix='epb-attribution-') as directory:
         scratch=Path(directory)
         for target,version in versions.items():
-            counts=Counter(); replacements={}
+            counts=Counter(); replacements={}; omf_replacements={}; omf_c_bytes=0
             for row in rows:
                 placement=row['targets'].get(target)
                 if placement:
-                    section=select_section(placement,runtime[target])
-                    replacements[(section['source'],section['address'])]=row
+                    if 'omf' in placement:
+                        section=select_omf_section(placement,manifest['targets'][target])
+                        omf_replacements[omf_key(section)]=(row,placement)
+                    else:
+                        section=select_section(placement,runtime[target])
+                        replacements[(section['source'],section['address'])]=row
             for section in runtime[target]:
                 if section.get('object',1) not in (1,2):
                     continue
@@ -102,7 +117,16 @@ def audit():
                 if path not in modules:
                     modules[path]=read_object(path.read_bytes())[0]
                 if modules[path][row['section']]['cls']=='CODE':
-                    counts['opaque_code']+=row['size']
+                    replacement=omf_replacements.get(omf_key(row))
+                    if replacement:
+                        unit,placement=replacement
+                        sources=dependencies(ROOT/'src'/(unit['source']+'.c'),staged)
+                        inline=any(has_inline((ROOT/path).read_text()) for path in sources)
+                        attributed=omf_counts(placement,row['size'],inline)
+                        counts.update(attributed)
+                        omf_c_bytes+=attributed['c']
+                    else:
+                        counts['opaque_code']+=row['size']
                 else:
                     counts['data_or_padding']+=row['size']
             # The startup is an opaque historical object, not restored source C.
@@ -110,14 +134,14 @@ def audit():
             assembly=counts['assembly']+counts['inline_or_mixed_upper_bound']
             source_code=assembly+counts['c']
             total=source_code+counts['opaque_code']
-            results[target]=dict(counts, source_owned_instruction_bytes=source_code,
+            results[target]=dict(counts, c_from_omf=omf_c_bytes, source_owned_instruction_bytes=source_code,
                 code_and_opaque_bytes=total,
                 assembly_percent_of_source_owned=round(100*assembly/source_code,6),
                 assembly_percent_of_code_and_opaque=round(100*assembly/total,6),
                 opaque_percent=round(100*counts['opaque_code']/total,6))
     return {'method':'NASM emitted instruction bytes; explicit db instruction annotations included; '
             'table/padding directives excluded; mixed inline C conservatively charged in full; '
-            'historical CODE/startup objects remain opaque, not restored C',
+            'unreplaced historical CODE/startup objects remain opaque; restored OMF CODE uses explicit audited instruction ranges',
             'targets':results}
 
 

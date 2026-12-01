@@ -1,0 +1,176 @@
+"""Whole-section historical C placement and attribution boundaries."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+from hashlib import sha256
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import c_restoration as cr
+import restoration_coverage as coverage
+import link_omf
+import build_epb
+from le import Span
+
+SHA = 'a' * 64
+
+
+def placement(**changes):
+    result = {'omf': {'sha256': SHA, 'section': 1}, 'address': 65536,
+              'section': 1, 'bindings': {}, 'instruction_ranges': [[0, 8]]}
+    result.update(changes)
+    return result
+
+
+class HistoricalPlacementTests(unittest.TestCase):
+    def registrations(self, placements):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'units.json'
+            path.write_text(json.dumps([{'name': str(i), 'source': 'test',
+                'targets': {'update': p}} for i, p in enumerate(placements)]))
+            with patch.object(cr, 'MANIFEST', path), patch.object(cr, 'load_units'):
+                return cr.registrations()
+
+    def test_duplicate_historical_section_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            self.registrations([placement(), placement()])
+
+    def test_runtime_and_historical_identities_cannot_be_mixed(self):
+        with self.assertRaisesRegex(ValueError, 'exactly one'):
+            self.registrations([placement(source='runtime')])
+
+    def test_invalid_historical_identity_rejected(self):
+        for bad in [placement(omf={'sha256': 1, 'section': 1}),
+                    placement(omf={'sha256': SHA, 'section': True}),
+                    placement(omf={'sha256': 'not-a-hash', 'section': 1}),
+                    placement(address=None), placement(section=0)]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.registrations([bad])
+
+    def test_selector_requires_hash_section_and_address(self):
+        rows = [dict(sha256=SHA, section=1, address=65536),
+                dict(sha256=SHA, section=1, address=65600)]
+        self.assertEqual(cr.select_omf_section(placement(), rows), rows[0])
+        for bad in [placement(address=1), placement(omf={'sha256': 'b'*64, 'section': 1}),
+                    placement(omf={'sha256': SHA, 'section': 2})]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                cr.select_omf_section(bad, rows)
+        with self.assertRaises(ValueError):
+            cr.select_omf_section(placement(), rows + [rows[0]])
+
+    def test_original_pin_and_code_class_are_required(self):
+        original = dict(sha256=SHA, section=1, address=65536, size=8, object=1)
+        manifest = {'inputs': {SHA: {'file': 'original.obj'}},
+                    'targets': {'update': [original]}}
+        with patch.object(cr, 'load_module', side_effect=ValueError('pin mismatch')):
+            with self.assertRaisesRegex(ValueError, 'pin mismatch'):
+                cr.omf_original(placement(), manifest, 'update')
+        with patch.object(cr, 'load_module', return_value=([None, {'cls': 'DATA'}], [], [], [])):
+            with self.assertRaisesRegex(ValueError, 'CODE'):
+                cr.omf_original(placement(), manifest, 'update')
+        with patch.object(cr, 'load_module', return_value=([None, {'cls': 'CODE'}], [], [], [])) as load:
+            self.assertEqual(cr.omf_original(placement(), manifest, 'update')[0], original)
+            self.assertEqual(load.call_args.args[1], SHA)
+
+    def test_invalid_instruction_ranges_fail_closed(self):
+        for ranges in [None, [], [[-1, 2]], [[0, 0]], [[0, 9]],
+                       [[0, 5], [4, 2]], [[4, 2], [0, 2]], [[True, 2]], [[0]]]:
+            with self.subTest(ranges=ranges), self.assertRaises(ValueError):
+                cr.instruction_count(placement(instruction_ranges=ranges), 8)
+
+    def test_instruction_data_and_inline_attribution_are_disjoint(self):
+        p = placement(instruction_ranges=[[0, 2], [4, 2]])
+        self.assertEqual(coverage.omf_counts(p, 8),
+                         {'c': 4, 'data_or_padding': 4})
+        self.assertEqual(sum(coverage.omf_counts(p, 8).values()), 8)
+        self.assertEqual(coverage.omf_counts(p, 8, inline=True),
+                         {'inline_or_mixed_upper_bound': 4, 'data_or_padding': 4})
+
+    def test_runtime_and_historical_replacement_keys_are_disjoint(self):
+        runtime = {'source': 'runtime', 'address': 65536}
+        original = {'sha256': SHA, 'section': 1, 'address': 65536}
+        units = [{'name': 'r', 'targets': {'update': {'source': 'runtime'}}},
+                 {'name': 'o', 'targets': {'update': placement()}}]
+        with patch.object(cr, 'registrations', return_value=units), \
+             patch.object(cr, 'omf_original', return_value=(original, None)), \
+             patch.object(cr, 'bind_payload', return_value=(b'C', ())):
+            result = cr.replacements('update', [runtime], [], Path('.'), {})
+        self.assertEqual(set(result), {('runtime', 65536), (SHA, 1, 65536)})
+
+    def test_historical_replacement_requires_manifest(self):
+        with patch.object(cr, 'registrations', return_value=[{'targets': {'update': placement()}}]):
+            with self.assertRaisesRegex(ValueError, 'manifest'):
+                cr.replacements('update', [], [], Path('.'))
+
+    def test_compiled_historical_section_must_be_code(self):
+        with TemporaryDirectory() as directory:
+            build = Path(directory)
+            (build/'unit.obj').write_bytes(b'object')
+            with patch.object(cr, 'assert_fresh'), \
+                 patch.object(cr, 'read_object', return_value=([None, {'cls': 'DATA'}], [])), \
+                 patch.object(cr, 'read_externals'), patch.object(cr, 'read_fixups'):
+                with self.assertRaisesRegex(ValueError, 'must be CODE'):
+                    cr.bind_payload({'name': 'unit'}, placement(), {}, [], build)
+
+
+class HistoricalLinkTests(unittest.TestCase):
+    def setUp(self):
+        self.row = {'sha256': SHA, 'section': 1, 'address': 65536, 'object': 1,
+                    'size': 8, 'bindings': {}}
+        self.manifest = {'inputs': {SHA: {'file': 'original.obj', 'member': 'old.c'}},
+                         'targets': {'update': [self.row]}}
+        self.objects = [[8, 65536, 0, 1, 1, 0]]
+
+    def test_production_link_uses_c_payload_and_relative_fixup_sites(self):
+        records = ((1, 7, 16, 3, 0x12345),)
+        with patch.object(link_omf, 'load_module'), patch.object(link_omf, 'link_section') as original:
+            span, = link_omf.link_inputs(self.manifest, self.objects, 'update',
+                {link_omf.omf_key(self.row): (b'COMPILED', records)})
+        original.assert_not_called()
+        self.assertEqual(span.offset, 0)
+        self.assertEqual(span.payload, b'COMPILED')
+        self.assertEqual(span.fixups, records)
+
+    def test_unregistered_historical_section_still_uses_original(self):
+        fixups = {65537: (7, 16, 3, 0x12345)}
+        with patch.object(link_omf, 'load_module'), \
+             patch.object(link_omf, 'link_section', return_value=(b'ORIGINAL', fixups)) as original:
+            span, = link_omf.link_inputs(self.manifest, self.objects, 'update')
+        original.assert_called_once()
+        self.assertEqual(span.payload, b'ORIGINAL')
+        self.assertEqual(span.fixups, ((1, 7, 16, 3, 0x12345),))
+
+    def test_complete_build_routes_c_bytes_and_rejects_a_mutation(self):
+        payload = b'COMPILED' + bytes(4096-8)
+        version = {'objects': [[8, 65536, 0, 1, 1, 0],
+                              [0, 720896, 0, 2, 0, 0],
+                              [0, 786432, 0, 2, 0, 0]],
+                   'lastPage': 4096, 'size': 4096,
+                   'sha256': sha256(payload).hexdigest()}
+        with patch.object(link_omf, 'load_module'), \
+             patch.object(link_omf, 'link_section', side_effect=AssertionError('original CODE used')), \
+             patch.object(build_epb, 'link_startup', return_value=[]), \
+             patch.object(build_epb, 'hardware_span', return_value=Span('empty', 0, b'')), \
+             patch.object(build_epb, 'game_data_spans', return_value=[]), \
+             patch.object(build_epb, 'runtime_spans', return_value=[]), \
+             patch.object(build_epb, 'pack_relocation_pages', return_value=[]), \
+             patch.object(build_epb, 'loader', return_value=b''):
+            compiled = {link_omf.omf_key(self.row): (b'COMPILED', ())}
+            result = build_epb.build('unused', Path('.'), 'update', version,
+                                    [], [], [], self.manifest, compiled)
+            self.assertEqual(result, payload)
+            compiled[link_omf.omf_key(self.row)] = (b'BROKEN!!', ())
+            with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+                build_epb.build('unused', Path('.'), 'update', version,
+                               [], [], [], self.manifest, compiled)
+
+    def test_truncated_compiled_section_rejected(self):
+        with patch.object(link_omf, 'load_module'), self.assertRaisesRegex(ValueError, 'size differs'):
+            list(link_omf.link_inputs(self.manifest, self.objects, 'update',
+                {link_omf.omf_key(self.row): (b'short', ())}))
+
+
+if __name__ == '__main__':
+    unittest.main()

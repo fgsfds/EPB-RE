@@ -110,7 +110,7 @@ def build(nasm, scratch, target, version, sections, zero_fill, order, manifest, 
         *runtime_spans(nasm, scratch, objects, sections, compiled),
         *(Span("inter-object padding", (first - 1) * PAGE + size, bytes(count * PAGE - size))
           for size, _, _, first, count, _ in objects[:-1]),
-        *link_inputs(manifest, objects, target),
+        *link_inputs(manifest, objects, target, compiled),
     ], key=lambda span: span.offset)
 
     payload_size = (sum(obj[4] for obj in objects) - 1) * PAGE + version["lastPage"]
@@ -173,7 +173,7 @@ def main():
                 outputs[target] = build(
                     nasm, Path(directory), target, version, runtime[target],
                     zero_fill[target], order[target], manifest,
-                    replacements(target, runtime[target], version["objects"], args.c_build),
+                    replacements(target, runtime[target], version["objects"], args.c_build, manifest),
                 )
             except (OSError, ValueError, subprocess.CalledProcessError) as error:
                 parser.exit(1, f"{target}: {error}\n")

@@ -8,7 +8,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 import build_epb
-from c_restoration import registrations, bind_payload, select_section
+from c_restoration import registrations, bind_payload, select_section, omf_original
+from link_omf import link_section
 from restoration_build import ROOT, TOOLS, compile_units, digest, write_json, load_units, assert_fresh
 from verification_diagnostics import code_mismatch
 
@@ -21,11 +22,20 @@ def snapshot():
 
 def context(name, details=False):
     runtime = json.loads((TOOLS / 'inputs/runtime-layout.json').read_text())
+    manifest = json.loads((TOOLS / 'inputs/omf/layout.json').read_text())
     result = {'query': name, 'targets': {}, 'units': [r for r in registrations()
               if name in (r['name'], r['source'])]}
     for target, sections in runtime.items():
         matches = [dict(section, source_path='src/' + section['source'] + '.asm')
                    for section in sections if name == section['source']]
+        omf_matches = []
+        for unit in result['units']:
+            placement = unit['targets'].get(target, {})
+            if 'omf' in placement:
+                original, _ = omf_original(placement, manifest, target)
+                omf_matches.append(dict(original, input=manifest['inputs'][original['sha256']]))
+        if omf_matches:
+            result.setdefault('omf_targets', {})[target] = omf_matches
         if not details:
             for section in matches:
                 bindings = section.get('bindings', {})
@@ -49,15 +59,24 @@ def probe(name, build):
     compile_units(build, [row['name']], incremental=True)
     runtime = json.loads((TOOLS / 'inputs/runtime-layout.json').read_text())
     versions = json.loads((TOOLS / 'inputs/versions.json').read_text())
+    manifest = json.loads((TOOLS / 'inputs/omf/layout.json').read_text())
     nasm = build_epb.bundled_nasm() if sys.platform == 'win32' else 'nasm'
     with TemporaryDirectory(prefix='epb-probe-') as scratch:
         for target, placement in row['targets'].items():
-            section = select_section(placement, runtime[target])
-            expected, = build_epb.runtime_spans(nasm, Path(scratch), versions[target]['objects'], [section])
+            if 'omf' in placement:
+                section, module = omf_original(placement, manifest, target)
+                code, sites = link_section(section, module, versions[target]['objects'])
+                expected_code = bytes(code)
+                expected_fixups = tuple((site-section['address'], *record)
+                                        for site, record in sorted(sites.items()))
+            else:
+                section = select_section(placement, runtime[target])
+                expected, = build_epb.runtime_spans(nasm, Path(scratch), versions[target]['objects'], [section])
+                expected_code, expected_fixups = expected.payload, expected.fixups
             payload, fixups = bind_payload(row, placement, section, versions[target]['objects'], build)
-            if payload != expected.payload:
-                raise ValueError(code_mismatch(row['name'], payload, expected.payload, section['address']))
-            if sorted(map(tuple, fixups)) != sorted(map(tuple, expected.fixups)):
+            if payload != expected_code:
+                raise ValueError(code_mismatch(row['name'], payload, expected_code, section['address']))
+            if sorted(map(tuple, fixups)) != sorted(map(tuple, expected_fixups)):
                 raise ValueError(f'{target}: LE relocation sites/classes/targets differ')
             print(f'{target}: exact probe; {len(payload)} bytes, {len(fixups)} LE sites')
     print('Focused probe passed; whole-image validate is required for acceptance.')

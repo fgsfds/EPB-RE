@@ -56,21 +56,31 @@ def link_section(row, module, objects):
     return payload, linked
 
 
-def link_inputs(manifest, objects, target):
+def omf_key(row):
+    return row['sha256'], row['section'], row['address']
+
+
+def link_inputs(manifest, objects, target, compiled=None):
     modules = {}
     for row in manifest["targets"][target]:
         digest = row["sha256"]
         entry = manifest["inputs"][digest]
         if digest not in modules:
             modules[digest] = load_module(INPUTS / "omf" / entry["file"], digest)
-        payload, linked = link_section(row, modules[digest], objects)
+        replacement = (compiled or {}).get(omf_key(row))
+        if replacement is None:
+            payload, linked = link_section(row, modules[digest], objects)
+            records = tuple((site - row['address'], *record) for site, record in linked.items())
+        else:
+            payload, records = replacement
+            if len(payload) != row['size']:
+                raise ValueError('Historical C replacement size differs')
         address = row["address"]
         end = address + len(payload)
         size, base, _, first, count, _ = objects[row["object"] - 1]
         offset = (first - 1) * PAGE + address - base
         if not base <= address < end <= base + min(size, count * PAGE):
             raise ValueError(f"Section outside object at {address:#x}")
-        records = tuple((site - address, *record) for site, record in linked.items())
         yield Span(f"{entry['member']} section {row['section']}", offset, bytes(payload), records)
 
 

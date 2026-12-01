@@ -1133,5 +1133,323 @@
         }
       }
     }
+  },
+  {
+    "source": "runtime/crtlower",
+    "name": "crtlower",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "3f4f60317b919249c1a120ccb99c034fb17a18d478bdf85caf75a33b466d722c",
+          "section": 1
+        },
+        "address": 666165,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            14
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "3f4f60317b919249c1a120ccb99c034fb17a18d478bdf85caf75a33b466d722c",
+          "section": 1
+        },
+        "address": 655257,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            14
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/crtupper",
+    "name": "crtupper",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "7d957d7e788816ea92bbd0e05f390dcc24c88c6ec4df5a98e4fb17371165b470",
+          "section": 1
+        },
+        "address": 665293,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            14
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "7d957d7e788816ea92bbd0e05f390dcc24c88c6ec4df5a98e4fb17371165b470",
+          "section": 1
+        },
+        "address": 654221,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            14
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/crtrandom",
+    "name": "crtrand",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "882885d229820d7883145ae697a37f1aee585bcea4dbec33db032b7f5b12d621",
+          "section": 1
+        },
+        "address": 666070,
+        "section": 1,
+        "bindings": {
+          "_random_seed": [
+            3,
+            82000
+          ],
+          "seed_address_": [
+            1,
+            600534
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            58
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "882885d229820d7883145ae697a37f1aee585bcea4dbec33db032b7f5b12d621",
+          "section": 1
+        },
+        "address": 655162,
+        "section": 1,
+        "bindings": {
+          "_random_seed": [
+            3,
+            82160
+          ],
+          "seed_address_": [
+            1,
+            589626
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            58
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/crttell",
+    "name": "crttell",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "37eb63b7bf198d75cc89d915ff7f6fc78d5262e7c57deeb9c395aa4588d5083c",
+          "section": 1
+        },
+        "address": 684315,
+        "section": 1,
+        "bindings": {
+          "seek_descriptor_": [
+            1,
+            604811
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            17
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "37eb63b7bf198d75cc89d915ff7f6fc78d5262e7c57deeb9c395aa4588d5083c",
+          "section": 1
+        },
+        "address": 673243,
+        "section": 1,
+        "bindings": {
+          "seek_descriptor_": [
+            1,
+            593752
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            17
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/crtrewind",
+    "name": "crtrewnd",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "f3c5a99de0efbc9400f368f114d08ba31a38c038a6de33257b21fde935d9120f",
+          "section": 1
+        },
+        "address": 673011,
+        "section": 1,
+        "bindings": {
+          "seek_stream_": [
+            1,
+            603121
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            23
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "f3c5a99de0efbc9400f368f114d08ba31a38c038a6de33257b21fde935d9120f",
+          "section": 1
+        },
+        "address": 661939,
+        "section": 1,
+        "bindings": {
+          "seek_stream_": [
+            1,
+            592035
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            23
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/crterrstr",
+    "name": "crterr",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "5d949b08231502730807a6b032dad06e4c6d347f98c772a3ce7f5fa9812a11fe",
+          "section": 1
+        },
+        "address": 673519,
+        "section": 1,
+        "bindings": {
+          "_error_list": [
+            3,
+            82732
+          ],
+          "_unknown_error": [
+            3,
+            30879
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            23
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "5d949b08231502730807a6b032dad06e4c6d347f98c772a3ce7f5fa9812a11fe",
+          "section": 1
+        },
+        "address": 662447,
+        "section": 1,
+        "bindings": {
+          "_error_list": [
+            3,
+            82892
+          ],
+          "_unknown_error": [
+            3,
+            30915
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            23
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/crtstd",
+    "name": "crtstd",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "1e7afff888d48e54382ebf4421bdd99e66e5f3fa9aacb6f1488f723b6395a31a",
+          "section": 1
+        },
+        "address": 710965,
+        "section": 1,
+        "bindings": {
+          "_standard_streams": [
+            3,
+            82032
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            31
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "1e7afff888d48e54382ebf4421bdd99e66e5f3fa9aacb6f1488f723b6395a31a",
+          "section": 1
+        },
+        "address": 699893,
+        "section": 1,
+        "bindings": {
+          "_standard_streams": [
+            3,
+            82192
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            31
+          ]
+        ]
+      }
+    }
   }
 ]
