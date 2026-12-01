@@ -4294,5 +4294,164 @@
         }
       }
     }
+  },
+  {
+    "name": "rtsignal",
+    "source": "runtime/rtsignal",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "912870f1e8930b77fbf5b54acd19bef6032c5d1dfb5b4f9684f11f59029d07d0",
+          "section": 1
+        },
+        "address": 709728,
+        "section": 1,
+        "bindings": {
+          "raise_": [
+            1,
+            644436
+          ],
+          "_SignalTable": [
+            3,
+            83372
+          ],
+          "__set_errno_": [
+            1,
+            613706
+          ],
+          "___abort": [
+            3,
+            83424
+          ],
+          "__sigabort_": [
+            1,
+            644192
+          ],
+          "__restore_int23_": [
+            1,
+            642056
+          ],
+          "__grab_int23_": [
+            1,
+            642550
+          ],
+          "__restore_int_ctrl_break_": [
+            1,
+            642494
+          ],
+          "__grab_int_ctrl_break_": [
+            1,
+            642833
+          ],
+          "__grab_fpe_": [
+            1,
+            645484
+          ],
+          "@segment:_TEXT": [
+            1,
+            644192
+          ],
+          "__sigfpe_handler_": [
+            1,
+            644202
+          ],
+          "__terminate_": [
+            1,
+            645466
+          ],
+          "signal_": [
+            1,
+            644255
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            196
+          ],
+          [
+            244,
+            194
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "912870f1e8930b77fbf5b54acd19bef6032c5d1dfb5b4f9684f11f59029d07d0",
+          "section": 1
+        },
+        "address": 698656,
+        "section": 1,
+        "bindings": {
+          "raise_": [
+            1,
+            633364
+          ],
+          "_SignalTable": [
+            3,
+            83532
+          ],
+          "__set_errno_": [
+            1,
+            602634
+          ],
+          "___abort": [
+            3,
+            83584
+          ],
+          "__sigabort_": [
+            1,
+            633120
+          ],
+          "__restore_int23_": [
+            1,
+            630984
+          ],
+          "__grab_int23_": [
+            1,
+            631478
+          ],
+          "__restore_int_ctrl_break_": [
+            1,
+            631422
+          ],
+          "__grab_int_ctrl_break_": [
+            1,
+            631761
+          ],
+          "__grab_fpe_": [
+            1,
+            634412
+          ],
+          "@segment:_TEXT": [
+            1,
+            633120
+          ],
+          "__sigfpe_handler_": [
+            1,
+            633130
+          ],
+          "__terminate_": [
+            1,
+            634394
+          ],
+          "signal_": [
+            1,
+            633183
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            196
+          ],
+          [
+            244,
+            194
+          ]
+        ]
+      }
+    }
   }
 ]
