@@ -3526,5 +3526,72 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtnan",
+    "name": "rtnan",
+    "flags": "/4r /s /or /bt=dos /ms /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "2131097bd9745cb299264497971973c602bc2466e4ef3bbb35ebdbab7a07289f",
+          "section": 1
+        },
+        "address": 710166,
+        "section": 1,
+        "bindings": {
+          "@segment:CONST": [
+            3,
+            31252
+          ],
+          "emit_special_": [
+            1,
+            644630
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            146
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "2131097bd9745cb299264497971973c602bc2466e4ef3bbb35ebdbab7a07289f",
+          "section": 1
+        },
+        "address": 699094,
+        "section": 1,
+        "bindings": {
+          "@segment:CONST": [
+            3,
+            31288
+          ],
+          "emit_special_": [
+            1,
+            633558
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            146
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      }
+    }
   }
 ]

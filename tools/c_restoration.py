@@ -32,13 +32,76 @@ def registrations():
                 key = (target, 'omf', identity['sha256'], identity['section'], placement['address'])
             else:
                 key = (target, 'runtime', placement['source'], placement.get('address'))
+            data_sections = placement.get('data_sections', [])
+            if 'data_sections' in placement:
+                if ('omf' not in placement or not isinstance(data_sections, list)
+                        or not data_sections):
+                    raise ValueError('Pinned DATA sections require a historical placement')
+                compiled_ids, original_ids = set(), set()
+                for item in data_sections:
+                    if (not isinstance(item, dict) or set(item) != {'section', 'omf_section'}
+                            or any(type(item.get(k)) is not int or item[k] < 1
+                                   for k in ('section', 'omf_section'))
+                            or item['section'] in compiled_ids or item['omf_section'] in original_ids):
+                        raise ValueError('Invalid/duplicate pinned DATA section')
+                    compiled_ids.add(item['section'])
+                    original_ids.add(item['omf_section'])
             if target not in ('retail-1.0', 'update') or key in seen:
                 raise ValueError(f'Unknown/duplicate C placement: {key}')
             seen.add(key)
     return rows
 
 
-def bind_payload(row, placement, original, objects, build):
+def validate_data_sections(placement, original, module, original_module):
+    """Retained native DATA must represent the compiled C data exactly."""
+    sections, entries, externals, operands = module
+    validated = set()
+    for item in placement.get('data_sections', []):
+        if 'omf' not in placement or original_module is None:
+            raise ValueError('Compiled literal DATA needs its pinned original module')
+        compiled_id, native_id = item['section'], item['omf_section']
+        native_sections = original_module[0]
+        if (compiled_id >= len(sections) or native_id >= len(native_sections)
+                or not sections[compiled_id] or not native_sections[native_id]):
+            raise ValueError('Missing compiled/original literal DATA section')
+        compiled, native = sections[compiled_id], native_sections[native_id]
+        if (compiled['cls'] != 'DATA' or native['cls'] != 'DATA'
+                or compiled['name'] != native['name']):
+            raise ValueError('Compiled literal DATA class/name differs')
+        if bytes(compiled['data']) != bytes(native['data']):
+            raise ValueError('Compiled literal DATA differs from the pinned original')
+        if (any(f.segment == compiled_id for f in operands)
+                or any(f.segment == native_id for f in original_module[3])):
+            raise ValueError('Relocated literal DATA is unsupported')
+        symbol = '@segment:' + compiled['name']
+        expected = original.get('bindings', {}).get(symbol)
+        if expected is None or placement['bindings'].get(symbol) != expected:
+            raise ValueError('Compiled literal DATA binding differs from the pinned original')
+        validated.add(compiled_id)
+
+    for fixup in operands:
+        if fixup.segment != placement['section']:
+            continue
+        method, index = fixup.target
+        targets = {index} if method == 0 else set()
+        if method == 2:
+            symbol = externals[index]
+            definitions = {(seg, offset) for seg, offset, name in entries if name == symbol}
+            targets = {seg for seg, _ in definitions}
+            for seg, offset in definitions:
+                if seg in validated:
+                    base = placement['bindings']['@segment:' + sections[seg]['name']]
+                    expected = [base[0], base[1] + offset]
+                    if len(definitions) != 1 or placement['bindings'].get(symbol) != expected:
+                        raise ValueError('Compiled literal DATA symbol binding differs')
+        for target in targets:
+            if (target < len(sections) and sections[target]
+                    and sections[target]['cls'] in ('DATA', 'BSS')
+                    and sections[target]['data'] and target not in validated):
+                raise ValueError('Compiled DATA reference needs a pinned DATA section')
+
+
+def bind_payload(row, placement, original, objects, build, original_module=None):
     assert_fresh(build, [row['name']])
     blob = (Path(build) / (row['name'] + '.obj')).read_bytes()
     # Local calls can use LEXTDEF/LPUBDEF names just like global calls. Their
@@ -49,6 +112,7 @@ def bind_payload(row, placement, original, objects, build):
             or not sections[placement['section']]
             or sections[placement['section']]['cls'] != 'CODE'):
         raise ValueError('Compiled historical replacement must be CODE')
+    validate_data_sections(placement, original, module, original_module)
     linked_row = dict(original, section=placement['section'],
                       bindings=placement['bindings'], object=original.get('object', 1))
     payload, fixups = link_section(linked_row, module, objects)
@@ -109,15 +173,16 @@ def replacements(target, sections, objects, build, manifest=None):
         placement = row['targets'].get(target)
         if placement is None:
             continue
+        original_module = None
         if 'omf' in placement:
             if manifest is None:
                 raise ValueError('OMF replacement requires the pinned object manifest')
-            original, _ = omf_original(placement, manifest, target)
+            original, original_module = omf_original(placement, manifest, target)
             key = omf_key(original)
         else:
             original = select_section(placement, sections)
             key = (original['source'], original['address'])
         if key in result:
             raise ValueError(f'Duplicate C section placement: {key}')
-        result[key] = bind_payload(row, placement, original, objects, build)
+        result[key] = bind_payload(row, placement, original, objects, build, original_module)
     return result

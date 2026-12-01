@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 from hashlib import sha256
+from copy import deepcopy
 import sys
 import unittest
 from unittest.mock import patch
@@ -14,6 +15,7 @@ import link_omf
 import build_epb
 from le import Span
 from omf_sections import read_object
+from omf_fixups import Fixup
 
 SHA = 'a' * 64
 
@@ -49,6 +51,15 @@ class HistoricalPlacementTests(unittest.TestCase):
                     placement(address=None), placement(section=0)]:
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 self.registrations([bad])
+
+    def test_invalid_pinned_data_sections_rejected(self):
+        for data in [[], {}, [None], [{'section': True, 'omf_section': 2}],
+                     [{'section': 2, 'omf_section': 0}],
+                     [{'section': 2, 'omf_section': 2, 'extra': 1}],
+                     [{'section': 2, 'omf_section': 2}] * 2]:
+            with self.subTest(data=data), self.assertRaises(ValueError):
+                self.registrations([placement(data_sections=data)])
+        self.registrations([placement(data_sections=[{'section': 2, 'omf_section': 2}])])
 
     def test_selector_requires_hash_section_and_address(self):
         rows = [dict(sha256=SHA, section=1, address=65536),
@@ -143,6 +154,87 @@ class HistoricalPlacementTests(unittest.TestCase):
                         placement(bindings={'helper': [1, 2]}), original, objects, build)
                 self.assertEqual(payload, b'\x90\x90\xc3\xc3')
                 self.assertEqual(fixups, ())
+
+
+class LiteralDataTests(unittest.TestCase):
+    def setUp(self):
+        self.code = b'\xb8\x00\x00\x00\x00\xc3\x90\x90'
+        self.module = ([None,
+            {'name': '_TEXT', 'cls': 'CODE', 'data': bytearray(self.code)},
+            {'name': 'CONST', 'cls': 'DATA', 'data': bytearray(b'inf\x00nan\x00')}],
+            [], [None], [Fixup(1, 1, 4, 9, False, (1, 1), (0, 2), 0)])
+        self.native = deepcopy(self.module)
+        self.original = dict(address=65536, section=1, size=8, object=1,
+                             bindings={'@segment:CONST': [3, 64]})
+        self.objects = [[8, 65536, 0, 1, 1, 0], [0, 720896, 0, 2, 0, 0],
+                        [128, 786432, 0, 2, 1, 0]]
+        self.placement = placement(bindings={'@segment:CONST': [3, 64]},
+            data_sections=[{'section': 2, 'omf_section': 2}])
+
+    def bind(self, module=None, target=None, native=...):
+        module = self.module if module is None else module
+        target = self.placement if target is None else target
+        native = self.native if native is ... else native
+        with TemporaryDirectory() as directory:
+            build = Path(directory)
+            (build / 'unit.obj').write_bytes(b'object')
+            with patch.object(cr, 'assert_fresh'), \
+                 patch.object(cr, 'read_object', return_value=module[:2]), \
+                 patch.object(cr, 'read_externals', return_value=module[2]), \
+                 patch.object(cr, 'read_fixups', return_value=module[3]):
+                return cr.bind_payload({'name': 'unit'}, target, self.original,
+                                       self.objects, build, native)
+
+    def test_literal_mutation_rejected_with_identical_code(self):
+        payload, fixups = self.bind()
+        self.assertEqual(payload, b'\xb8\x40\x00\x00\x00\xc3\x90\x90')
+        self.assertEqual(fixups, ((1, 7, 0, 3, 64),))
+        changed = deepcopy(self.module)
+        changed[0][2]['data'][:] = b'bad\x00nan\x00'
+        self.assertEqual(changed[0][1]['data'], self.module[0][1]['data'])
+        with self.assertRaisesRegex(ValueError, 'literal DATA differs'):
+            self.bind(module=changed)
+
+    def test_literal_reference_needs_mapping_and_original_proof(self):
+        missing = dict(self.placement)
+        del missing['data_sections']
+        with self.assertRaisesRegex(ValueError, 'needs a pinned DATA section'):
+            self.bind(target=missing)
+        with self.assertRaisesRegex(ValueError, 'needs its pinned original module'):
+            self.bind(native=None)
+        local = deepcopy(self.module)
+        local[1].append((2, 0, 'literal'))
+        local[2].append('literal')
+        local[3][:] = [Fixup(1, 1, 4, 9, False, (1, 1), (2, 1), 0)]
+        with self.assertRaisesRegex(ValueError, 'needs a pinned DATA section'):
+            self.bind(module=local, target=missing)
+
+    def test_literal_binding_class_and_relocations_fail_closed(self):
+        wrong = deepcopy(self.placement)
+        wrong['bindings']['@segment:CONST'] = [3, 65]
+        with self.assertRaisesRegex(ValueError, 'DATA binding differs'):
+            self.bind(target=wrong)
+        local = deepcopy(self.module)
+        local[1].append((2, 4, 'literal'))
+        local[2].append('literal')
+        local[3][:] = [Fixup(1, 1, 4, 9, False, (1, 1), (2, 1), 0)]
+        correct = deepcopy(self.placement)
+        correct['bindings']['literal'] = [3, 68]
+        self.assertEqual(self.bind(module=local, target=correct)[0],
+                         b'\xb8\x44\x00\x00\x00\xc3\x90\x90')
+        correct['bindings']['literal'] = [3, 64]
+        with self.assertRaisesRegex(ValueError, 'DATA symbol binding differs'):
+            self.bind(module=local, target=correct)
+        for field, value in [('name', 'OTHER'), ('cls', 'BSS')]:
+            changed = deepcopy(self.module)
+            changed[0][2][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'DATA class/name differs'):
+                self.bind(module=changed)
+        for side in ['compiled', 'native']:
+            changed = deepcopy(self.module)
+            changed[3].append(Fixup(2, 0, 4, 9, False, (1, 1), (0, 2), 0))
+            with self.subTest(side=side), self.assertRaisesRegex(ValueError, 'Relocated literal DATA'):
+                self.bind(module=changed) if side == 'compiled' else self.bind(native=changed)
 
 
 class HistoricalLinkTests(unittest.TestCase):

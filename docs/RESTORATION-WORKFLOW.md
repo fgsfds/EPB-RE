@@ -45,6 +45,8 @@ This is a schema example, not valid EPB bindings. Derive real bindings and OMF s
 
 Production C binding checks both global PUBDEF and private LPUBDEF entry addresses against any registered own-symbol bindings. Local entries are opt-in for compiled C; ordinary historical-object public enumeration is unchanged.
 
+For C literals in a historical unit, add `"data_sections": [{"section": 2, "omf_section": 2}]` to the placement using independently verified section indices. Original DATA remains in the executable; compiled and original non-relocated DATA must match in bytes, length, class and name, and the `@segment:<name>` binding must equal the original CODE binding. Referenced owned DATA symbols must also bind to that base plus their compiled entry offset. The pinned original module is carried into both focused and production binding. CODE references to owned nonempty DATA/BSS, through either section or local-symbol fixups, require this proof. Relocated DATA and BSS mappings are unsupported. A C-only literal change is rejected even when its CODE is unchanged. Literal bytes receive no C instruction credit.
+
 The port supports complete runtime sections and complete pinned historical CODE sections. Historical placement and instruction attribution are described in [the OMF restoration audit](OMF-C-RESTORATION.md). Arbitrary leaf splitting, startup overlays, switch-group binders and behavioral fixtures remain unsupported; do not infer those Fate features from whole-section support.
 
 ## Compiler evidence and caches

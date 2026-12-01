@@ -63,6 +63,7 @@ def probe(name, build):
     nasm = build_epb.bundled_nasm() if sys.platform == 'win32' else 'nasm'
     with TemporaryDirectory(prefix='epb-probe-') as scratch:
         for target, placement in row['targets'].items():
+            module = None
             if 'omf' in placement:
                 section, module = omf_original(placement, manifest, target)
                 code, sites = link_section(section, module, versions[target]['objects'])
@@ -73,7 +74,7 @@ def probe(name, build):
                 section = select_section(placement, runtime[target])
                 expected, = build_epb.runtime_spans(nasm, Path(scratch), versions[target]['objects'], [section])
                 expected_code, expected_fixups = expected.payload, expected.fixups
-            payload, fixups = bind_payload(row, placement, section, versions[target]['objects'], build)
+            payload, fixups = bind_payload(row, placement, section, versions[target]['objects'], build, module)
             if payload != expected_code:
                 raise ValueError(code_mismatch(row['name'], payload, expected_code, section['address']))
             if sorted(map(tuple, fixups)) != sorted(map(tuple, expected_fixups)):
