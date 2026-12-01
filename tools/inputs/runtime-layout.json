@@ -293,7 +293,7 @@
     {
       "source": "runtime_number_conversion",
       "address": 708652,
-      "size": 951,
+      "size": 169,
       "bindings": {
         "START_ADDRESS": "0xad02c",
         "LINK_ADDRESS_1": "0x145a4",
@@ -303,7 +303,8 @@
         "LINK_ADDRESS_5": "0xad717",
         "LINK_ADDRESS_6": "0xa4b60",
         "LINK_ADDRESS_7": "0xa83a3",
-        "LINK_ADDRESS_8": "0xad753"
+        "LINK_ADDRESS_8": "0xad753",
+        "PART": 1
       },
       "relocations": [
         [
@@ -314,6 +315,24 @@
           83364
         ]
       ]
+    },
+    {
+      "source": "runtime_number_conversion",
+      "address": 708821,
+      "size": 782,
+      "bindings": {
+        "START_ADDRESS": "0xad02c",
+        "LINK_ADDRESS_1": "0x145a4",
+        "LINK_ADDRESS_2": "0xa3b00",
+        "LINK_ADDRESS_3": "0xad616",
+        "LINK_ADDRESS_4": "0xad6ef",
+        "LINK_ADDRESS_5": "0xad717",
+        "LINK_ADDRESS_6": "0xa4b60",
+        "LINK_ADDRESS_7": "0xa83a3",
+        "LINK_ADDRESS_8": "0xad753",
+        "PART": 2
+      },
+      "relocations": []
     },
     {
       "source": "animation_primary",
@@ -99351,7 +99370,7 @@
     {
       "source": "runtime_number_conversion",
       "address": 697580,
-      "size": 951,
+      "size": 169,
       "bindings": {
         "START_ADDRESS": "0xaa4ec",
         "LINK_ADDRESS_1": "0x14644",
@@ -99361,7 +99380,8 @@
         "LINK_ADDRESS_5": "0xaabd7",
         "LINK_ADDRESS_6": "0xa2020",
         "LINK_ADDRESS_7": "0xa5863",
-        "LINK_ADDRESS_8": "0xaac13"
+        "LINK_ADDRESS_8": "0xaac13",
+        "PART": 1
       },
       "relocations": [
         [
@@ -99372,6 +99392,24 @@
           83524
         ]
       ]
+    },
+    {
+      "source": "runtime_number_conversion",
+      "address": 697749,
+      "size": 782,
+      "bindings": {
+        "START_ADDRESS": "0xaa4ec",
+        "LINK_ADDRESS_1": "0x14644",
+        "LINK_ADDRESS_2": "0xa0fc0",
+        "LINK_ADDRESS_3": "0xaaad6",
+        "LINK_ADDRESS_4": "0xaabaf",
+        "LINK_ADDRESS_5": "0xaabd7",
+        "LINK_ADDRESS_6": "0xa2020",
+        "LINK_ADDRESS_7": "0xa5863",
+        "LINK_ADDRESS_8": "0xaac13",
+        "PART": 2
+      },
+      "relocations": []
     },
     {
       "source": "animation_primary",

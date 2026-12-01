@@ -976,5 +976,33 @@
         }
       }
     }
+  },
+  {
+    "source": "runtime/exphead",
+    "name": "exphead",
+    "targets": {
+      "retail-1.0": {
+        "source": "runtime_number_conversion",
+        "address": 708652,
+        "section": 1,
+        "bindings": {
+          "_conversion_control": [
+            3,
+            83364
+          ]
+        }
+      },
+      "update": {
+        "source": "runtime_number_conversion",
+        "address": 697580,
+        "section": 1,
+        "bindings": {
+          "_conversion_control": [
+            3,
+            83524
+          ]
+        }
+      }
+    }
   }
 ]

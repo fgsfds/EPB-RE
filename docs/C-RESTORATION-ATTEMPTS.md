@@ -19,3 +19,7 @@ Watcom 10.5 `/4r /s /ot /bt=dos`: ordinary C matches the size but reads the flag
 ## Interrupt enable (2 instruction bytes)
 
 The pure `_enable` intrinsic emits STI, CLD, RET (3 bytes) rather than STI, RET under `/4r /s /or /bt=dos`. `_disable` matches and is registered separately. Preserve `work/machine-leaves/variants/` evidence; next question is whether a documented compiler mode permits the original direction-flag contract. Do not hide a handwritten STI in C and count it as restored C.
+
+## Fixed-point digit output (99 bytes with a shared return)
+
+The exponent writer and its setter now qualify as `exphead`; the adjacent fixed writer remains unregistered. Watcom 10.5 `/4r /s /or /bt=dos` emits 109 bytes for the fixed writer when its counter is correctly placed in ESI, versus the native 99-byte body that also branches to the preceding exponent epilogue at +167. The early return uses LEA ECX plus MOV EAX,ECX; the final return adds MOV ECX,EAX / MOV EAX,ECX instead of sharing POP ESI/RET. Explicit pointer/integer return contracts and separating stores from pointer increments do not remove these copies. Dropping the ESI identity instead moves the digit pointer to ESI and the counter to EDX. Speed optimization adds alignment and does not qualify. Complete hypothesis groups are archived under `work/numeric-format/variants/`. Next useful question: express the initialized output-pointer return lifetime without extra ECX transfers, while preserving the counter and two distinct byte-register loads. No fixed-writer coverage credit.
