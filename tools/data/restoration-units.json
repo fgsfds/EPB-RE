@@ -5896,16 +5896,16 @@
         ],
         "inline_assembly": {
           "sources": {
-            "src/runtime/hclose.c": "4a36579c5c916a81f7cc06bc75907e3e1072665bca2aa8064f65ccb36654abf4"
+            "src/runtime/hclose.c": "5c18a2d2cb77e94360f69512d94e9737eed7777b144660b98540369b4d7a909c"
           },
           "declarations": {
-            "src/runtime/hclose.c:close_dos": "2e63eec3af0fb5611c983404e8e3c46b84cea97cf7dee041243797f8fd29559b"
+            "src/runtime/hclose.c:close_dos": "45ab1fe7d2f496e3579bc184c2bd80d69139e7e28a807d91bccb1c40774ccc4e"
           },
           "code_sha256": "ab3b50a6990c8a68fd09a888edc91b84ef8dedf305ad7e6dfa1f2130b083864e",
           "ranges": [
             {
-              "offset": 7,
-              "bytes": "b43ecd21d1d0d1c8",
+              "offset": 9,
+              "bytes": "cd21d1d0d1c8",
               "declaration": "src/runtime/hclose.c:close_dos"
             }
           ]
@@ -5940,16 +5940,16 @@
         ],
         "inline_assembly": {
           "sources": {
-            "src/runtime/hclose.c": "4a36579c5c916a81f7cc06bc75907e3e1072665bca2aa8064f65ccb36654abf4"
+            "src/runtime/hclose.c": "5c18a2d2cb77e94360f69512d94e9737eed7777b144660b98540369b4d7a909c"
           },
           "declarations": {
-            "src/runtime/hclose.c:close_dos": "2e63eec3af0fb5611c983404e8e3c46b84cea97cf7dee041243797f8fd29559b"
+            "src/runtime/hclose.c:close_dos": "45ab1fe7d2f496e3579bc184c2bd80d69139e7e28a807d91bccb1c40774ccc4e"
           },
           "code_sha256": "ab3b50a6990c8a68fd09a888edc91b84ef8dedf305ad7e6dfa1f2130b083864e",
           "ranges": [
             {
-              "offset": 7,
-              "bytes": "b43ecd21d1d0d1c8",
+              "offset": 9,
+              "bytes": "cd21d1d0d1c8",
               "declaration": "src/runtime/hclose.c:close_dos"
             }
           ]
@@ -5987,16 +5987,16 @@
         ],
         "inline_assembly": {
           "sources": {
-            "src/runtime/qread.c": "a5408fac3d9798e7bc5f962e42d470e0f7056318c4f30398118b8f7b3240de82"
+            "src/runtime/qread.c": "b13c2356cce4a881479673c4e946943692672262931cf4a97534fecd5f788599"
           },
           "declarations": {
-            "src/runtime/qread.c:read_dos": "7fb8b8ebf79cde6e6134c7e615dc0302e80ce8f45adbeb51b2436995901d6407"
+            "src/runtime/qread.c:read_dos": "82a28b217a71587c6e72e66c286c3ea630afb4777d46647bae82c13ad4082c06"
           },
           "code_sha256": "0bd4375cd214f2dd67d89f3636c1cc44e73364009e522145e260837841c58d82",
           "ranges": [
             {
-              "offset": 5,
-              "bytes": "b43fcd21d1d0d1c8",
+              "offset": 7,
+              "bytes": "cd21d1d0d1c8",
               "declaration": "src/runtime/qread.c:read_dos"
             }
           ]
@@ -6027,17 +6027,104 @@
         ],
         "inline_assembly": {
           "sources": {
-            "src/runtime/qread.c": "a5408fac3d9798e7bc5f962e42d470e0f7056318c4f30398118b8f7b3240de82"
+            "src/runtime/qread.c": "b13c2356cce4a881479673c4e946943692672262931cf4a97534fecd5f788599"
           },
           "declarations": {
-            "src/runtime/qread.c:read_dos": "7fb8b8ebf79cde6e6134c7e615dc0302e80ce8f45adbeb51b2436995901d6407"
+            "src/runtime/qread.c:read_dos": "82a28b217a71587c6e72e66c286c3ea630afb4777d46647bae82c13ad4082c06"
           },
           "code_sha256": "0bd4375cd214f2dd67d89f3636c1cc44e73364009e522145e260837841c58d82",
           "ranges": [
             {
-              "offset": 5,
-              "bytes": "b43fcd21d1d0d1c8",
+              "offset": 7,
+              "bytes": "cd21d1d0d1c8",
               "declaration": "src/runtime/qread.c:read_dos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "lseek",
+    "source": "runtime/lseek",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "b09334a6f8531dffc9ce78025fbda1c1c164bc522a9b332408a5d5ab388fdf93",
+          "section": 1
+        },
+        "address": 670347,
+        "section": 1,
+        "bindings": {
+          "__set_errno_dos_": [
+            1,
+            613301
+          ],
+          "lseek_": [
+            1,
+            604811
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            67
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/lseek.c": "bb14752ed077282905ea3459274a465ad287fc823d508fa48cf82e004958a53d"
+          },
+          "declarations": {
+            "src/runtime/lseek.c:seek_dos": "85967d4a21c581577b7f2c89f5e539b9fcdbb8a8b70f12d8e4ae7d1bab783878"
+          },
+          "code_sha256": "2ebc6c68a95ab972455f150d76f9e4a666ee4dfe3cab98c3bbcac3fb51a376dd",
+          "ranges": [
+            {
+              "offset": 13,
+              "bytes": "b44289d1c1e910cd21663689076636895702d1d0d1c8",
+              "declaration": "src/runtime/lseek.c:seek_dos"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "b09334a6f8531dffc9ce78025fbda1c1c164bc522a9b332408a5d5ab388fdf93",
+          "section": 1
+        },
+        "address": 659288,
+        "section": 1,
+        "bindings": {
+          "__set_errno_dos_": [
+            1,
+            602229
+          ],
+          "lseek_": [
+            1,
+            593752
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            67
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/lseek.c": "bb14752ed077282905ea3459274a465ad287fc823d508fa48cf82e004958a53d"
+          },
+          "declarations": {
+            "src/runtime/lseek.c:seek_dos": "85967d4a21c581577b7f2c89f5e539b9fcdbb8a8b70f12d8e4ae7d1bab783878"
+          },
+          "code_sha256": "2ebc6c68a95ab972455f150d76f9e4a666ee4dfe3cab98c3bbcac3fb51a376dd",
+          "ranges": [
+            {
+              "offset": 13,
+              "bytes": "b44289d1c1e910cd21663689076636895702d1d0d1c8",
+              "declaration": "src/runtime/lseek.c:seek_dos"
             }
           ]
         }
