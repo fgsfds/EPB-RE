@@ -2590,5 +2590,121 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtfarcpy",
+    "name": "rtfarcpy",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "dddcdfc0a1a637705c2618ad2e184ea8211aa3c68a07dcbf2fb07b5f7e0b1313",
+          "section": 1
+        },
+        "address": 670740,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            40
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "dddcdfc0a1a637705c2618ad2e184ea8211aa3c68a07dcbf2fb07b5f7e0b1313",
+          "section": 1
+        },
+        "address": 659668,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtioexit",
+    "name": "rtioexit",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "c31e11a6c465724828c57dd0ccaa7c47e3f76cd9cd606a62218bf8144568deb8",
+          "section": 1
+        },
+        "address": 691695,
+        "section": 1,
+        "bindings": {
+          "close_streams_": [
+            1,
+            626176
+          ],
+          "purge_streams_": [
+            1,
+            612913
+          ],
+          "_standard_streams": [
+            3,
+            82032
+          ],
+          "_open_streams": [
+            3,
+            2894596
+          ],
+          "shutdown_stream_": [
+            1,
+            600118
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            105
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "c31e11a6c465724828c57dd0ccaa7c47e3f76cd9cd606a62218bf8144568deb8",
+          "section": 1
+        },
+        "address": 680623,
+        "section": 1,
+        "bindings": {
+          "close_streams_": [
+            1,
+            615104
+          ],
+          "purge_streams_": [
+            1,
+            601841
+          ],
+          "_standard_streams": [
+            3,
+            82192
+          ],
+          "_open_streams": [
+            3,
+            3490324
+          ],
+          "shutdown_stream_": [
+            1,
+            589046
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            105
+          ]
+        ]
+      }
+    }
   }
 ]
