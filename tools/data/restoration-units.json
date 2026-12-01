@@ -3172,5 +3172,67 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtfputs",
+    "name": "rtfputs",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "abcd092a24e463c13a95e3db817f4db0959a8bb755f17b2bcc8ee00ab44c352a",
+          "section": 1
+        },
+        "address": 678950,
+        "section": 1,
+        "bindings": {
+          "write_character_": [
+            1,
+            613537
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            618544
+          ],
+          "flush_buffered_stream_": [
+            1,
+            612949
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            123
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "abcd092a24e463c13a95e3db817f4db0959a8bb755f17b2bcc8ee00ab44c352a",
+          "section": 1
+        },
+        "address": 667878,
+        "section": 1,
+        "bindings": {
+          "write_character_": [
+            1,
+            602465
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            607472
+          ],
+          "flush_buffered_stream_": [
+            1,
+            601877
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            123
+          ]
+        ]
+      }
+    }
   }
 ]
