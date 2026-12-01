@@ -21,8 +21,10 @@ The production linker can replace a complete pinned CODE section with a freshly 
 | `rtflen` | `filelen-9abab34067e0.obj` | 1 | 61 |
 | `rttty` | `chktty-a32e400a31bd.obj` | 1 | 49 |
 | `rtflush` | `flush-e775f4475762.obj` | 1 | 217 |
+| `rtputch` | `fputc-839d955764ee.obj` | 1 | 164 |
+| `rtmode` | `iomode-05ed89b2a986.obj` | 1 | 106 |
 
-These fifteen sections contain 707 instruction bytes per release and 22 complete routines, including the private random-seed address helper and the shared error/flush entry groups. Complete native and generated CODE was inspected: every byte in these audited ranges is an instruction; there are no embedded tables or alignment gaps. The range for each is `[0, section_size]`. The error messages and error-pointer table remain original DATA/CONST sections and receive no C credit. Aliased lowercase/uppercase public entries retain their original placed addresses.
+These seventeen sections contain 977 instruction bytes per release and 25 complete routines, including the private random-seed address helper and the shared error/flush entry groups. Complete native and generated CODE was inspected: every byte in these audited ranges is an instruction; there are no embedded tables or alignment gaps. The range for each is `[0, section_size]`. The error messages and error-pointer table remain original DATA/CONST sections and receive no C credit. Aliased lowercase/uppercase public entries retain their original placed addresses.
 
 Each candidate passed complete byte and LE probes for both target bindings. The production path uses the new C payload, rather than merely recompiling it for a comparison; regression tests explicitly distinguish C from original bytes and reject a mutated C payload through the complete build hash gate. The tooling passed all 27 regression tests at its full acceptance gate; subsequent source-only batches pass all complete-section probes and both whole-executable gates.
 
@@ -59,3 +61,11 @@ The 217-byte per-stream flush body retries partial writes. Its cursor is an unsi
 `crtstrm.h` is explicitly a 20-byte prefix view; it is not the original 26-byte record stride. Its prefix and 8-byte link widths are compile-time checked. These routines dereference links and fields but do not step by sizeof(Stream). The standard-stream selector retains its separate 26-byte record view.
 
 EPB's flush loop differs from the earlier Fate flush implementation, so it was reconstructed from the pinned EPB section. Fate's `errno.c` and stream-layout header were consulted as idiom references; the complete EPB objects and bindings remain the qualification authority. Full source/object/log/provenance/header variants are archived under ignored `work/omf-io/`.
+
+## Buffered output and descriptor modes
+
+The third batch adds the complete 164-byte `fputc` section and 106-byte descriptor-mode query/setter section (three routine bodies per image). All bytes in both ranges were inspected as instructions; no inline assembly, embedded data or padding is counted as C. Both exact production objects pass independent original-object probes; rtputch has no LE sites, rtmode has five per release.
+
+`rtputch` checks write permission, reports errno 4 and sets the stream error flag on failure, allocates a missing buffer through the original helper, inserts a carriage return before a text-mode newline, flushes on capacity/buffering conditions and returns the unsigned character or -1. Its ordinary C matches the pinned complete section directly. `crtfile.h` extends the existing 20-byte prefix with the capacity and two embedded fallback bytes; compile-time sizes are 20/26. The prefix view remains unchanged for previous units. Call contracts preserve the observed caller registers; allocation/flush/error routines themselves remain separately bound inputs or accepted C replacements.
+
+`rtmode` bounds-checks descriptor queries using unsigned comparison, retains the original signed comparison with 5, lazily marks/checks terminal state for the initial descriptors and reloads the mode table after the terminal call. The setter marks bit0x4000 and uses an explicitly unsigned four-byte offset. Initialized register-only EAX/EBX/EDX and CL/CH identities preserve allocation and address calculation; they contain no authored instructions. Two pure-C query variants first selected the wrong byte/address registers; the final query matches85 bytes. Explicit setter offset lifetimes then reproduce the remaining21 bytes. Complete evidence is under ignored `work/omf-buffer/variants/`.

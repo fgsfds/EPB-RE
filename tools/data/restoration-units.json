@@ -1891,5 +1891,129 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtputch",
+    "name": "rtputch",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "839d955764ee8d4ab9219c6d11e492bfcf06b1489e7e2c94cf23e943a8cd4622",
+          "section": 1
+        },
+        "address": 679073,
+        "section": 1,
+        "bindings": {
+          "store_errno_": [
+            1,
+            613706
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            618544
+          ],
+          "flush_buffered_stream_": [
+            1,
+            612949
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            164
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "839d955764ee8d4ab9219c6d11e492bfcf06b1489e7e2c94cf23e943a8cd4622",
+          "section": 1
+        },
+        "address": 668001,
+        "section": 1,
+        "bindings": {
+          "store_errno_": [
+            1,
+            602634
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            607472
+          ],
+          "flush_buffered_stream_": [
+            1,
+            601877
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            164
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtmode",
+    "name": "rtmode",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "05ed89b2a986c986ca7d36aa74b0811eaff10f6bfca1d07a04017d87c301627a",
+          "section": 1
+        },
+        "address": 680367,
+        "section": 1,
+        "bindings": {
+          "_descriptor_count": [
+            3,
+            82824
+          ],
+          "_descriptor_modes": [
+            3,
+            82908
+          ],
+          "is_terminal_": [
+            1,
+            614792
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            106
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "05ed89b2a986c986ca7d36aa74b0811eaff10f6bfca1d07a04017d87c301627a",
+          "section": 1
+        },
+        "address": 669295,
+        "section": 1,
+        "bindings": {
+          "_descriptor_count": [
+            3,
+            82984
+          ],
+          "_descriptor_modes": [
+            3,
+            83068
+          ],
+          "is_terminal_": [
+            1,
+            603720
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            106
+          ]
+        ]
+      }
+    }
   }
 ]
