@@ -4516,5 +4516,88 @@
         ]
       }
     }
+  },
+  {
+    "name": "gferror",
+    "source": "runtime/gferror",
+    "flags": "/5r /s /of+ /ot /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "c021db22c779a389fb0bf1dc6ffc01b9d40cc7e7e3a429e63635b044b805c879",
+          "section": 1
+        },
+        "address": 530288,
+        "section": 1,
+        "bindings": {
+          "@segment:_TEXT": [
+            1,
+            464752
+          ],
+          "@segment:CONST": [
+            3,
+            16552
+          ],
+          "_Messages": [
+            3,
+            16552
+          ],
+          "gf1_error_str_": [
+            1,
+            464828
+          ]
+        },
+        "instruction_ranges": [
+          [
+            76,
+            201
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 6,
+            "omf_section": 2
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "c021db22c779a389fb0bf1dc6ffc01b9d40cc7e7e3a429e63635b044b805c879",
+          "section": 1
+        },
+        "address": 519216,
+        "section": 1,
+        "bindings": {
+          "@segment:_TEXT": [
+            1,
+            453680
+          ],
+          "@segment:CONST": [
+            3,
+            16588
+          ],
+          "_Messages": [
+            3,
+            16588
+          ],
+          "gf1_error_str_": [
+            1,
+            453756
+          ]
+        },
+        "instruction_ranges": [
+          [
+            76,
+            201
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 6,
+            "omf_section": 2
+          }
+        ]
+      }
+    }
   }
 ]

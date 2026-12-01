@@ -42,6 +42,16 @@ class RegistrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rb.load_units(path)
 
+    def test_forced_frame_flag_preserves_command_boundary(self):
+        path = self.manifest([{'source': 'game/test', 'name': 'test',
+                               'flags': '/5r /s /of+ /bt=dos'}])
+        unit, = rb.load_units(path)
+        self.assertIn('/of+', unit.command)
+        for flags in ('/of+&exit', '/of+ >other', '/of++;exit', '/of+\n& exit'):
+            with self.subTest(flags=flags), self.assertRaises(ValueError):
+                rb.load_units(self.manifest([{'source': 'game/test', 'name': 'test',
+                                             'flags': flags}]))
+
     def test_reject_duplicate_dos_names(self):
         path = self.manifest([{'source': 'game/test', 'name': 'test'}] * 2)
         with self.assertRaises(ValueError):
