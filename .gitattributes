@@ -7,3 +7,6 @@
 *.py text eol=lf
 *.sha256 text eol=lf
 /tools/inputs/nasm/LICENSE -text
+
+# Preserve pinned upstream notices byte-for-byte.
+/tools/inputs/dosbox-staging/*.txt -text whitespace=-blank-at-eol,-blank-at-eof

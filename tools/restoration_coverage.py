@@ -1,0 +1,130 @@
+"""Audit linked EPB source instructions, C/inline risk, tables and opaque CODE spans."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+import build_epb
+from c_restoration import registrations, select_section
+from omf_sections import read_object
+from restoration_build import ROOT, TOOLS, digest
+
+DATA = {'db','dw','dd','dq','dt','do','dy','dz','incbin','resb','resw','resd','resq'}
+
+
+def listing_counts(text, size):
+    rows = []
+    for line in text.splitlines():
+        match = re.match(r'^\s*\d+ ([0-9A-F]{8}) ', line)
+        if match:
+            address = int(match[1], 16)
+            source = line[40:].strip()
+            if source:
+                rows.append((address, source))
+    counts = Counter()
+    for index, (address, source) in enumerate(rows):
+        end = rows[index+1][0] if index+1 < len(rows) else size
+        if not 0 <= address <= end <= size:
+            raise ValueError('Nonmonotonic NASM listing')
+        code, _, comment = source.partition(';')
+        code = re.sub(r'^times\s+\S+\s+', '', code.strip(), flags=re.I)
+        opcode = code.split()[0].lower() if code else ''
+        # Existing db annotations explicitly identify instruction encodings.
+        instruction_db = opcode == 'db' and re.match(
+            r'^(?:mov|lea|cmp|test|add|sub|xor|and|or|jmp|call|push|pop|nop|f[a-z]+)\b', comment.strip(), re.I)
+        category = 'assembly' if opcode not in DATA or instruction_db else 'data_or_padding'
+        counts[category] += end-address
+    if sum(counts.values()) != size:
+        raise ValueError('NASM listing does not account for complete section')
+    return counts
+
+
+def assemble_audit(nasm, scratch, source, bindings):
+    stem = sha256(json.dumps([source,bindings],sort_keys=True).encode()).hexdigest()[:16]
+    output, listing = scratch/(stem+'.bin'), scratch/(stem+'.lst')
+    if not listing.exists():
+        subprocess.run([nasm, '-f','bin',*(f'-D{k}={v}' for k,v in bindings.items()),
+                        '-l',listing,ROOT/'src'/(source+'.asm'),'-o',output],check=True)
+    return listing_counts(listing.read_text(), output.stat().st_size)
+
+
+def has_inline(source):
+    text = re.sub(r'/\*.*?\*/|//[^\n]*', '', source, flags=re.S)
+    return bool(re.search(r'\b(?:__asm|_asm|asm)\b|#pragma\s+aux[^;]*=\s*"', text, re.S))
+
+
+def audit():
+    runtime=json.loads((TOOLS/'inputs/runtime-layout.json').read_text())
+    versions=json.loads((TOOLS/'inputs/versions.json').read_text())
+    manifest=json.loads((TOOLS/'inputs/omf/layout.json').read_text())
+    nasm=build_epb.bundled_nasm() if sys.platform=='win32' else 'nasm'
+    rows=registrations(); modules={}; results={}
+    with TemporaryDirectory(prefix='epb-attribution-') as directory:
+        scratch=Path(directory)
+        for target,version in versions.items():
+            counts=Counter(); replacements={}
+            for row in rows:
+                placement=row['targets'].get(target)
+                if placement:
+                    section=select_section(placement,runtime[target])
+                    replacements[(section['source'],section['address'])]=row
+            for section in runtime[target]:
+                if section.get('object',1) not in (1,2):
+                    continue
+                parts=assemble_audit(nasm,scratch,section['source'],section['bindings'])
+                row=replacements.get((section['source'],section['address']))
+                if row:
+                    if has_inline((ROOT/'src'/(row['source']+'.c')).read_text()):
+                        # Conservative: all source-owned instructions remain assembly risk
+                        # until independently audited marker ranges are implemented.
+                        counts['inline_or_mixed_upper_bound']+=parts['assembly']
+                    else:
+                        counts['c']+=parts['assembly']
+                    counts['data_or_padding']+=parts['data_or_padding']
+                else:
+                    counts.update(parts)
+            counts.update(assemble_audit(nasm,scratch,'hardware',
+                {'DATA_BASE':version['hardwareBase'],'FPU_OFFSET':version['fpuOffset']}))
+            for row in manifest['targets'][target]:
+                if row['object'] not in (1,2):
+                    continue
+                entry=manifest['inputs'][row['sha256']]
+                path=TOOLS/'inputs/omf'/entry['file']
+                if path not in modules:
+                    modules[path]=read_object(path.read_bytes())[0]
+                if modules[path][row['section']]['cls']=='CODE':
+                    counts['opaque_code']+=row['size']
+                else:
+                    counts['data_or_padding']+=row['size']
+            # The startup is an opaque historical object, not restored source C.
+            counts['opaque_code']+=sum(len(s.payload) for s in build_epb.link_startup(version))
+            assembly=counts['assembly']+counts['inline_or_mixed_upper_bound']
+            source_code=assembly+counts['c']
+            total=source_code+counts['opaque_code']
+            results[target]=dict(counts, source_owned_instruction_bytes=source_code,
+                code_and_opaque_bytes=total,
+                assembly_percent_of_source_owned=round(100*assembly/source_code,6),
+                assembly_percent_of_code_and_opaque=round(100*assembly/total,6),
+                opaque_percent=round(100*counts['opaque_code']/total,6))
+    return {'method':'NASM emitted instruction bytes; explicit db instruction annotations included; '
+            'table/padding directives excluded; mixed inline C conservatively charged in full; '
+            'historical CODE/startup objects remain opaque, not restored C',
+            'targets':results}
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=ROOT/'work/code-inventory.json')
+    args=parser.parse_args()
+    result=audit(); args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(result,indent=2))
+
+
+if __name__=='__main__':
+    main()

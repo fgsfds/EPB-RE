@@ -1,0 +1,58 @@
+# Exact C restoration workflow
+
+This setup adapts Fate-RE's compiler provenance, bounded diagnostics and exact acceptance approach to EPB. The original production build remains `python tools/build_epb.py`; it now compiles any registered C sections before constructing both executables. Python 3.10+ is required. Bundled compiler experiments use Windows and the pinned Watcom 10.5 compiler, W32RUN, DOSBox Staging 0.83.1 and its dependencies listed in `tools/inputs.sha256`. DOSBox runs with dummy video/audio and no console. No game assets or gameplay smoke are needed.
+
+The Watcom startup object's provenance is known; the original compiler for every game object is not. Do not treat the bundled compiler as an established match for all game code. NASM 3.02 and existing EPB OMF/LE helpers are retained. Fate-specific addresses, routines, binders, fixtures and coverage tables are not portable.
+
+## Commands
+
+```powershell
+python tools/restore.py context game_setup_helpers
+python tools/restore.py compile --build work/probe
+python tools/restore.py probe <registered-unit> --build work/probe
+python tools/restore.py validate --build work/restoration-build
+python tools/restore.py validate --full --build work/restoration-build
+python tools/restore.py doctor --build work/restoration-build
+```
+
+`context` prints matching runtime sections with counts and at most eight binding/relocation samples per target; add `--details` for complete evidence. `compile` builds registered units; `probe` compares one registered object's placed section against the current assembly baseline, including LE relocation tuples. `validate` rebuilds both production images and checks the fixed sizes and SHA-256 values in `tools/inputs/versions.json`. A passing report records source/tool and output hashes; input mutation during validation fails. `doctor` checks that evidence against current inputs and outputs. Full validation additionally runs tooling tests. There are no Fate behavioral fixture or game smoke commands in this port.
+
+## Registering a section
+
+`tools/data/restoration-units.json` registers restored sections. Each entry has `source` (relative to `src/`, without `.c`), a unique lowercase DOS `name` of at most eight characters, optional `flags` (default `/4r /s /or /bt=dos`), and explicit `targets` placements. For example, the structure is:
+
+```json
+{
+  "source": "game/candidate",
+  "name": "cand",
+  "flags": "/4r /s /or /bt=dos",
+  "targets": {
+    "retail-1.0": {
+      "source": "existing_runtime_source",
+      "section": 1,
+      "bindings": {"external_symbol_": [1, 1234]}
+    },
+    "update": {
+      "source": "existing_runtime_source",
+      "section": 1,
+      "bindings": {"external_symbol_": [1, 5678]}
+    }
+  }
+}
+```
+
+This is a schema example, not valid EPB bindings. Derive real bindings and OMF section indices from evidence. Include `address` in a placement when a source filename appears more than once in that target; ambiguous matches fail. Placement inherits size/address/object from that target's existing `runtime-layout.json` row. C replaces the complete runtime source section in the production build; each target may use a different unit if needed. Unregistered sections continue through NASM. Keep the assembly oracle for focused probes until an independent oracle exists. Whole-image acceptance always checks both versions, even if only one has a C placement.
+
+The port intentionally supports complete runtime sections first. Arbitrary leaf splitting, historical OMF replacement, switch-group binders, behavioral fixtures and coverage attribution require specific EPB implementations and tests before use. Do not claim those Fate features are present.
+
+## Compiler evidence and caches
+
+The driver in `tools/restoration_build.py` is adapted from Fate-RE. Use a named build directory directly under ignored `work/`. Source files are staged under their DOS object alias; headers are flattened by basename, with conflicts rejected. Resolve includes conservatively across preprocessor branches; computed or unresolved includes fail. Use ASCII DOS-compatible header names.
+
+Cache keys include transitive source/header hashes, flags, compiler/runner/DOSBox identities, driver hash, command and timezone. Cached object and log hashes are checked. Pending provenance is invalidated before compilation and previous outputs removed. Failed compiles cannot inherit an earlier success. Stage/source stability and freshness checks guard production placement. Historical OMF timestamps can vary; compare linked bytes/fixups rather than assuming object hashes must be stable across clean builds.
+
+Keep `work/<batch>` logs and candidate variants. Record only useful unresolved clues in `C-RESTORATION-ATTEMPTS.md`. Coverage reports must distinguish fresh C, historical objects, handwritten assembly, inline instructions and tables; this setup establishes no C coverage claim.
+
+## Tool provenance
+
+Compiler driver, recovery helper, diagnostics and bundled DOSBox/Watcom inputs were taken from the local Fate-RE restoration checkout at `c89786694055b284ea2d57598e44ebbc02cb3bf9` and adapted for EPB. Original input hashes and DOSBox GPL license are retained. `recover_watcom105.py` can reconstruct the pinned compiler from separately supplied verified Watcom 10.5 media and Open Watcom decoder sources; these media are not required for normal builds. Recovery uses upstream-attributed generated decoder source in ignored scratch.

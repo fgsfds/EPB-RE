@@ -1,0 +1,138 @@
+[
+  {
+    "source": "runtime/absval",
+    "name": "absval",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 666063,
+        "section": 1,
+        "bindings": {}
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 655155,
+        "section": 1,
+        "bindings": {}
+      }
+    }
+  },
+  {
+    "source": "runtime/minimum",
+    "name": "minimum",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 671655,
+        "section": 1,
+        "bindings": {}
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 660583,
+        "section": 1,
+        "bindings": {}
+      }
+    }
+  },
+  {
+    "source": "runtime/scratch",
+    "name": "scratch",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 673719,
+        "section": 1,
+        "bindings": {
+          "_scratch_a": [
+            3,
+            2894588
+          ],
+          "_scratch_b": [
+            3,
+            2894592
+          ]
+        }
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 662647,
+        "section": 1,
+        "bindings": {
+          "_scratch_a": [
+            3,
+            3490316
+          ],
+          "_scratch_b": [
+            3,
+            3490320
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "runtime/blkhead",
+    "name": "blkhead",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 673748,
+        "section": 1,
+        "bindings": {}
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 662676,
+        "section": 1,
+        "bindings": {}
+      }
+    }
+  },
+  {
+    "source": "runtime/psp",
+    "name": "psp",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 678479,
+        "section": 1,
+        "bindings": {
+          "_psp": [
+            3,
+            82928
+          ]
+        }
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 667407,
+        "section": 1,
+        "bindings": {
+          "_psp": [
+            3,
+            83088
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "runtime/noop",
+    "name": "noop",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 706243,
+        "section": 1,
+        "bindings": {}
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 695171,
+        "section": 1,
+        "bindings": {}
+      }
+    }
+  }
+]

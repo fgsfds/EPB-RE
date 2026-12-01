@@ -1,0 +1,40 @@
+{
+  "scope": "Both EPB production releases; instruction-byte attribution, historical CODE opaque",
+  "samples": [
+    {
+      "observed_utc": "2026-12-01T10:50:56+00:00",
+      "c_bytes_both_releases": 0
+    },
+    {
+      "observed_utc": "2026-12-01T10:58:51+00:00",
+      "c_bytes_both_releases": 86,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 319316,
+          "data_or_padding": 5054,
+          "c": 43,
+          "opaque_code": 328313,
+          "source_owned_instruction_bytes": 319359,
+          "code_and_opaque_bytes": 647672,
+          "assembly_percent_of_source_owned": 99.986536,
+          "assembly_percent_of_code_and_opaque": 49.302116,
+          "opaque_percent": 50.691245
+        },
+        "update": {
+          "assembly": 308409,
+          "data_or_padding": 4889,
+          "c": 43,
+          "opaque_code": 328342,
+          "source_owned_instruction_bytes": 308452,
+          "code_and_opaque_bytes": 636794,
+          "assembly_percent_of_source_owned": 99.986059,
+          "assembly_percent_of_code_and_opaque": 48.431518,
+          "opaque_percent": 51.56173
+        }
+      }
+    }
+  ],
+  "first_batch_seconds": 475.0,
+  "naive_whole_code_projection_active_days": 82.1,
+  "eta_limit": "One small leaf batch is not representative; no earlier measured EPB restoration history exists. Projection is not a reliable completion date and includes currently opaque CODE."
+}
