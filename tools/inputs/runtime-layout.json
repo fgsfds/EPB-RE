@@ -5667,11 +5667,12 @@
     {
       "source": "game_sprite_trigger",
       "address": 76672,
-      "size": 96,
+      "size": 84,
       "bindings": {
         "START_ADDRESS": "0x12b80",
         "GAME_UPDATE": 0,
-        "TRIGGER_HANDLER": "0x16030"
+        "TRIGGER_HANDLER": "0x16030",
+        "INCLUDE_ALIGNMENT": 0
       },
       "relocations": [
         [
@@ -5682,6 +5683,15 @@
           432
         ]
       ]
+    },
+    {
+      "source": "game_sprite_trigger_alignment",
+      "address": 76756,
+      "size": 12,
+      "bindings": {
+        "GAME_UPDATE": 0
+      },
+      "relocations": []
     },
     {
       "source": "game_sprite_tiles",

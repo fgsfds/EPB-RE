@@ -62,3 +62,7 @@ Compiler driver, recovery helper, diagnostics and bundled DOSBox/Watcom inputs w
 - The two map-tile family switches match `/4r /s /ot /bt=dos`. Size optimization (`/os`) creates sparse dispatch tables instead of the original comparison trees. Keep their 10-byte and 2-byte alignment spans in assembly; they earn no C credit.
 - Register-only `#pragma aux` identities with truthful input/output and clobber contracts can select callback-address registers without handwritten instructions. For CRT initialization, the actual call-site contract preserves ECX while allowing EAX/EDX scratch. Declaring an unnecessarily narrow initializer clobber set added an incorrect EDX save/restore.
 - A byte-to-full-register promotion is not interchangeable with an explicit full-register mask for exact matching. In the decimal-parser probe, MOVZX versus AND is a real instruction mismatch. Preserve defined upper-bit semantics rather than inventing a register getter with unsupported high bits.
+
+- Retail sprite-trigger dispatch requires a common post-switch success return with `/4r /s /ot /bt=dos`; early `return 1` cases duplicate the success sequence (90 bytes versus 84). The update variant matches size optimization (`/os`). Preserve each version's distinct control flow and retain trailing alignment as assembly.
+
+- The retail sprite-handler operand `0x1b0` is a relocated data pointer to the original `...` string, not an integer ID. Model it as an external data symbol. Identical instruction bytes without that OMF fixup fail the LE gate.

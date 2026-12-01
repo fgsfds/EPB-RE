@@ -72,6 +72,8 @@ loc_0044:
 loc_004e:
     mov eax, 1
     ret
+%if INCLUDE_ALIGNMENT
     lea eax, [dword eax + 0]
     lea edx, [dword edx + 0]
+%endif
 %endif

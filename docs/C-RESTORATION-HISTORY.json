@@ -96,9 +96,46 @@
       "previous_batch_seconds": 645.0,
       "new_c_bytes_both_releases": 454,
       "rolling_whole_code_projection_active_days": 21.1
+    },
+    {
+      "observed_utc": "2026-12-01T11:24:19+00:00",
+      "c_bytes_both_releases": 878,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 318907,
+          "data_or_padding": 5054,
+          "c": 452,
+          "opaque_code": 328313,
+          "source_owned_instruction_bytes": 319359,
+          "code_and_opaque_bytes": 647672,
+          "assembly_percent_of_source_owned": 99.858466,
+          "assembly_percent_of_code_and_opaque": 49.238967,
+          "opaque_percent": 50.691245
+        },
+        "update": {
+          "assembly": 308026,
+          "data_or_padding": 4889,
+          "c": 426,
+          "opaque_code": 328342,
+          "source_owned_instruction_bytes": 308452,
+          "code_and_opaque_bytes": 636794,
+          "assembly_percent_of_source_owned": 99.861891,
+          "assembly_percent_of_code_and_opaque": 48.371373,
+          "opaque_percent": 51.56173
+        }
+      },
+      "validation_input_snapshot_sha256": "db1ed4364f32e12e30be398708c980d22a5368045d94e5178b19e4d321546fd3",
+      "previous_batch_seconds": 351.0,
+      "new_c_bytes_both_releases": 84,
+      "latest_interval_whole_code_projection_active_days": 62.1,
+      "rolling_whole_code_projection_active_days": 28.7,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-01T10:58:51+00:00",
+      "eta_window_seconds": 1528.0,
+      "eta_window_c_bytes_both_releases": 792
     }
   ],
   "first_batch_seconds": 475.0,
   "naive_whole_code_projection_active_days": 82.1,
-  "eta_limit": "Measured completion intervals include research, integration, exact verification and publication overhead. Small batches do not predict large-routine or opaque-CODE throughput; hardware/ABI instructions may be irreducible."
+  "eta_limit": "Use up to three completed intervals for a steadier rolling slope. Times include research, integration, exact verification and publication overhead. Small batches do not predict large-routine or opaque-CODE throughput; hardware/ABI instructions may be irreducible."
 }

@@ -428,5 +428,31 @@
         }
       }
     }
+  },
+  {
+    "source": "game/sprite_trigger",
+    "name": "sprret",
+    "flags": "/4r /s /ot /bt=dos /dGAME_UPDATE=0",
+    "targets": {
+      "retail-1.0": {
+        "source": "game_sprite_trigger",
+        "address": 76672,
+        "section": 1,
+        "bindings": {
+          "sprite_trigger_": [
+            1,
+            11136
+          ],
+          "trigger_handler_": [
+            1,
+            24624
+          ],
+          "_trigger_message": [
+            3,
+            432
+          ]
+        }
+      }
+    }
   }
 ]
