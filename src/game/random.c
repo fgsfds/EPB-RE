@@ -8,7 +8,7 @@
 typedef struct DosTime { unsigned char hour, minute, second, hundredth; } DosTime;
 typedef char TimeWidthCheck[sizeof(DosTime)==4?1:-1];
 typedef char IndexWidthCheck[sizeof(unsigned)==4?1:-1];
-extern unsigned _dos_gettime(DosTime *);
+extern void _dos_gettime(DosTime *);
 #pragma aux _dos_gettime modify exact [eax];
 extern unsigned char RandomTable[2048];
 extern unsigned rndindex, sndindex;

@@ -5239,5 +5239,84 @@
         ]
       }
     }
+  },
+  {
+    "name": "ultracfg",
+    "source": "audio/ultracfg",
+    "flags": "/5r /s /ot /ol /or /bt=dos /mf /r /of+",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "b16da46e350eb1aed4edab71e7a3e338ab4d76aef1b492f94c59d7e0a99501ae",
+          "section": 1
+        },
+        "address": 550624,
+        "section": 1,
+        "bindings": {
+          "_ultrasnd": [
+            3,
+            68372
+          ],
+          "getenv_": [
+            1,
+            606886
+          ],
+          "_ustr": [
+            3,
+            2504692
+          ],
+          "strtol_": [
+            1,
+            607348
+          ],
+          "GetUltraCfg_": [
+            1,
+            485088
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            256
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "b16da46e350eb1aed4edab71e7a3e338ab4d76aef1b492f94c59d7e0a99501ae",
+          "section": 1
+        },
+        "address": 539552,
+        "section": 1,
+        "bindings": {
+          "_ultrasnd": [
+            3,
+            68532
+          ],
+          "getenv_": [
+            1,
+            595814
+          ],
+          "_ustr": [
+            3,
+            3100420
+          ],
+          "strtol_": [
+            1,
+            596276
+          ],
+          "GetUltraCfg_": [
+            1,
+            474016
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            256
+          ]
+        ]
+      }
+    }
   }
 ]
