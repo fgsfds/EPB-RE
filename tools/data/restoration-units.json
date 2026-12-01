@@ -5560,5 +5560,99 @@
         }
       }
     }
+  },
+  {
+    "name": "rticmp",
+    "source": "runtime/rticmp",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "23ff1050b3582451f94614004b7f1a0b580e402d986fe6f5f189e59d59ae9b93",
+          "section": 1
+        },
+        "address": 670488,
+        "section": 1,
+        "bindings": {
+          "compare_folded_": [
+            1,
+            604952
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            71
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "23ff1050b3582451f94614004b7f1a0b580e402d986fe6f5f189e59d59ae9b93",
+          "section": 1
+        },
+        "address": 659416,
+        "section": 1,
+        "bindings": {
+          "compare_folded_": [
+            1,
+            593880
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            71
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "rtnicmp",
+    "source": "runtime/rtnicmp",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "438a08287ec1124ce5f076cf4b9338246a022a1333ac7f6af6130a47d4c8ac13",
+          "section": 1
+        },
+        "address": 687244,
+        "section": 1,
+        "bindings": {
+          "compare_folded_bounded_": [
+            1,
+            621708
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            83
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "438a08287ec1124ce5f076cf4b9338246a022a1333ac7f6af6130a47d4c8ac13",
+          "section": 1
+        },
+        "address": 676172,
+        "section": 1,
+        "bindings": {
+          "compare_folded_bounded_": [
+            1,
+            610636
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            83
+          ]
+        ]
+      }
+    }
   }
 ]
