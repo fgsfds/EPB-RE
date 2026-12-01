@@ -860,14 +860,15 @@
     {
       "source": "math_runtime",
       "address": 670621,
-      "size": 119,
+      "size": 59,
       "bindings": {
         "START_ADDRESS": "0xa3b9d",
         "LINK_ADDRESS_1": "0x2c2af8",
         "LINK_ADDRESS_2": "0x2c2a74",
         "LINK_ADDRESS_3": "0x93b9d",
         "LINK_ADDRESS_4": "0x14044",
-        "LINK_ADDRESS_5": "0x2c2a78"
+        "LINK_ADDRESS_5": "0x2c2a78",
+        "PART": 1
       },
       "relocations": [
         [
@@ -890,37 +891,53 @@
           16,
           3,
           2894452
-        ],
+        ]
+      ]
+    },
+    {
+      "source": "math_runtime",
+      "address": 670680,
+      "size": 60,
+      "bindings": {
+        "START_ADDRESS": "0xa3bd8",
+        "LINK_ADDRESS_1": "0x2c2af8",
+        "LINK_ADDRESS_2": "0x2c2a74",
+        "LINK_ADDRESS_3": "0x93b9d",
+        "LINK_ADDRESS_4": "0x14044",
+        "LINK_ADDRESS_5": "0x2c2a78",
+        "PART": 2
+      },
+      "relocations": [
         [
-          65,
+          6,
           7,
           16,
           1,
           605085
         ],
         [
-          71,
+          12,
           7,
           16,
           3,
           2894584
         ],
         [
-          77,
+          18,
           7,
           16,
           3,
           81988
         ],
         [
-          96,
+          37,
           7,
           16,
           3,
           2894456
         ],
         [
-          102,
+          43,
           7,
           16,
           3,
@@ -10317,10 +10334,12 @@
     {
       "source": "game_sound_sprite_slots",
       "address": 93536,
-      "size": 368,
+      "size": 52,
       "bindings": {
         "START_ADDRESS": "0x16d60",
-        "GAME_UPDATE": 0
+        "GAME_UPDATE": 0,
+        "PART": 1,
+        "ORIGINAL_START_ADDRESS": "0x16d60"
       },
       "relocations": [
         [
@@ -10343,44 +10362,94 @@
           0,
           3,
           31820
-        ],
+        ]
+      ]
+    },
+    {
+      "source": "game_sound_sprite_slots",
+      "address": 93588,
+      "size": 12,
+      "bindings": {
+        "START_ADDRESS": "0x16d94",
+        "GAME_UPDATE": 0,
+        "PART": 2,
+        "ORIGINAL_START_ADDRESS": "0x16d60"
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_sound_sprite_slots",
+      "address": 93600,
+      "size": 52,
+      "bindings": {
+        "START_ADDRESS": "0x16da0",
+        "GAME_UPDATE": 0,
+        "PART": 3,
+        "ORIGINAL_START_ADDRESS": "0x16d60"
+      },
+      "relocations": [
         [
-          72,
+          8,
           7,
           0,
           3,
           31824
         ],
         [
-          93,
+          29,
           7,
           16,
           3,
           140336
         ],
         [
-          102,
+          38,
           7,
           0,
           3,
           31824
-        ],
+        ]
+      ]
+    },
+    {
+      "source": "game_sound_sprite_slots",
+      "address": 93652,
+      "size": 12,
+      "bindings": {
+        "START_ADDRESS": "0x16dd4",
+        "GAME_UPDATE": 0,
+        "PART": 4,
+        "ORIGINAL_START_ADDRESS": "0x16d60"
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_sound_sprite_slots",
+      "address": 93664,
+      "size": 240,
+      "bindings": {
+        "START_ADDRESS": "0x16de0",
+        "GAME_UPDATE": 0,
+        "PART": 5,
+        "ORIGINAL_START_ADDRESS": "0x16d60"
+      },
+      "relocations": [
         [
-          148,
+          20,
           7,
           16,
           3,
           2380994
         ],
         [
-          168,
+          40,
           7,
           16,
           3,
           1767332
         ],
         [
-          177,
+          49,
           7,
           16,
           3,
@@ -99729,14 +99798,15 @@
     {
       "source": "math_runtime",
       "address": 659549,
-      "size": 119,
+      "size": 59,
       "bindings": {
         "START_ADDRESS": "0xa105d",
         "LINK_ADDRESS_1": "0x354208",
         "LINK_ADDRESS_2": "0x354184",
         "LINK_ADDRESS_3": "0x9105d",
         "LINK_ADDRESS_4": "0x140e4",
-        "LINK_ADDRESS_5": "0x354188"
+        "LINK_ADDRESS_5": "0x354188",
+        "PART": 1
       },
       "relocations": [
         [
@@ -99759,37 +99829,53 @@
           16,
           3,
           3490180
-        ],
+        ]
+      ]
+    },
+    {
+      "source": "math_runtime",
+      "address": 659608,
+      "size": 60,
+      "bindings": {
+        "START_ADDRESS": "0xa1098",
+        "LINK_ADDRESS_1": "0x354208",
+        "LINK_ADDRESS_2": "0x354184",
+        "LINK_ADDRESS_3": "0x9105d",
+        "LINK_ADDRESS_4": "0x140e4",
+        "LINK_ADDRESS_5": "0x354188",
+        "PART": 2
+      },
+      "relocations": [
         [
-          65,
+          6,
           7,
           16,
           1,
           594013
         ],
         [
-          71,
+          12,
           7,
           16,
           3,
           3490312
         ],
         [
-          77,
+          18,
           7,
           16,
           3,
           82148
         ],
         [
-          96,
+          37,
           7,
           16,
           3,
           3490184
         ],
         [
-          102,
+          43,
           7,
           16,
           3,
@@ -109477,10 +109563,12 @@
     {
       "source": "game_sound_sprite_slots",
       "address": 93968,
-      "size": 528,
+      "size": 50,
       "bindings": {
         "START_ADDRESS": "0x16f10",
-        "GAME_UPDATE": 1
+        "GAME_UPDATE": 1,
+        "PART": 1,
+        "ORIGINAL_START_ADDRESS": "0x16f10"
       },
       "relocations": [
         [
@@ -109503,37 +109591,87 @@
           0,
           3,
           31856
-        ],
+        ]
+      ]
+    },
+    {
+      "source": "game_sound_sprite_slots",
+      "address": 94018,
+      "size": 14,
+      "bindings": {
+        "START_ADDRESS": "0x16f42",
+        "GAME_UPDATE": 1,
+        "PART": 2,
+        "ORIGINAL_START_ADDRESS": "0x16f10"
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_sound_sprite_slots",
+      "address": 94032,
+      "size": 50,
+      "bindings": {
+        "START_ADDRESS": "0x16f50",
+        "GAME_UPDATE": 1,
+        "PART": 3,
+        "ORIGINAL_START_ADDRESS": "0x16f10"
+      },
+      "relocations": [
         [
-          72,
+          8,
           7,
           0,
           3,
           31860
         ],
         [
-          91,
+          27,
           7,
           16,
           3,
           189680
         ],
         [
-          100,
+          36,
           7,
           0,
           3,
           31860
-        ],
+        ]
+      ]
+    },
+    {
+      "source": "game_sound_sprite_slots",
+      "address": 94082,
+      "size": 14,
+      "bindings": {
+        "START_ADDRESS": "0x16f82",
+        "GAME_UPDATE": 1,
+        "PART": 4,
+        "ORIGINAL_START_ADDRESS": "0x16f10"
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_sound_sprite_slots",
+      "address": 94096,
+      "size": 400,
+      "bindings": {
+        "START_ADDRESS": "0x16f90",
+        "GAME_UPDATE": 1,
+        "PART": 5,
+        "ORIGINAL_START_ADDRESS": "0x16f10"
+      },
+      "relocations": [
         [
-          156,
+          28,
           7,
           16,
           3,
           2433716
         ],
         [
-          384,
+          256,
           7,
           16,
           3,

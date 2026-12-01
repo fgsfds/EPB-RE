@@ -454,5 +454,305 @@
         }
       }
     }
+  },
+  {
+    "source": "runtime/strfmt",
+    "name": "strfmt",
+    "targets": {
+      "retail-1.0": {
+        "source": "stream_put_primary",
+        "address": 665510,
+        "section": 1,
+        "bindings": {
+          "@segment:_TEXT": [
+            1,
+            599974
+          ],
+          "format_engine_": [
+            1,
+            609652
+          ],
+          "sprintf_putc_": [
+            1,
+            599974
+          ],
+          "sprintf_": [
+            1,
+            599993
+          ],
+          "integer_abs_": [
+            1,
+            600041
+          ]
+        }
+      },
+      "update": {
+        "source": "stream_put_primary",
+        "address": 654438,
+        "section": 1,
+        "bindings": {
+          "@segment:_TEXT": [
+            1,
+            588902
+          ],
+          "format_engine_": [
+            1,
+            598580
+          ],
+          "sprintf_putc_": [
+            1,
+            588902
+          ],
+          "sprintf_": [
+            1,
+            588921
+          ],
+          "integer_abs_": [
+            1,
+            588969
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "runtime/strcall",
+    "name": "strcall",
+    "targets": {
+      "retail-1.0": {
+        "source": "runtime_stream_callback",
+        "address": 673542,
+        "section": 1,
+        "bindings": {
+          "@segment:_TEXT": [
+            1,
+            608006
+          ],
+          "format_engine_": [
+            1,
+            609652
+          ],
+          "target_first_": [
+            1,
+            621852
+          ],
+          "target_second_": [
+            1,
+            622241
+          ],
+          "put_character_": [
+            1,
+            608006
+          ],
+          "format_buffer_": [
+            1,
+            608025
+          ],
+          "first_thunk_": [
+            1,
+            608046
+          ],
+          "second_thunk_": [
+            1,
+            608051
+          ]
+        }
+      },
+      "update": {
+        "source": "runtime_stream_callback",
+        "address": 662470,
+        "section": 1,
+        "bindings": {
+          "@segment:_TEXT": [
+            1,
+            596934
+          ],
+          "format_engine_": [
+            1,
+            598580
+          ],
+          "target_first_": [
+            1,
+            610780
+          ],
+          "target_second_": [
+            1,
+            611169
+          ],
+          "put_character_": [
+            1,
+            596934
+          ],
+          "format_buffer_": [
+            1,
+            596953
+          ],
+          "first_thunk_": [
+            1,
+            596974
+          ],
+          "second_thunk_": [
+            1,
+            596979
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "game/sound_owner",
+    "name": "slotaret",
+    "flags": "/4r /s /ot /bt=dos /dSTRIDE=16 /dSLOT_FAMILY=0",
+    "targets": {
+      "retail-1.0": {
+        "source": "game_sound_sprite_slots",
+        "address": 93536,
+        "section": 1,
+        "bindings": {
+          "_sound_count_a": [
+            3,
+            31820
+          ],
+          "_sound_slots_a": [
+            3,
+            140464
+          ],
+          "find_sound_owner_a_": [
+            1,
+            28000
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "game/sound_owner",
+    "name": "slotbret",
+    "flags": "/4r /s /ot /bt=dos /dSTRIDE=16 /dSLOT_FAMILY=1",
+    "targets": {
+      "retail-1.0": {
+        "source": "game_sound_sprite_slots",
+        "address": 93600,
+        "section": 1,
+        "bindings": {
+          "_sound_count_b": [
+            3,
+            31824
+          ],
+          "_sound_slots_b": [
+            3,
+            140336
+          ],
+          "find_sound_owner_b_": [
+            1,
+            28064
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "game/sound_owner",
+    "name": "slotaupd",
+    "flags": "/4r /s /ot /bt=dos /dSTRIDE=44 /dSLOT_FAMILY=0",
+    "targets": {
+      "update": {
+        "source": "game_sound_sprite_slots",
+        "address": 93968,
+        "section": 1,
+        "bindings": {
+          "_sound_count_a": [
+            3,
+            31856
+          ],
+          "_sound_slots_a": [
+            3,
+            190032
+          ],
+          "find_sound_owner_a_": [
+            1,
+            28432
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "game/sound_owner",
+    "name": "slotbupd",
+    "flags": "/4r /s /ot /bt=dos /dSTRIDE=44 /dSLOT_FAMILY=1",
+    "targets": {
+      "update": {
+        "source": "game_sound_sprite_slots",
+        "address": 94032,
+        "section": 1,
+        "bindings": {
+          "_sound_count_b": [
+            3,
+            31860
+          ],
+          "_sound_slots_b": [
+            3,
+            189680
+          ],
+          "find_sound_owner_b_": [
+            1,
+            28496
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "runtime/exitreg",
+    "name": "exitreg",
+    "targets": {
+      "retail-1.0": {
+        "source": "math_runtime",
+        "address": 670680,
+        "section": 1,
+        "bindings": {
+          "_exit_count": [
+            3,
+            2894584
+          ],
+          "_exit_entries": [
+            3,
+            2894452
+          ],
+          "_exit_dispatch": [
+            3,
+            81988
+          ],
+          "run_exit_handlers_": [
+            1,
+            605085
+          ]
+        }
+      },
+      "update": {
+        "source": "math_runtime",
+        "address": 659608,
+        "section": 1,
+        "bindings": {
+          "_exit_count": [
+            3,
+            3490312
+          ],
+          "_exit_entries": [
+            3,
+            3490180
+          ],
+          "_exit_dispatch": [
+            3,
+            82148
+          ],
+          "run_exit_handlers_": [
+            1,
+            594013
+          ]
+        }
+      }
+    }
   }
 ]

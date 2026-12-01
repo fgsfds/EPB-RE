@@ -2,7 +2,20 @@
 bits 32
 org START_ADDRESS
 
+%ifndef PART
+%define PART 0
+%endif
+%ifndef ORIGINAL_START_ADDRESS
+%define ORIGINAL_START_ADDRESS START_ADDRESS
+%endif
+; The retained scan calls the two separately placed lookup routines.
+%if PART = 5 && GAME_UPDATE
+%define loc_0000 ORIGINAL_START_ADDRESS
+%define loc_0040 (ORIGINAL_START_ADDRESS + 64)
+%endif
+
 %if GAME_UPDATE
+%if PART = 0 || PART = 1
 loc_0000:
     push ebx
     push edx
@@ -26,9 +39,13 @@ loc_002f:
     pop edx
     pop ebx
     ret
+%endif
+%if PART = 0 || PART = 2
     db 0x8d, 0x80, 0x00, 0x00, 0x00, 0x00    ; lea eax, [eax]
     db 0x8d, 0x92, 0x00, 0x00, 0x00, 0x00    ; lea edx, [edx]
     db 0x8b, 0xc0    ; mov eax, eax
+%endif
+%if PART = 0 || PART = 3
 loc_0040:
     push ebx
     push edx
@@ -52,9 +69,13 @@ loc_006f:
     pop edx
     pop ebx
     ret
+%endif
+%if PART = 0 || PART = 4
     db 0x8d, 0x80, 0x00, 0x00, 0x00, 0x00    ; lea eax, [eax]
     db 0x8d, 0x92, 0x00, 0x00, 0x00, 0x00    ; lea edx, [edx]
     db 0x8b, 0xc0    ; mov eax, eax
+%endif
+%if PART = 0 || PART = 5
     push ebx
     push ecx
     push edx
@@ -203,7 +224,9 @@ loc_01f8:
     ret
     db 0x8d, 0x40, 0x00    ; lea eax, [eax]
     db 0x8b, 0xc9    ; mov ecx, ecx
+%endif
 %else
+%if PART = 0 || PART = 1
     push ebx
     push edx
     mov ebx, eax
@@ -227,8 +250,12 @@ loc_0031:
     pop edx
     pop ebx
     ret
+%endif
+%if PART = 0 || PART = 2
     db 0x8d, 0x80, 0x00, 0x00, 0x00, 0x00    ; lea eax, [eax]
     db 0x8d, 0x92, 0x00, 0x00, 0x00, 0x00    ; lea edx, [edx]
+%endif
+%if PART = 0 || PART = 3
     push ebx
     push edx
     mov ebx, eax
@@ -252,8 +279,12 @@ loc_0071:
     pop edx
     pop ebx
     ret
+%endif
+%if PART = 0 || PART = 4
     db 0x8d, 0x80, 0x00, 0x00, 0x00, 0x00    ; lea eax, [eax]
     db 0x8d, 0x92, 0x00, 0x00, 0x00, 0x00    ; lea edx, [edx]
+%endif
+%if PART = 0 || PART = 5
     push ebx
     push ecx
     push edx
@@ -342,4 +373,5 @@ loc_0160:
     pop ebx
     ret
     nop
+%endif
 %endif

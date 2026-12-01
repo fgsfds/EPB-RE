@@ -66,3 +66,8 @@ Compiler driver, recovery helper, diagnostics and bundled DOSBox/Watcom inputs w
 - Retail sprite-trigger dispatch requires a common post-switch success return with `/4r /s /ot /bt=dos`; early `return 1` cases duplicate the success sequence (90 bytes versus 84). The update variant matches size optimization (`/os`). Preserve each version's distinct control flow and retain trailing alignment as assembly.
 
 - The retail sprite-handler operand `0x1b0` is a relocated data pointer to the original `...` string, not an integer ID. Model it as an external data symbol. Identical instruction bytes without that OMF fixup fail the LE gate.
+
+- The CRT output callback accepts a full-width character argument even though it stores one byte. An `unsigned char` parameter emitted `mov bl,dl`; the pinned CRT uses `mov ebx,edx`. Keep the actual argument width and truncate only at the byte store.
+- The primary formatter sets the callback register before preparing the argument-slot and format registers. Its caller-stack variadic cursor uses the pinned Watcom ABI; changes to that setup require complete code and LE verification.
+- Exit registration publishes its callback entry before the count. Volatile access declarations retain that observable store order; a reordered pair has equal size but fails byte verification. The preserved dispatcher stays assembly until its complete replacement qualifies.
+- Sound-owner records are 16 bytes in retail and 44 bytes in the update, with the owner at offset zero. The C type has a compile-time width check. Each lookup is 52/50 instruction bytes; all 12/14 alignment bytes remain assembly.
