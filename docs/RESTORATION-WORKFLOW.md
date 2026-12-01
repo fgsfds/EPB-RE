@@ -102,3 +102,9 @@ Compiler driver, recovery helper, diagnostics and bundled DOSBox/Watcom inputs w
 
 - The second historical I/O batch qualifies eight complete sections (527 bytes per release). Prefer the real partial-write retry loop in EPB's 217-byte `__flush_`, rather than copying Fate's different flush algorithm. Use unsigned address arithmetic for transient cursor decrements after failure and wrapping unsigned arithmetic for buffered-count/seek updates. Read the initialized EBX buffer into EDI only after the NULL guard, and load EAX's reset buffer before clearing the count.
 - `crtstrm.h` models only the 20-byte field prefix and 8-byte stream links. The actual CRT record stride remains 26 bytes and must not be inferred from sizeof(Stream). All new sections' instruction ranges cover their complete CODE; original data, the DOS terminal syscall body and other unconverted sections remain original inputs.
+
+### Processor mode is a per-section hypothesis
+
+The complete random utility qualifies with `/5r /s /ot /or /bt=dos /mf /r`: Pentium mode selects its original XOR/byte-load scheduling and four-byte routine alignment. The same candidate under386 mode selects MOVZX and under486 speed mode aligns entries to16. Preserve evidence before changing flags; do not generalize one module's match to all game/CRT objects. The mode does not resolve the existing fwrite divide-high scheduling or allocfp partial-word prefix mismatches. Alignment bytes reproduced by the compiler remain padding, excluded through audited `[offset,length]` instruction metadata.
+
+For this game utility, flat memory model `/mf` also recovers original OMF group-frame identities `(1,2)`; `/ms` happened to produce identical final bound bytes with target frames `(5,None)`. Compare normalized original/generated OMF relocation forms and frames as well as the final byte/LE gate when qualifying a new compiler mode. Existing runtime sections keep their independently qualified modes.

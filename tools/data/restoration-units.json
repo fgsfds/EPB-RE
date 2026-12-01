@@ -3648,5 +3648,156 @@
         ]
       }
     }
+  },
+  {
+    "name": "random",
+    "source": "game/random",
+    "flags": "/5r /s /ot /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "6153148cbd4322d15125bf25e52c0f06ac42a4e25936922350e2a921d34296dd",
+          "section": 1
+        },
+        "address": 647072,
+        "section": 1,
+        "bindings": {
+          "_dos_gettime_": [
+            1,
+            608157
+          ],
+          "_rndindex": [
+            3,
+            2891248
+          ],
+          "_sndindex": [
+            3,
+            80572
+          ],
+          "_RandomTable": [
+            3,
+            78524
+          ],
+          "GetRandomNumberSeed_": [
+            1,
+            581536
+          ],
+          "InitializeRandomNumberGenerator_": [
+            1,
+            581592
+          ],
+          "SetRandomNumberIndex_": [
+            1,
+            581700
+          ],
+          "GetRandomNumberIndex_": [
+            1,
+            581708
+          ],
+          "GameRandom_": [
+            1,
+            581716
+          ],
+          "Random_": [
+            1,
+            581740
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            162
+          ],
+          [
+            164,
+            6
+          ],
+          [
+            172,
+            6
+          ],
+          [
+            180,
+            23
+          ],
+          [
+            204,
+            23
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "6153148cbd4322d15125bf25e52c0f06ac42a4e25936922350e2a921d34296dd",
+          "section": 1
+        },
+        "address": 636000,
+        "section": 1,
+        "bindings": {
+          "_dos_gettime_": [
+            1,
+            597085
+          ],
+          "_rndindex": [
+            3,
+            3486976
+          ],
+          "_sndindex": [
+            3,
+            80732
+          ],
+          "_RandomTable": [
+            3,
+            78684
+          ],
+          "GetRandomNumberSeed_": [
+            1,
+            570464
+          ],
+          "InitializeRandomNumberGenerator_": [
+            1,
+            570520
+          ],
+          "SetRandomNumberIndex_": [
+            1,
+            570628
+          ],
+          "GetRandomNumberIndex_": [
+            1,
+            570636
+          ],
+          "GameRandom_": [
+            1,
+            570644
+          ],
+          "Random_": [
+            1,
+            570668
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            162
+          ],
+          [
+            164,
+            6
+          ],
+          [
+            172,
+            6
+          ],
+          [
+            180,
+            23
+          ],
+          [
+            204,
+            23
+          ]
+        ]
+      }
+    }
   }
 ]
