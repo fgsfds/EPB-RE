@@ -3593,5 +3593,60 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtcnvs2d",
+    "name": "rtcnvs2d",
+    "flags": "/4r /s /or /bt=dos /ms /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "d0e3258374329fe130fb276f6fadb2104e462102dc44743a8d4738c9461697d2",
+          "section": 1
+        },
+        "address": 693087,
+        "section": 1,
+        "bindings": {
+          "parse_double_": [
+            1,
+            608488
+          ],
+          "scan_converter_": [
+            1,
+            627551
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            14
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "d0e3258374329fe130fb276f6fadb2104e462102dc44743a8d4738c9461697d2",
+          "section": 1
+        },
+        "address": 682015,
+        "section": 1,
+        "bindings": {
+          "parse_double_": [
+            1,
+            597416
+          ],
+          "scan_converter_": [
+            1,
+            616479
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            14
+          ]
+        ]
+      }
+    }
   }
 ]

@@ -1048,6 +1048,47 @@
       "eta_anchor_utc": "2026-12-01T17:07:24+00:00",
       "eta_window_seconds": 3563.0,
       "eta_window_c_bytes_both_releases": 1424
+    },
+    {
+      "observed_utc": "2026-12-01T18:19:04+00:00",
+      "c_bytes_both_releases": 12996,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317214,
+          "data_or_padding": 5054,
+          "c": 6513,
+          "opaque_code": 323945,
+          "c_from_omf": 4368,
+          "source_owned_instruction_bytes": 323727,
+          "code_and_opaque_bytes": 647672,
+          "assembly_percent_of_source_owned": 97.98812,
+          "assembly_percent_of_code_and_opaque": 48.977569,
+          "opaque_percent": 50.01683
+        },
+        "update": {
+          "assembly": 306337,
+          "data_or_padding": 4889,
+          "c": 6483,
+          "opaque_code": 323974,
+          "c_from_omf": 4368,
+          "source_owned_instruction_bytes": 312820,
+          "code_and_opaque_bytes": 636794,
+          "assembly_percent_of_source_owned": 97.927562,
+          "assembly_percent_of_code_and_opaque": 48.106138,
+          "opaque_percent": 50.875793
+        }
+      },
+      "validation_input_snapshot_sha256": "257d34f00f73912b802cca237f9903f835c9912047a7fa2fd327ba5ae74b082a",
+      "previous_batch_seconds": 737.0,
+      "new_c_bytes_both_releases": 28,
+      "new_c_from_omf_both_releases": 28,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "latest_interval_whole_code_projection_active_days": 387.3,
+      "rolling_whole_code_projection_active_days": 44.1,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-01T17:16:22+00:00",
+      "eta_window_seconds": 3762.0,
+      "eta_window_c_bytes_both_releases": 1254
     }
   ],
   "first_batch_seconds": 475.0,
