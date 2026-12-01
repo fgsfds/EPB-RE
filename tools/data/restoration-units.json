@@ -6130,5 +6130,195 @@
         }
       }
     }
+  },
+  {
+    "name": "itoa",
+    "source": "runtime/itoa",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "51603e6002756f71002d5120db15c9ed480c39d0e39528c037cc3849f404b7c1",
+          "section": 1
+        },
+        "address": 691420,
+        "section": 1,
+        "bindings": {
+          "_Alphabet": [
+            1,
+            625884
+          ],
+          "utoa_": [
+            1,
+            625921
+          ],
+          "itoa_": [
+            1,
+            625995
+          ]
+        },
+        "instruction_ranges": [
+          [
+            37,
+            101
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/itoa.c": "1327e579a8c6d318aa776da4ebe543cfc888b200f73e1f3bf928c3e49d86b194"
+          },
+          "declarations": {
+            "src/runtime/itoa.c:divide_remainder": "82fa365e98592aac48a64ad2e6b86fe07e2f7993f4d749f0619aabdb17709cef"
+          },
+          "code_sha256": "7af9561883e69f1634b84bf6ed2ba12b52504d627d716cf490142e6047805a0b",
+          "ranges": [
+            {
+              "offset": 67,
+              "bytes": "31d2f7338903",
+              "declaration": "src/runtime/itoa.c:divide_remainder"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "51603e6002756f71002d5120db15c9ed480c39d0e39528c037cc3849f404b7c1",
+          "section": 1
+        },
+        "address": 680348,
+        "section": 1,
+        "bindings": {
+          "_Alphabet": [
+            1,
+            614812
+          ],
+          "utoa_": [
+            1,
+            614849
+          ],
+          "itoa_": [
+            1,
+            614923
+          ]
+        },
+        "instruction_ranges": [
+          [
+            37,
+            101
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/itoa.c": "1327e579a8c6d318aa776da4ebe543cfc888b200f73e1f3bf928c3e49d86b194"
+          },
+          "declarations": {
+            "src/runtime/itoa.c:divide_remainder": "82fa365e98592aac48a64ad2e6b86fe07e2f7993f4d749f0619aabdb17709cef"
+          },
+          "code_sha256": "7af9561883e69f1634b84bf6ed2ba12b52504d627d716cf490142e6047805a0b",
+          "ranges": [
+            {
+              "offset": 67,
+              "bytes": "31d2f7338903",
+              "declaration": "src/runtime/itoa.c:divide_remainder"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "ltoa",
+    "source": "runtime/ltoa",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "006164df981449ea488186a2410e2932f45b2048d40b6ccc12e2ced25c5bb95c",
+          "section": 1
+        },
+        "address": 665307,
+        "section": 1,
+        "bindings": {
+          "_Alphabet": [
+            1,
+            599771
+          ],
+          "ultoa_": [
+            1,
+            599808
+          ],
+          "ltoa_": [
+            1,
+            599882
+          ]
+        },
+        "instruction_ranges": [
+          [
+            37,
+            101
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/ltoa.c": "0a51c3b7a6c086f76c2f94b6c9b5445ddcae546f0e3edbe1198f14ddcadba3ef"
+          },
+          "declarations": {
+            "src/runtime/ltoa.c:divide_quotient": "440ef046afd95f45e9d8addeb4c722da4a5e57d87cf1e712fb8d0693115de0f5"
+          },
+          "code_sha256": "ffb83937442204ebe646f8bc337774545d4de68a99a9080d0223a053fb6cf4fb",
+          "ranges": [
+            {
+              "offset": 67,
+              "bytes": "31d2f7338913",
+              "declaration": "src/runtime/ltoa.c:divide_quotient"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "006164df981449ea488186a2410e2932f45b2048d40b6ccc12e2ced25c5bb95c",
+          "section": 1
+        },
+        "address": 654235,
+        "section": 1,
+        "bindings": {
+          "_Alphabet": [
+            1,
+            588699
+          ],
+          "ultoa_": [
+            1,
+            588736
+          ],
+          "ltoa_": [
+            1,
+            588810
+          ]
+        },
+        "instruction_ranges": [
+          [
+            37,
+            101
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/ltoa.c": "0a51c3b7a6c086f76c2f94b6c9b5445ddcae546f0e3edbe1198f14ddcadba3ef"
+          },
+          "declarations": {
+            "src/runtime/ltoa.c:divide_quotient": "440ef046afd95f45e9d8addeb4c722da4a5e57d87cf1e712fb8d0693115de0f5"
+          },
+          "code_sha256": "ffb83937442204ebe646f8bc337774545d4de68a99a9080d0223a053fb6cf4fb",
+          "ranges": [
+            {
+              "offset": 67,
+              "bytes": "31d2f7338913",
+              "declaration": "src/runtime/ltoa.c:divide_quotient"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
