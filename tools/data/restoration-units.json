@@ -1089,5 +1089,49 @@
         }
       }
     }
+  },
+  {
+    "source": "runtime/clflush",
+    "name": "clflush",
+    "targets": {
+      "retail-1.0": {
+        "source": "runtime_exit_branch",
+        "address": 670560,
+        "section": 1,
+        "bindings": {
+          "read_clock_ticks_": [
+            1,
+            621522
+          ],
+          "flush_stream_": [
+            1,
+            612949
+          ],
+          "flush_all_streams_": [
+            1,
+            621562
+          ]
+        }
+      },
+      "update": {
+        "source": "runtime_exit_branch",
+        "address": 659488,
+        "section": 1,
+        "bindings": {
+          "read_clock_ticks_": [
+            1,
+            610450
+          ],
+          "flush_stream_": [
+            1,
+            601877
+          ],
+          "flush_all_streams_": [
+            1,
+            610490
+          ]
+        }
+      }
+    }
   }
 ]
