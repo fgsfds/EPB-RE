@@ -2785,5 +2785,148 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtclose",
+    "name": "rtclose",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "561edf82824436baea3f259eb203aba75de629f8bc726abc9027d2f32c387b5d",
+          "section": 1
+        },
+        "address": 665609,
+        "section": 1,
+        "bindings": {
+          "_open_streams": [
+            3,
+            2894596
+          ],
+          "shutdown_stream_record_": [
+            1,
+            600118
+          ],
+          "close_stream_record_": [
+            1,
+            600252
+          ],
+          "release_stream_": [
+            1,
+            612856
+          ],
+          "process_id_": [
+            1,
+            612943
+          ],
+          "hex_digit_": [
+            1,
+            600139
+          ],
+          "flush_buffered_stream_": [
+            1,
+            612949
+          ],
+          "stream_position_": [
+            1,
+            613166
+          ],
+          "seek_descriptor_": [
+            1,
+            604811
+          ],
+          "close_descriptor_": [
+            1,
+            613232
+          ],
+          "free_buffer_": [
+            1,
+            604631
+          ],
+          "temporary_name_": [
+            1,
+            600151
+          ],
+          "remove_file_": [
+            1,
+            613285
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            323
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "561edf82824436baea3f259eb203aba75de629f8bc726abc9027d2f32c387b5d",
+          "section": 1
+        },
+        "address": 654537,
+        "section": 1,
+        "bindings": {
+          "_open_streams": [
+            3,
+            3490324
+          ],
+          "shutdown_stream_record_": [
+            1,
+            589046
+          ],
+          "close_stream_record_": [
+            1,
+            589180
+          ],
+          "release_stream_": [
+            1,
+            601784
+          ],
+          "process_id_": [
+            1,
+            601871
+          ],
+          "hex_digit_": [
+            1,
+            589067
+          ],
+          "flush_buffered_stream_": [
+            1,
+            601877
+          ],
+          "stream_position_": [
+            1,
+            602094
+          ],
+          "seek_descriptor_": [
+            1,
+            593752
+          ],
+          "close_descriptor_": [
+            1,
+            602160
+          ],
+          "free_buffer_": [
+            1,
+            593572
+          ],
+          "temporary_name_": [
+            1,
+            589079
+          ],
+          "remove_file_": [
+            1,
+            602213
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            323
+          ]
+        ]
+      }
+    }
   }
 ]
