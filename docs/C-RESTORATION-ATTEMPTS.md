@@ -2,7 +2,7 @@
 
 ## CRT decimal parsing (`runtime_stream_byte`, `runtime_stream_char`)
 
-Watcom 10.5 (`1b97a68f...`), `/4r /s /os /bt=dos`: forcing loaded table bytes and promoted sign values through register identities reached 109 bytes, but MOVZX replaces the original AND at +7. Explicit full-register masks then match the first loop, but defined union-based sign widening adds an ENTER/stack slot at +3 (128 bytes total). Three distinct probes are preserved in `work/round3/`; no production registration or coverage credit. Next useful hypothesis: isolate sign widening in a register-only operation with a provably initialized full-width value, without keeping a union addressable across control flow.
+Watcom 10.5 `/4r /s /or /bt=dos`: explicit initialized unions were tested after the trimming-helper result. Initializing from the text address, zero, or an EDX zero identity produces 135/137/139 bytes versus 109. The compiler moves the text pointer to ESI and shuttles the union through EAX; forcing the byte increment into DL does not fix the full-word allocation. Three complete variants and both releases' raw byte/LE comparisons are archived in `work/parser-union/variants/`. Earlier mask/sign-widening variants remain in `work/round3/`. No production registration or coverage credit. Next useful question: isolate an initialized word with its low byte in EDX without carrying a union across the loop or introducing a full-word startup initialization absent in the native routine.
 
 ## Update sound-sprite scan (395 instruction bytes)
 

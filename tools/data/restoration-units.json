@@ -930,5 +930,51 @@
         }
       }
     }
+  },
+  {
+    "source": "runtime/trimfrac",
+    "name": "trimfrac",
+    "targets": {
+      "retail-1.0": {
+        "source": "path_runtime",
+        "address": 692992,
+        "section": 1,
+        "bindings": {}
+      },
+      "update": {
+        "source": "path_runtime",
+        "address": 681920,
+        "section": 1,
+        "bindings": {}
+      }
+    }
+  },
+  {
+    "source": "runtime/heapswap",
+    "name": "heapswap",
+    "targets": {
+      "retail-1.0": {
+        "source": "system_runtime",
+        "address": 692011,
+        "section": 1,
+        "bindings": {
+          "_heap_allocation_control": [
+            3,
+            83092
+          ]
+        }
+      },
+      "update": {
+        "source": "system_runtime",
+        "address": 680939,
+        "section": 1,
+        "bindings": {
+          "_heap_allocation_control": [
+            3,
+            83252
+          ]
+        }
+      }
+    }
   }
 ]

@@ -1174,7 +1174,7 @@
     {
       "source": "system_runtime",
       "address": 691906,
-      "size": 121,
+      "size": 105,
       "bindings": {
         "START_ADDRESS": "0xa8ec2",
         "LINK_ADDRESS_1": "0x14412",
@@ -1182,7 +1182,8 @@
         "LINK_ADDRESS_3": "0xacb74",
         "LINK_ADDRESS_4": "0x937c7",
         "LINK_ADDRESS_5": "0x937bc",
-        "LINK_ADDRESS_6": "0x14494"
+        "LINK_ADDRESS_6": "0x14494",
+        "PART": 1
       },
       "relocations": [
         [
@@ -1219,16 +1220,33 @@
           16,
           1,
           604092
-        ],
+        ]
+      ]
+    },
+    {
+      "source": "system_runtime",
+      "address": 692011,
+      "size": 16,
+      "bindings": {
+        "START_ADDRESS": "0xa8ec2",
+        "LINK_ADDRESS_1": "0x14412",
+        "LINK_ADDRESS_2": "0x14498",
+        "LINK_ADDRESS_3": "0xacb74",
+        "LINK_ADDRESS_4": "0x937c7",
+        "LINK_ADDRESS_5": "0x937bc",
+        "LINK_ADDRESS_6": "0x14494",
+        "PART": 2
+      },
+      "relocations": [
         [
-          109,
+          4,
           7,
           16,
           3,
           83092
         ],
         [
-          115,
+          10,
           7,
           16,
           3,
@@ -1239,10 +1257,22 @@
     {
       "source": "path_runtime",
       "address": 692758,
-      "size": 329,
+      "size": 234,
       "bindings": {
         "START_ADDRESS": "0xa9216",
-        "LINK_ADDRESS_1": "0xad1a9"
+        "LINK_ADDRESS_1": "0xad1a9",
+        "PART": 1
+      },
+      "relocations": []
+    },
+    {
+      "source": "path_runtime",
+      "address": 692992,
+      "size": 95,
+      "bindings": {
+        "START_ADDRESS": "0xa9216",
+        "LINK_ADDRESS_1": "0xad1a9",
+        "PART": 2
       },
       "relocations": []
     },
@@ -100202,7 +100232,7 @@
     {
       "source": "system_runtime",
       "address": 680834,
-      "size": 121,
+      "size": 105,
       "bindings": {
         "START_ADDRESS": "0xa6382",
         "LINK_ADDRESS_1": "0x144b2",
@@ -100210,7 +100240,8 @@
         "LINK_ADDRESS_3": "0xaa034",
         "LINK_ADDRESS_4": "0x90c77",
         "LINK_ADDRESS_5": "0x90c6c",
-        "LINK_ADDRESS_6": "0x14534"
+        "LINK_ADDRESS_6": "0x14534",
+        "PART": 1
       },
       "relocations": [
         [
@@ -100247,16 +100278,33 @@
           16,
           1,
           593004
-        ],
+        ]
+      ]
+    },
+    {
+      "source": "system_runtime",
+      "address": 680939,
+      "size": 16,
+      "bindings": {
+        "START_ADDRESS": "0xa6382",
+        "LINK_ADDRESS_1": "0x144b2",
+        "LINK_ADDRESS_2": "0x14538",
+        "LINK_ADDRESS_3": "0xaa034",
+        "LINK_ADDRESS_4": "0x90c77",
+        "LINK_ADDRESS_5": "0x90c6c",
+        "LINK_ADDRESS_6": "0x14534",
+        "PART": 2
+      },
+      "relocations": [
         [
-          109,
+          4,
           7,
           16,
           3,
           83252
         ],
         [
-          115,
+          10,
           7,
           16,
           3,
@@ -100267,10 +100315,22 @@
     {
       "source": "path_runtime",
       "address": 681686,
-      "size": 329,
+      "size": 234,
       "bindings": {
         "START_ADDRESS": "0xa66d6",
-        "LINK_ADDRESS_1": "0xaa669"
+        "LINK_ADDRESS_1": "0xaa669",
+        "PART": 1
+      },
+      "relocations": []
+    },
+    {
+      "source": "path_runtime",
+      "address": 681920,
+      "size": 95,
+      "bindings": {
+        "START_ADDRESS": "0xa66d6",
+        "LINK_ADDRESS_1": "0xaa669",
+        "PART": 2
       },
       "relocations": []
     },
