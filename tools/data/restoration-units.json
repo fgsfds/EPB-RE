@@ -5469,5 +5469,96 @@
         ]
       }
     }
+  },
+  {
+    "name": "ioalloc",
+    "source": "runtime/ioalloc",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "83bab5df48a30832191230f8b3b53a509a7077202b97ffc1c2dac968dc8d3242",
+          "section": 1
+        },
+        "address": 684080,
+        "section": 1,
+        "bindings": {
+          "__chktty_": [
+            1,
+            613753
+          ],
+          "malloc_": [
+            1,
+            604404
+          ],
+          "__ioalloc_": [
+            1,
+            618544
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            119
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "83bab5df48a30832191230f8b3b53a509a7077202b97ffc1c2dac968dc8d3242",
+          "section": 1
+        },
+        "address": 673008,
+        "section": 1,
+        "bindings": {
+          "__chktty_": [
+            1,
+            602681
+          ],
+          "malloc_": [
+            1,
+            593345
+          ],
+          "__ioalloc_": [
+            1,
+            607472
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            119
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "rtfprint",
+    "source": "runtime/rtfprint",
+    "targets": {
+      "retail-1.0": {
+        "source": "process_runtime",
+        "address": 667173,
+        "section": 1,
+        "bindings": {
+          "stream_format_": [
+            1,
+            609525
+          ]
+        }
+      },
+      "update": {
+        "source": "process_runtime",
+        "address": 656087,
+        "section": 1,
+        "bindings": {
+          "stream_format_": [
+            1,
+            598453
+          ]
+        }
+      }
+    }
   }
 ]
