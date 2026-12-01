@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Binary exponent extraction (111 bytes)
+
+Complete bounded C variants 101/99/111 are retained under `work/omf-frexp/variants/` with `/4r /s /or /bt=dos /ms /r /fpi87`. The 111-byte source has the native argument copies, stack/register homes and masks except for the exponent's narrow load/AND versus native widened load/AND, redundant-extension placement, and final floating-load/output-store schedule. Keep `work/omf-frexp/baseline-111.c`. Ordinary `input != 0.0` generates the native integer signed-zero test; unsigned-short union reads can legitimately compile into masked DWORD stack loads. This machine widening is not by itself a C object-bounds violation: the candidate only accesses its four halfwords inside an eight-byte union. No uint32 pointer cast beyond that object is needed. The complete bytes still differ and receive no credit. Next: recover the typed exponent/sign-field lifetimes and final result schedule without introducing a source overread or authored filler.
+
 ## Shared linked-list utility (185 bytes)
 
 A complete alias-safe representation-copy candidate emits 545 bytes versus 185 with `/5r /s /ot /or /bt=dos /mf /r`; retained under `work/omf-list/variants/`. Concrete audio callers use their own pointer-link types, so generic `void **` slot accesses require a compatible-type contract rather than an unchecked cast. Four-byte memcpy requests preserve representation access but expand into copy machinery instead of native scalar transfers. Private LockEnd at132 and the real DPMI helpers were inspected: the helpers modify EAX/EDX and preserve EBX/ECX and other GP registers. No registration or credit. Next: a defined common link representation shared with restored callers, or compiler-supported alias-safe scalar transfers. Do not count raw pointer-type punning as qualified merely because it compiles closely.

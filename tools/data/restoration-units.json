@@ -3874,5 +3874,425 @@
         ]
       }
     }
+  },
+  {
+    "name": "rtmerr",
+    "source": "runtime/rtmerr",
+    "flags": "/4r /s /or /bt=dos /ms /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "0e7fa19a1405c1dfe027549c81c4e165a14748d4fd6f78c8cbb1f6c0c59b75da",
+          "section": 1
+        },
+        "address": 709603,
+        "section": 1,
+        "bindings": {
+          "__RWD_matherr": [
+            3,
+            83368
+          ],
+          "__get_std_stream_": [
+            1,
+            645429
+          ],
+          "_Msgs": [
+            3,
+            31688
+          ],
+          "fputs_": [
+            1,
+            613414
+          ],
+          "@segment:CONST": [
+            3,
+            31112
+          ],
+          "fputc_": [
+            1,
+            613537
+          ],
+          "__rterrmsg_": [
+            1,
+            644073
+          ],
+          "__set_EDOM_": [
+            1,
+            613701
+          ],
+          "__set_ERANGE_": [
+            1,
+            613718
+          ],
+          "_set_matherr_": [
+            1,
+            644067
+          ],
+          "_matherr_": [
+            1,
+            644145
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            125
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "0e7fa19a1405c1dfe027549c81c4e165a14748d4fd6f78c8cbb1f6c0c59b75da",
+          "section": 1
+        },
+        "address": 698531,
+        "section": 1,
+        "bindings": {
+          "__RWD_matherr": [
+            3,
+            83528
+          ],
+          "__get_std_stream_": [
+            1,
+            634357
+          ],
+          "_Msgs": [
+            3,
+            31724
+          ],
+          "fputs_": [
+            1,
+            602342
+          ],
+          "@segment:CONST": [
+            3,
+            31148
+          ],
+          "fputc_": [
+            1,
+            602465
+          ],
+          "__rterrmsg_": [
+            1,
+            633001
+          ],
+          "__set_EDOM_": [
+            1,
+            602629
+          ],
+          "__set_ERANGE_": [
+            1,
+            602646
+          ],
+          "_set_matherr_": [
+            1,
+            632995
+          ],
+          "_matherr_": [
+            1,
+            633073
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            125
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "rtmath2e",
+    "source": "runtime/rtmath2e",
+    "flags": "/4r /s /or /of /bt=dos /ms /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "07aee6600ac24928b271ee7770f42a797dd59cd46589f4c0a6ffdda8a46a09b7",
+          "section": 1
+        },
+        "address": 706823,
+        "section": 1,
+        "bindings": {
+          "__math2err_": [
+            1,
+            641297
+          ],
+          "_MathFuncNames": [
+            3,
+            83244
+          ],
+          "__HugeValue": [
+            3,
+            31568
+          ],
+          "_matherr_": [
+            1,
+            644145
+          ],
+          "__math1err_": [
+            1,
+            641287
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            229
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "07aee6600ac24928b271ee7770f42a797dd59cd46589f4c0a6ffdda8a46a09b7",
+          "section": 1
+        },
+        "address": 695751,
+        "section": 1,
+        "bindings": {
+          "__math2err_": [
+            1,
+            630225
+          ],
+          "_MathFuncNames": [
+            3,
+            83404
+          ],
+          "__HugeValue": [
+            3,
+            31604
+          ],
+          "_matherr_": [
+            1,
+            633073
+          ],
+          "__math1err_": [
+            1,
+            630215
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            229
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "rtmath87",
+    "source": "runtime/rtmath87",
+    "flags": "/4r /s /or /of /bt=dos /ms /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "84bd1a4aec9297a4868a60c4887977576b69ea583f4f0d250eb3f642cc875839",
+          "section": 1
+        },
+        "address": 707052,
+        "section": 1,
+        "bindings": {
+          "__math1err_": [
+            1,
+            641287
+          ],
+          "__math87_err_": [
+            1,
+            641516
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            123
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "84bd1a4aec9297a4868a60c4887977576b69ea583f4f0d250eb3f642cc875839",
+          "section": 1
+        },
+        "address": 695980,
+        "section": 1,
+        "bindings": {
+          "__math1err_": [
+            1,
+            630215
+          ],
+          "__math87_err_": [
+            1,
+            630444
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            123
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "rtpowerr",
+    "source": "runtime/rtpowerr",
+    "flags": "/4r /s /or /of /bt=dos /ms /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "c3e1e8a0b47f15311feb030799a9aff0a9ac79b0e13dca490c51c6d225acba69",
+          "section": 1
+        },
+        "address": 689344,
+        "section": 1,
+        "bindings": {
+          "__math2err_": [
+            1,
+            641297
+          ],
+          "__pow87_err_": [
+            1,
+            623808
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            137
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "c3e1e8a0b47f15311feb030799a9aff0a9ac79b0e13dca490c51c6d225acba69",
+          "section": 1
+        },
+        "address": 678272,
+        "section": 1,
+        "bindings": {
+          "__math2err_": [
+            1,
+            630225
+          ],
+          "__pow87_err_": [
+            1,
+            612736
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            137
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "rtlogerr",
+    "source": "runtime/rtlogerr",
+    "flags": "/4r /s /or /of /bt=dos /ms /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "7909a6cd3ee0f6f289b03b3d926f414ecf3541e9a541e6a188993335d511b10c",
+          "section": 1
+        },
+        "address": 711025,
+        "section": 1,
+        "bindings": {
+          "__math1err_": [
+            1,
+            641287
+          ],
+          "__log87_err_": [
+            1,
+            645489
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            60
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "7909a6cd3ee0f6f289b03b3d926f414ecf3541e9a541e6a188993335d511b10c",
+          "section": 1
+        },
+        "address": 699953,
+        "section": 1,
+        "bindings": {
+          "__math1err_": [
+            1,
+            630215
+          ],
+          "__log87_err_": [
+            1,
+            634417
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            60
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "mcbthunk",
+    "source": "runtime/mcbthunk",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 710960,
+        "section": 1,
+        "bindings": {
+          "default_math_status_": [
+            1,
+            645686
+          ],
+          "default_math_callback_": [
+            1,
+            645424
+          ]
+        }
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 699888,
+        "section": 1,
+        "bindings": {
+          "default_math_status_": [
+            1,
+            634614
+          ],
+          "default_math_callback_": [
+            1,
+            634352
+          ]
+        }
+      }
+    }
   }
 ]

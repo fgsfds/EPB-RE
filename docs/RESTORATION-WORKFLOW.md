@@ -108,3 +108,9 @@ Compiler driver, recovery helper, diagnostics and bundled DOSBox/Watcom inputs w
 The complete random utility qualifies with `/5r /s /ot /or /bt=dos /mf /r`: Pentium mode selects its original XOR/byte-load scheduling and four-byte routine alignment. The same candidate under386 mode selects MOVZX and under486 speed mode aligns entries to16. Preserve evidence before changing flags; do not generalize one module's match to all game/CRT objects. The mode does not resolve the existing fwrite divide-high scheduling or allocfp partial-word prefix mismatches. Alignment bytes reproduced by the compiler remain padding, excluded through audited `[offset,length]` instruction metadata.
 
 For this game utility, flat memory model `/mf` also recovers original OMF group-frame identities `(1,2)`; `/ms` happened to produce identical final bound bytes with target frames `(5,None)`. Compare normalized original/generated OMF relocation forms and frames as well as the final byte/LE gate when qualifying a new compiler mode. Existing runtime sections keep their independently qualified modes.
+
+### Source bounds and compiler-widened loads
+
+The frexp probes demonstrate that a correct unsigned-short union access can compile into a DWORD stack load followed by masks. Ordinary double nonzero comparison also compiles into integer high/low signed-zero tests. Audit C-level object accesses and the compiler's complete emitted context before inferring a source overread from machine operand width. Continue proving the full source-level ranges supplied to memcpy/memcmp and other library operations. The frexp candidate remains unregistered until its entire section matches.
+
+Caller searches must cover both virtual addresses used by relative-call assembly operands and object-relative values used in relocated pointers. Retain the exact original module/section and classify each matching binding, rather than treating one numeric address convention as exhaustive.
