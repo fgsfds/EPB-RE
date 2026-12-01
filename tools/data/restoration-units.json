@@ -3234,5 +3234,194 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtfloat",
+    "name": "rtfloat",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "69d6300a0eeca2ec77e5099fae863b3108c334399bc7fcd36dda7020cc8464d4",
+          "section": 1
+        },
+        "address": 691558,
+        "section": 1,
+        "bindings": {
+          "_missing_message": [
+            3,
+            30896
+          ],
+          "fatal_runtime_error_": [
+            1,
+            621796
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            18
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "69d6300a0eeca2ec77e5099fae863b3108c334399bc7fcd36dda7020cc8464d4",
+          "section": 1
+        },
+        "address": 680486,
+        "section": 1,
+        "bindings": {
+          "_missing_message": [
+            3,
+            30932
+          ],
+          "fatal_runtime_error_": [
+            1,
+            610724
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            18
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtfatal",
+    "name": "rtfatal",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "b654611006f163cc44313f31cd7440362a33b96018e6e0a3ab3382779e0a51d1",
+          "section": 1
+        },
+        "address": 687327,
+        "section": 1,
+        "bindings": {
+          "do_exit_with_message_": [
+            1,
+            604033
+          ],
+          "enter_debugger_": [
+            1,
+            627184
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            34
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "b654611006f163cc44313f31cd7440362a33b96018e6e0a3ab3382779e0a51d1",
+          "section": 1
+        },
+        "address": 676255,
+        "section": 1,
+        "bindings": {
+          "do_exit_with_message_": [
+            1,
+            592945
+          ],
+          "enter_debugger_": [
+            1,
+            616112
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            34
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtexit",
+    "name": "rtexit",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "b692502e7ea2f345489488f1b7c96d31282990faa0ce5e446f3a5b2b2338350e",
+          "section": 1
+        },
+        "address": 665965,
+        "section": 1,
+        "bindings": {
+          "_exit_callbacks": [
+            3,
+            81988
+          ],
+          "_interrupt_exit": [
+            3,
+            81992
+          ],
+          "_floating_exit": [
+            3,
+            81996
+          ],
+          "process_exit_": [
+            1,
+            604031
+          ],
+          "quick_exit_": [
+            1,
+            600454
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            47
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "b692502e7ea2f345489488f1b7c96d31282990faa0ce5e446f3a5b2b2338350e",
+          "section": 1
+        },
+        "address": 654893,
+        "section": 1,
+        "bindings": {
+          "_exit_callbacks": [
+            3,
+            82148
+          ],
+          "_interrupt_exit": [
+            3,
+            82152
+          ],
+          "_floating_exit": [
+            3,
+            82156
+          ],
+          "process_exit_": [
+            1,
+            592943
+          ],
+          "quick_exit_": [
+            1,
+            589382
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            47
+          ]
+        ]
+      }
+    }
   }
 ]
