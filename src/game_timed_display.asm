@@ -1,6 +1,17 @@
 ; Timed game status display.
 bits 32
+%ifndef PART
+%define PART 0
+%endif
+%if PART = 3
+org START_ADDRESS + 144
+%elif PART = 2
+org START_ADDRESS + 137
+%else
 org START_ADDRESS
+%endif
+
+%if PART = 0 || PART = 1
 
     push ebx
     push ecx
@@ -46,8 +57,12 @@ loc_0073:
     pop ecx
     pop ebx
     ret
+%endif
+%if PART = 0 || PART = 2
     db 0x8d, 0x80, 0x00, 0x00, 0x00, 0x00    ; lea eax, [eax]
     nop
+%endif
+%if PART = 0 || PART = 3
     push ebx
     push ecx
     push edx
@@ -234,3 +249,4 @@ loc_00c8:
     ret
     db 0x8d, 0x80, 0x00, 0x00, 0x00, 0x00    ; lea eax, [eax]
     nop
+%endif

@@ -1004,5 +1004,90 @@
         }
       }
     }
+  },
+  {
+    "source": "game/fps",
+    "name": "fps",
+    "flags": "/4r /s /ot /bt=dos",
+    "targets": {
+      "retail-1.0": {
+        "source": "game_timed_display",
+        "address": 88368,
+        "section": 1,
+        "bindings": {
+          "_totalclock": [
+            3,
+            2380972
+          ],
+          "_sample_index": [
+            3,
+            32704
+          ],
+          "_clock_samples": [
+            3,
+            92576
+          ],
+          "_fps_format": [
+            3,
+            436
+          ],
+          "_window_y1": [
+            3,
+            2376128
+          ],
+          "_window_x1": [
+            3,
+            2376140
+          ],
+          "format_text_": [
+            1,
+            599993
+          ],
+          "draw_text_": [
+            1,
+            394917
+          ]
+        }
+      },
+      "update": {
+        "source": "game_timed_display",
+        "address": 88304,
+        "section": 1,
+        "bindings": {
+          "_totalclock": [
+            3,
+            2976700
+          ],
+          "_sample_index": [
+            3,
+            32744
+          ],
+          "_clock_samples": [
+            3,
+            92736
+          ],
+          "_fps_format": [
+            3,
+            432
+          ],
+          "_window_y1": [
+            3,
+            2971856
+          ],
+          "_window_x1": [
+            3,
+            2971868
+          ],
+          "format_text_": [
+            1,
+            588921
+          ],
+          "draw_text_": [
+            1,
+            383845
+          ]
+        }
+      }
+    }
   }
 ]
