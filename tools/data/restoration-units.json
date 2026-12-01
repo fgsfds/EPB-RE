@@ -2928,5 +2928,100 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtgetc",
+    "name": "rtgetc",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "685077049ecb51c8125d87122e6df0ffdfc4829089543a972a4e8cabb3460156",
+          "section": 1
+        },
+        "address": 680473,
+        "section": 1,
+        "bindings": {
+          "store_errno_": [
+            1,
+            613706
+          ],
+          "refill_character_": [
+            1,
+            615074
+          ],
+          "fill_stream_buffer_": [
+            1,
+            615121
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            618544
+          ],
+          "flush_selected_": [
+            1,
+            621567
+          ],
+          "read_echo_": [
+            1,
+            626264
+          ],
+          "read_descriptor_": [
+            1,
+            621614
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            356
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "685077049ecb51c8125d87122e6df0ffdfc4829089543a972a4e8cabb3460156",
+          "section": 1
+        },
+        "address": 669401,
+        "section": 1,
+        "bindings": {
+          "store_errno_": [
+            1,
+            602634
+          ],
+          "refill_character_": [
+            1,
+            604002
+          ],
+          "fill_stream_buffer_": [
+            1,
+            604049
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            607472
+          ],
+          "flush_selected_": [
+            1,
+            610495
+          ],
+          "read_echo_": [
+            1,
+            615192
+          ],
+          "read_descriptor_": [
+            1,
+            610542
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            356
+          ]
+        ]
+      }
+    }
   }
 ]
