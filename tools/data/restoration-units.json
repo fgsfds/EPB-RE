@@ -2706,5 +2706,84 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtseek",
+    "name": "rtseek",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "93a943ad72f4f15cd8ef2d12b0cbe416ec29435564f880fa60a6bcdfc16e474d",
+          "section": 1
+        },
+        "address": 668591,
+        "section": 1,
+        "bindings": {
+          "flush_buffered_stream_": [
+            1,
+            612949
+          ],
+          "store_errno_": [
+            1,
+            613706
+          ],
+          "seek_descriptor_": [
+            1,
+            604811
+          ],
+          "update_buffer_": [
+            1,
+            603055
+          ],
+          "tell_descriptor_": [
+            1,
+            618779
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            318
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "93a943ad72f4f15cd8ef2d12b0cbe416ec29435564f880fa60a6bcdfc16e474d",
+          "section": 1
+        },
+        "address": 657505,
+        "section": 1,
+        "bindings": {
+          "flush_buffered_stream_": [
+            1,
+            601877
+          ],
+          "store_errno_": [
+            1,
+            602634
+          ],
+          "seek_descriptor_": [
+            1,
+            593752
+          ],
+          "update_buffer_": [
+            1,
+            591969
+          ],
+          "tell_descriptor_": [
+            1,
+            607707
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            318
+          ]
+        ]
+      }
+    }
   }
 ]
