@@ -4453,5 +4453,68 @@
         ]
       }
     }
+  },
+  {
+    "name": "crcgame",
+    "source": "game/crc",
+    "flags": "/5r /s /ot /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "982c4ebb06a712c14620890e13651e12b3a49c3ecea3766f19add32f2acaef93",
+          "section": 1
+        },
+        "address": 653152,
+        "section": 1,
+        "bindings": {
+          "_crc16tab": [
+            3,
+            81352
+          ],
+          "UpdateCRC_": [
+            1,
+            587616
+          ],
+          "CalculateCRC_": [
+            1,
+            587640
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            80
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "982c4ebb06a712c14620890e13651e12b3a49c3ecea3766f19add32f2acaef93",
+          "section": 1
+        },
+        "address": 642080,
+        "section": 1,
+        "bindings": {
+          "_crc16tab": [
+            3,
+            81512
+          ],
+          "UpdateCRC_": [
+            1,
+            576544
+          ],
+          "CalculateCRC_": [
+            1,
+            576568
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            80
+          ]
+        ]
+      }
+    }
   }
 ]
