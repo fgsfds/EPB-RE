@@ -754,5 +754,99 @@
         }
       }
     }
+  },
+  {
+    "source": "runtime/exitrun",
+    "name": "exitrun",
+    "targets": {
+      "retail-1.0": {
+        "source": "math_runtime",
+        "address": 670621,
+        "section": 1,
+        "bindings": {
+          "_exit_count": [
+            3,
+            2894584
+          ],
+          "_exit_entries": [
+            3,
+            2894452
+          ]
+        }
+      },
+      "update": {
+        "source": "math_runtime",
+        "address": 659549,
+        "section": 1,
+        "bindings": {
+          "_exit_count": [
+            3,
+            3490312
+          ],
+          "_exit_entries": [
+            3,
+            3490180
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "game/sprclass",
+    "name": "sprclass",
+    "flags": "/4r /s /ot /bt=dos",
+    "targets": {
+      "retail-1.0": {
+        "source": "game_sprite_tiles",
+        "address": 76768,
+        "section": 1,
+        "bindings": {
+          "_actor_flags": [
+            3,
+            612824
+          ]
+        }
+      },
+      "update": {
+        "source": "game_sprite_tiles",
+        "address": 76736,
+        "section": 1,
+        "bindings": {
+          "_actor_flags": [
+            3,
+            860664
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "game/picclass",
+    "name": "picclass",
+    "flags": "/4r /s /ot /bt=dos",
+    "targets": {
+      "retail-1.0": {
+        "source": "game_sprite_tiles",
+        "address": 77216,
+        "section": 1,
+        "bindings": {
+          "_actor_flags": [
+            3,
+            612824
+          ]
+        }
+      },
+      "update": {
+        "source": "game_sprite_tiles",
+        "address": 77184,
+        "section": 1,
+        "bindings": {
+          "_actor_flags": [
+            3,
+            860664
+          ]
+        }
+      }
+    }
   }
 ]
