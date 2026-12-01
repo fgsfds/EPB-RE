@@ -74,8 +74,22 @@ def validate_data_sections(placement, original, module, original_module):
                 or any(f.segment == native_id for f in original_module[3])):
             raise ValueError('Relocated literal DATA is unsupported')
         symbol = '@segment:' + compiled['name']
-        expected = original.get('bindings', {}).get(symbol)
-        if expected is None or placement['bindings'].get(symbol) != expected:
+        bindings = original.get('bindings', {})
+        bases = {tuple(bindings[symbol])} if symbol in bindings else set()
+        # Some original CODE names its own DATA globals instead of a segment.
+        # Pinned native definitions plus their original bindings independently
+        # establish that segment base; every available proof must agree.
+        for seg, offset, name in original_module[1]:
+            if seg != native_id or name not in bindings:
+                continue
+            definitions = {(s, o) for s, o, n in original_module[1] if n == name}
+            obj, address = bindings[name]
+            if (len(definitions) != 1 or not 0 <= offset < len(native['data'])
+                    or address < offset):
+                raise ValueError('Compiled literal DATA binding differs from the pinned original')
+            bases.add((obj, address - offset))
+        expected = next(iter(bases)) if len(bases) == 1 else None
+        if expected is None or tuple(placement['bindings'].get(symbol, ())) != expected:
             raise ValueError('Compiled literal DATA binding differs from the pinned original')
         validated.add(compiled_id)
 

@@ -4599,5 +4599,368 @@
         ]
       }
     }
+  },
+  {
+    "name": "mpu401",
+    "source": "audio/mpu401",
+    "flags": "/5r /s /ot /ol /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "bbdc4ca8c272ed2a0f3fff707a7b2f0db834cbe5f713f3305cf4204628f44042",
+          "section": 1
+        },
+        "address": 587904,
+        "section": 1,
+        "bindings": {
+          "_MPU_BaseAddr": [
+            3,
+            69996
+          ],
+          "_MPU_Delay": [
+            3,
+            70000
+          ],
+          "MPU_SendMidi_": [
+            1,
+            522368
+          ],
+          "MPU_SendCommand_": [
+            1,
+            522564
+          ],
+          "@segment:CONST": [
+            3,
+            19924
+          ],
+          "USER_GetText_": [
+            1,
+            491952
+          ],
+          "atol_": [
+            1,
+            600708
+          ],
+          "MPU_Reset_": [
+            1,
+            522612
+          ],
+          "MPU_EnterUART_": [
+            1,
+            522680
+          ],
+          "MPU_LockEnd_": [
+            1,
+            522808
+          ],
+          "DPMI_UnlockMemoryRegion_": [
+            1,
+            543888
+          ],
+          "DPMI_UnlockMemory_": [
+            1,
+            543892
+          ],
+          "DPMI_LockMemoryRegion_": [
+            1,
+            543796
+          ],
+          "DPMI_LockMemory_": [
+            1,
+            543800
+          ],
+          "MPU_NoteOff_": [
+            1,
+            522424
+          ],
+          "MPU_NoteOn_": [
+            1,
+            522444
+          ],
+          "MPU_PolyAftertouch_": [
+            1,
+            522464
+          ],
+          "MPU_ControlChange_": [
+            1,
+            522484
+          ],
+          "MPU_ProgramChange_": [
+            1,
+            522508
+          ],
+          "MPU_ChannelAftertouch_": [
+            1,
+            522524
+          ],
+          "MPU_PitchBend_": [
+            1,
+            522540
+          ],
+          "MPU_Init_": [
+            1,
+            522748
+          ],
+          "MPU_UnlockMemory_": [
+            1,
+            522812
+          ],
+          "MPU_LockMemory_": [
+            1,
+            522860
+          ],
+          "@segment:_DATA": [
+            3,
+            69996
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            54
+          ],
+          [
+            56,
+            18
+          ],
+          [
+            76,
+            18
+          ],
+          [
+            96,
+            18
+          ],
+          [
+            116,
+            21
+          ],
+          [
+            140,
+            14
+          ],
+          [
+            156,
+            14
+          ],
+          [
+            172,
+            21
+          ],
+          [
+            196,
+            48
+          ],
+          [
+            244,
+            68
+          ],
+          [
+            312,
+            68
+          ],
+          [
+            380,
+            61
+          ],
+          [
+            444,
+            48
+          ],
+          [
+            492,
+            113
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          },
+          {
+            "section": 4,
+            "omf_section": 4
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "bbdc4ca8c272ed2a0f3fff707a7b2f0db834cbe5f713f3305cf4204628f44042",
+          "section": 1
+        },
+        "address": 576832,
+        "section": 1,
+        "bindings": {
+          "_MPU_BaseAddr": [
+            3,
+            70156
+          ],
+          "_MPU_Delay": [
+            3,
+            70160
+          ],
+          "MPU_SendMidi_": [
+            1,
+            511296
+          ],
+          "MPU_SendCommand_": [
+            1,
+            511492
+          ],
+          "@segment:CONST": [
+            3,
+            19960
+          ],
+          "USER_GetText_": [
+            1,
+            480880
+          ],
+          "atol_": [
+            1,
+            589800
+          ],
+          "MPU_Reset_": [
+            1,
+            511540
+          ],
+          "MPU_EnterUART_": [
+            1,
+            511608
+          ],
+          "MPU_LockEnd_": [
+            1,
+            511736
+          ],
+          "DPMI_UnlockMemoryRegion_": [
+            1,
+            532816
+          ],
+          "DPMI_UnlockMemory_": [
+            1,
+            532820
+          ],
+          "DPMI_LockMemoryRegion_": [
+            1,
+            532724
+          ],
+          "DPMI_LockMemory_": [
+            1,
+            532728
+          ],
+          "MPU_NoteOff_": [
+            1,
+            511352
+          ],
+          "MPU_NoteOn_": [
+            1,
+            511372
+          ],
+          "MPU_PolyAftertouch_": [
+            1,
+            511392
+          ],
+          "MPU_ControlChange_": [
+            1,
+            511412
+          ],
+          "MPU_ProgramChange_": [
+            1,
+            511436
+          ],
+          "MPU_ChannelAftertouch_": [
+            1,
+            511452
+          ],
+          "MPU_PitchBend_": [
+            1,
+            511468
+          ],
+          "MPU_Init_": [
+            1,
+            511676
+          ],
+          "MPU_UnlockMemory_": [
+            1,
+            511740
+          ],
+          "MPU_LockMemory_": [
+            1,
+            511788
+          ],
+          "@segment:_DATA": [
+            3,
+            70156
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            54
+          ],
+          [
+            56,
+            18
+          ],
+          [
+            76,
+            18
+          ],
+          [
+            96,
+            18
+          ],
+          [
+            116,
+            21
+          ],
+          [
+            140,
+            14
+          ],
+          [
+            156,
+            14
+          ],
+          [
+            172,
+            21
+          ],
+          [
+            196,
+            48
+          ],
+          [
+            244,
+            68
+          ],
+          [
+            312,
+            68
+          ],
+          [
+            380,
+            61
+          ],
+          [
+            444,
+            48
+          ],
+          [
+            492,
+            113
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          },
+          {
+            "section": 4,
+            "omf_section": 4
+          }
+        ]
+      }
+    }
   }
 ]

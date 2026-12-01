@@ -195,6 +195,25 @@ class LiteralDataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'literal DATA differs'):
             self.bind(module=changed)
 
+    def test_original_owned_data_proves_base_without_segment_reference(self):
+        self.original['bindings'] = {'owned0': [3, 64], 'owned4': [3, 68]}
+        self.native[1].extend([(2, 0, 'owned0'), (2, 4, 'owned4')])
+        self.assertEqual(self.bind()[0], b'\xb8\x40\x00\x00\x00\xc3\x90\x90')
+        wrong = deepcopy(self.placement)
+        wrong['bindings']['@segment:CONST'] = [3, 65]
+        with self.assertRaisesRegex(ValueError, 'DATA binding differs'):
+            self.bind(target=wrong)
+        self.original['bindings']['owned4'] = [3, 69]
+        with self.assertRaisesRegex(ValueError, 'DATA binding differs'):
+            self.bind()
+        self.original['bindings']['owned4'] = [3, 68]
+        for entries in ([], [(2, 0, 'owned0'), (2, 1, 'owned0')],
+                        [(2, 65, 'owned0')]):
+            native = deepcopy(self.native)
+            native[1][:] = entries
+            with self.subTest(entries=entries), self.assertRaisesRegex(ValueError, 'DATA binding differs'):
+                self.bind(native=native)
+
     def test_literal_reference_needs_mapping_and_original_proof(self):
         missing = dict(self.placement)
         del missing['data_sections']

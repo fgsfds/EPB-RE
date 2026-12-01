@@ -1,0 +1,7 @@
+# AudioLib source attribution
+
+`mpu401.c` is adapted from James R. Dose / Apogee Software's MPU-401 driver, distributed as part of Duke Nukem 3D's AudioLib under GPL version 2 or later. Original notices remain in the source; [COPYING](COPYING) contains the supplied GPL version 2 text.
+
+Pinned source: [MPU401.C](https://github.com/videogamepreservation/dukenukem3d/blob/ef609159bd352985a0c63734a11241d86c873fe5/audiolib/SOURCE/MPU401.C), commit `ef609159bd352985a0c63734a11241d86c873fe5`, Git blob `e812b70e3c46c14e540fc2872c70ac294c0b3da8`. The recovered original bytes independently reproduce that Git blob hash; the original is retained under ignored `work/omf-mpu/upstream/`.
+
+The EPB adaptation supplies the exact compiler intrinsic declarations instead of redistributing compiler headers, uses unsigned port arithmetic to define wrap for all addresses, and spells out the existing memory-unlock rollback calls. It adds target-width checks and strict original CONST/DATA identity registration. There are no authored assembly instructions. Complete code, data, entry and relocation acceptance is documented in [the OMF restoration audit](../../docs/OMF-C-RESTORATION.md).
