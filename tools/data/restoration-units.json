@@ -5120,5 +5120,124 @@
         ]
       }
     }
+  },
+  {
+    "name": "timedos",
+    "source": "game/timedos",
+    "flags": "/5r /s /ot /ol /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "a5644251b347bdade408b958d758d2f92f0fcbef0751cb4a78adc3c8620641bd",
+          "section": 1
+        },
+        "address": 638576,
+        "section": 1,
+        "bindings": {
+          "_TimeStarted": [
+            3,
+            78440
+          ],
+          "_Timer": [
+            3,
+            2625600
+          ],
+          "IncrementCounter_": [
+            1,
+            573040
+          ],
+          "TS_ScheduleTask_": [
+            1,
+            492708
+          ],
+          "TS_Dispatch_": [
+            1,
+            493084
+          ],
+          "TS_Terminate_": [
+            1,
+            492972
+          ],
+          "TS_Shutdown_": [
+            1,
+            492596
+          ],
+          "TIME_AddTimer_": [
+            1,
+            573048
+          ],
+          "TIME_RemoveTimer_": [
+            1,
+            573188
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            6
+          ],
+          [
+            8,
+            220
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "a5644251b347bdade408b958d758d2f92f0fcbef0751cb4a78adc3c8620641bd",
+          "section": 1
+        },
+        "address": 627504,
+        "section": 1,
+        "bindings": {
+          "_TimeStarted": [
+            3,
+            78600
+          ],
+          "_Timer": [
+            3,
+            3221328
+          ],
+          "IncrementCounter_": [
+            1,
+            561968
+          ],
+          "TS_ScheduleTask_": [
+            1,
+            481636
+          ],
+          "TS_Dispatch_": [
+            1,
+            482012
+          ],
+          "TS_Terminate_": [
+            1,
+            481900
+          ],
+          "TS_Shutdown_": [
+            1,
+            481524
+          ],
+          "TIME_AddTimer_": [
+            1,
+            561976
+          ],
+          "TIME_RemoveTimer_": [
+            1,
+            562116
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            6
+          ],
+          [
+            8,
+            220
+          ]
+        ]
+      }
+    }
   }
 ]
