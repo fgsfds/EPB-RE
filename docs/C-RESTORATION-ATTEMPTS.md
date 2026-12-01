@@ -36,4 +36,8 @@ Earlier probes assigning and reading an ordinary row local in different argument
 
 ## Case-insensitive string comparisons
 
-`work/omf-strings/variants/` retains unqualified stricmp/strnicmp probes. AL/AH-constrained byte variants emit75/88 versus native71/83. Full ECX/EBX integer promotion selects the intended range-comparison width but spills a byte, emitting87/97. Unconstrained natural C folds through byte comparisons and emits57/66. Next: preserve the paired AL/AH values while expressing the original full-register signed character-range comparisons, without a stack spill. No production registration or coverage credit.
+`work/omf-strings/variants/` retains unqualified stricmp/strnicmp probes. AL/AH-constrained byte variants emit75/88 versus native71/83. Full ECX/EBX integer promotion selects the intended range-comparison width but spills a byte, emitting87/97. Unconstrained natural C folds through byte comparisons and emits57/66. Later free byte allocation with full comparison/difference interfaces reduces the probes to69/81, but reverses AL/AH; reversing independent loads changes ordering without fixing allocation, while a single forced AL input spills again (87/99). Next: preserve the paired AL/AH values while expressing the original full-register signed character-range comparisons, without a stack spill. No production registration or coverage credit.
+
+## strcpy intrinsic
+
+`work/omf-misc/variants/copy/` retains the Watcom10.5 `/4r /s /or /bt=dos /ms /r` probe:37 versus native31 bytes. The intrinsic uses ESI/EDI and an extra saved-return sequence rather than EAX/EDX/CL. Other string intrinsics in this mode qualify. Next: ordinary unrolled C or a documented intrinsic variant preserving the native input/return lifetimes, without authored push/pop. No production registration or coverage credit.
