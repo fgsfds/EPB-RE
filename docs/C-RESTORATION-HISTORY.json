@@ -1,5 +1,5 @@
 {
-  "scope": "Both EPB production releases; instruction-byte attribution, historical CODE opaque",
+  "scope": "Both EPB production releases; instruction-byte attribution with standalone/authored-inline assembly and opaque historical CODE",
   "samples": [
     {
       "observed_utc": "2026-12-01T10:50:56+00:00",
@@ -1622,6 +1622,50 @@
       "eta_anchor_utc": "2026-12-01T21:55:26+00:00",
       "eta_window_seconds": 2972.0,
       "eta_window_c_bytes_both_releases": 1068
+    },
+    {
+      "observed_utc": "2026-12-01T23:06:33+00:00",
+      "c_bytes_both_releases": 20502,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5230,
+          "c": 10266,
+          "opaque_code": 320047,
+          "authored_inline_assembly": 7,
+          "c_from_omf": 8083,
+          "source_owned_instruction_bytes": 327449,
+          "code_and_opaque_bytes": 647496,
+          "assembly_percent_of_source_owned": 96.864855,
+          "assembly_percent_of_code_and_opaque": 48.986094,
+          "opaque_percent": 49.428413
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5065,
+          "c": 10236,
+          "opaque_code": 320076,
+          "authored_inline_assembly": 7,
+          "c_from_omf": 8083,
+          "source_owned_instruction_bytes": 316542,
+          "code_and_opaque_bytes": 636618,
+          "assembly_percent_of_source_owned": 96.766306,
+          "assembly_percent_of_code_and_opaque": 48.114568,
+          "opaque_percent": 50.27756
+        }
+      },
+      "validation_input_snapshot_sha256": "c44606616859f226e8e7b2ba940104228a377d9c5d73afb472d31aca6cde04c4",
+      "previous_batch_seconds": 1295.0,
+      "new_c_bytes_both_releases": 788,
+      "new_c_from_omf_both_releases": 788,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 14,
+      "latest_interval_whole_code_projection_active_days": 24.0,
+      "rolling_whole_code_projection_active_days": 39.4,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-01T22:03:37+00:00",
+      "eta_window_seconds": 3776.0,
+      "eta_window_c_bytes_both_releases": 1400
     }
   ],
   "first_batch_seconds": 475.0,

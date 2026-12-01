@@ -14,6 +14,7 @@ from c_restoration import registrations, select_section, select_omf_section, ins
 from link_omf import omf_key
 from omf_sections import read_object
 from restoration_build import ROOT, TOOLS, digest, dependencies, staged_sources, load_units
+from inline_audit import has_inline, validate_inline_audit
 
 DATA = {'db','dw','dd','dq','dt','do','dy','dz','incbin','resb','resw','resd','resq'}
 
@@ -54,22 +55,23 @@ def assemble_audit(nasm, scratch, source, bindings):
     return listing_counts(listing.read_text(), output.stat().st_size)
 
 
-def has_inline(source):
-    text = re.sub(r'/\*.*?\*/|//[^\n]*', '', source, flags=re.S)
-    return bool(re.search(r'\b(?:__asm|_asm|asm)\b|#pragma\s+aux[^;]*=\s*(?:"|[0-9])', text, re.S))
-
-
-def omf_counts(placement, size, inline=False):
+def omf_counts(placement, size, inline=False, audited_inline_bytes=None):
     instructions = instruction_count(placement, size)
     result = Counter(data_or_padding=size-instructions)
-    if inline:
+    if audited_inline_bytes is not None:
+        if not inline or type(audited_inline_bytes) is not int or not 0 < audited_inline_bytes <= instructions:
+            raise ValueError('Invalid validated inline assembly count')
+        result['authored_inline_assembly'] = audited_inline_bytes
+        result['c'] = instructions-audited_inline_bytes
+    elif inline:
         result['inline_or_mixed_upper_bound'] = instructions
     else:
         result['c'] = instructions
     return result
 
 
-def audit():
+def audit(build=None):
+    build = Path(build) if build is not None else ROOT/'work/restoration-build'
     runtime=json.loads((TOOLS/'inputs/runtime-layout.json').read_text())
     versions=json.loads((TOOLS/'inputs/versions.json').read_text())
     manifest=json.loads((TOOLS/'inputs/omf/layout.json').read_text())
@@ -99,8 +101,8 @@ def audit():
                 if row:
                     sources=dependencies(ROOT/'src'/(row['source']+'.c'), staged)
                     if any(has_inline((ROOT/path).read_text()) for path in sources):
-                        # Conservative: all source-owned instructions remain assembly risk
-                        # until independently audited marker ranges are implemented.
+                        # Runtime sections retain the conservative policy. Audited
+                        # inline ranges currently support historical CODE only.
                         counts['inline_or_mixed_upper_bound']+=parts['assembly']
                     else:
                         counts['c']+=parts['assembly']
@@ -122,7 +124,13 @@ def audit():
                         unit,placement=replacement
                         sources=dependencies(ROOT/'src'/(unit['source']+'.c'),staged)
                         inline=any(has_inline((ROOT/path).read_text()) for path in sources)
-                        attributed=omf_counts(placement,row['size'],inline)
+                        audited = None
+                        if 'inline_assembly' in placement:
+                            from omf_fixups import read_externals, read_fixups
+                            blob=(build/(unit['name']+'.obj')).read_bytes()
+                            compiled=(*read_object(blob,include_locals=True), read_externals(blob), read_fixups(blob))
+                            audited=validate_inline_audit(unit,placement,compiled,row['size'])
+                        attributed=omf_counts(placement,row['size'],inline,audited)
                         counts.update(attributed)
                         omf_c_bytes+=attributed['c']
                     else:
@@ -131,7 +139,7 @@ def audit():
                     counts['data_or_padding']+=row['size']
             # The startup is an opaque historical object, not restored source C.
             counts['opaque_code']+=sum(len(s.payload) for s in build_epb.link_startup(version))
-            assembly=counts['assembly']+counts['inline_or_mixed_upper_bound']
+            assembly=counts['assembly']+counts['inline_or_mixed_upper_bound']+counts['authored_inline_assembly']
             source_code=assembly+counts['c']
             total=source_code+counts['opaque_code']
             results[target]=dict(counts, c_from_omf=omf_c_bytes, source_owned_instruction_bytes=source_code,
@@ -140,7 +148,8 @@ def audit():
                 assembly_percent_of_code_and_opaque=round(100*assembly/total,6),
                 opaque_percent=round(100*counts['opaque_code']/total,6))
     return {'method':'NASM emitted instruction bytes; explicit db instruction annotations included; '
-            'table/padding directives excluded; mixed inline C conservatively charged in full; '
+            'table/padding excluded; authored inline spans counted from pinned manual audits; '
+            'unaudited mixed inline C conservatively charged in full; '
             'unreplaced historical CODE/startup objects remain opaque; restored OMF CODE uses explicit audited instruction ranges',
             'targets':results}
 
@@ -152,7 +161,7 @@ def main():
     args=parser.parse_args()
     from restore import doctor
     doctor(args.build.resolve())
-    result=audit(); args.output.parent.mkdir(parents=True,exist_ok=True)
+    result=audit(args.build.resolve()); args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,indent=2))
 

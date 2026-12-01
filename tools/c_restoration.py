@@ -6,6 +6,7 @@ from link_omf import INPUTS, link_section, load_module, omf_key
 from omf_sections import read_object
 from omf_fixups import read_externals, read_fixups
 from restoration_build import MANIFEST, assert_fresh, load_units
+from inline_audit import validate_schema as validate_inline_schema, validate_inline_audit
 
 
 def registrations():
@@ -16,6 +17,7 @@ def registrations():
         if not row.get('targets'):
             raise ValueError('Restoration unit needs explicit target placements')
         for target, placement in row['targets'].items():
+            validate_inline_schema(placement)
             if ('source' in placement) == ('omf' in placement):
                 raise ValueError('Placement needs exactly one runtime source or OMF identity')
             if 'omf' in placement:
@@ -127,6 +129,7 @@ def bind_payload(row, placement, original, objects, build, original_module=None)
             or sections[placement['section']]['cls'] != 'CODE'):
         raise ValueError('Compiled historical replacement must be CODE')
     validate_data_sections(placement, original, module, original_module)
+    validate_inline_audit(row, placement, module, original['size'])
     linked_row = dict(original, section=placement['section'],
                       bindings=placement['bindings'], object=original.get('object', 1))
     payload, fixups = link_section(linked_row, module, objects)
