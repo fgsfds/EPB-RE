@@ -32,9 +32,41 @@
           "opaque_percent": 51.56173
         }
       }
+    },
+    {
+      "observed_utc": "2026-12-01T11:07:43+00:00",
+      "c_bytes_both_releases": 340,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 319218,
+          "data_or_padding": 5054,
+          "c": 141,
+          "opaque_code": 328313,
+          "source_owned_instruction_bytes": 319359,
+          "code_and_opaque_bytes": 647672,
+          "assembly_percent_of_source_owned": 99.955849,
+          "assembly_percent_of_code_and_opaque": 49.286985,
+          "opaque_percent": 50.691245
+        },
+        "update": {
+          "assembly": 308253,
+          "data_or_padding": 4889,
+          "c": 199,
+          "opaque_code": 328342,
+          "source_owned_instruction_bytes": 308452,
+          "code_and_opaque_bytes": 636794,
+          "assembly_percent_of_source_owned": 99.935484,
+          "assembly_percent_of_code_and_opaque": 48.40702,
+          "opaque_percent": 51.56173
+        }
+      },
+      "validation_input_snapshot_sha256": "3524b279176d6d9d173de7592545c15fbd0e29da13c2533d92b389e10b02d860",
+      "previous_batch_seconds": 532.0,
+      "new_c_bytes_both_releases": 254,
+      "rolling_whole_code_projection_active_days": 31.1
     }
   ],
   "first_batch_seconds": 475.0,
   "naive_whole_code_projection_active_days": 82.1,
-  "eta_limit": "One small leaf batch is not representative; no earlier measured EPB restoration history exists. Projection is not a reliable completion date and includes currently opaque CODE."
+  "eta_limit": "Two small batches establish a measured slope, not representative throughput for larger routines or opaque CODE. The zero-assembly projection can exceed what hardware/ABI constraints permit."
 }

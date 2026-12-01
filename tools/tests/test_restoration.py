@@ -32,6 +32,7 @@ class RegistrationTests(unittest.TestCase):
 
     def test_attribution_conservatively_detects_inline_instructions(self):
         self.assertTrue(coverage.has_inline('#pragma aux port = "in al, dx";'))
+        self.assertTrue(coverage.has_inline('#pragma aux port = 0xFA;'))
         self.assertTrue(coverage.has_inline('void f() { __asm { cli } }'))
         self.assertFalse(coverage.has_inline('/* __asm */ int f(void) {return 1;}'))
         self.assertFalse(coverage.has_inline('#pragma aux identity = parm [eax] value [eax];'))

@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 import build_epb
 from c_restoration import registrations, select_section
 from omf_sections import read_object
-from restoration_build import ROOT, TOOLS, digest
+from restoration_build import ROOT, TOOLS, digest, dependencies, staged_sources, load_units
 
 DATA = {'db','dw','dd','dq','dt','do','dy','dz','incbin','resb','resw','resd','resq'}
 
@@ -55,7 +55,7 @@ def assemble_audit(nasm, scratch, source, bindings):
 
 def has_inline(source):
     text = re.sub(r'/\*.*?\*/|//[^\n]*', '', source, flags=re.S)
-    return bool(re.search(r'\b(?:__asm|_asm|asm)\b|#pragma\s+aux[^;]*=\s*"', text, re.S))
+    return bool(re.search(r'\b(?:__asm|_asm|asm)\b|#pragma\s+aux[^;]*=\s*(?:"|[0-9])', text, re.S))
 
 
 def audit():
@@ -64,6 +64,7 @@ def audit():
     manifest=json.loads((TOOLS/'inputs/omf/layout.json').read_text())
     nasm=build_epb.bundled_nasm() if sys.platform=='win32' else 'nasm'
     rows=registrations(); modules={}; results={}
+    staged=staged_sources(load_units())
     with TemporaryDirectory(prefix='epb-attribution-') as directory:
         scratch=Path(directory)
         for target,version in versions.items():
@@ -77,9 +78,12 @@ def audit():
                 if section.get('object',1) not in (1,2):
                     continue
                 parts=assemble_audit(nasm,scratch,section['source'],section['bindings'])
+                if sum(parts.values()) != section['size']:
+                    raise ValueError('Runtime listing size differs: '+section['source'])
                 row=replacements.get((section['source'],section['address']))
                 if row:
-                    if has_inline((ROOT/'src'/(row['source']+'.c')).read_text()):
+                    sources=dependencies(ROOT/'src'/(row['source']+'.c'), staged)
+                    if any(has_inline((ROOT/path).read_text()) for path in sources):
                         # Conservative: all source-owned instructions remain assembly risk
                         # until independently audited marker ranges are implemented.
                         counts['inline_or_mixed_upper_bound']+=parts['assembly']
@@ -120,7 +124,10 @@ def audit():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,default=ROOT/'work/code-inventory.json')
+    parser.add_argument('--build',type=Path,default=ROOT/'work/restoration-build')
     args=parser.parse_args()
+    from restore import doctor
+    doctor(args.build.resolve())
     result=audit(); args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,indent=2))

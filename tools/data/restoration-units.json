@@ -134,5 +134,105 @@
         "bindings": {}
       }
     }
+  },
+  {
+    "source": "runtime/fdclose",
+    "name": "fdclose",
+    "flags": "/4r /s /os /bt=dos",
+    "targets": {
+      "retail-1.0": {
+        "source": "runtime_file_branch",
+        "address": 667947,
+        "section": 1,
+        "bindings": {
+          "_nfiles": [
+            3,
+            82824
+          ],
+          "close_descriptor_": [
+            1,
+            613232
+          ],
+          "set_errno_": [
+            1,
+            613706
+          ]
+        }
+      },
+      "update": {
+        "source": "runtime_file_branch",
+        "address": 656861,
+        "section": 1,
+        "bindings": {
+          "_nfiles": [
+            3,
+            82984
+          ],
+          "close_descriptor_": [
+            1,
+            602160
+          ],
+          "set_errno_": [
+            1,
+            602634
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "runtime/ftell",
+    "name": "ftell",
+    "flags": "/4r /s /os /bt=dos",
+    "targets": {
+      "retail-1.0": {
+        "source": "runtime_stream_flush",
+        "address": 678702,
+        "section": 1,
+        "bindings": {
+          "tell_descriptor_": [
+            1,
+            618779
+          ],
+          "flush_buffer_": [
+            1,
+            605029
+          ]
+        }
+      },
+      "update": {
+        "source": "runtime_stream_flush",
+        "address": 667630,
+        "section": 1,
+        "bindings": {
+          "tell_descriptor_": [
+            1,
+            607707
+          ],
+          "flush_buffer_": [
+            1,
+            593957
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "game/sprite_trigger",
+    "name": "sprtrig",
+    "flags": "/4r /s /os /bt=dos",
+    "targets": {
+      "update": {
+        "source": "game_sprite_trigger",
+        "address": 76672,
+        "section": 1,
+        "bindings": {
+          "sprite_trigger_": [
+            1,
+            11136
+          ]
+        }
+      }
+    }
   }
 ]

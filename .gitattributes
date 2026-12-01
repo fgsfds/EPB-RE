@@ -5,6 +5,9 @@
 *.asm text eol=lf
 *.obj binary
 *.py text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.toml text eol=lf
 *.sha256 text eol=lf
 /tools/inputs/nasm/LICENSE -text
 

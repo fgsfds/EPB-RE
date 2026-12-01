@@ -2,6 +2,10 @@
 bits 32
 org START_ADDRESS
 
+%ifndef INCLUDE_ALIGNMENT
+%define INCLUDE_ALIGNMENT 1
+%endif
+
 %if GAME_UPDATE
     mov ax, word [eax + 0xe]
     db 0x66, 0x3d, 0x3b, 0x00    ; cmp ax, 0x3b
@@ -28,7 +32,9 @@ loc_0031:
 loc_0037:
     xor eax, eax
     ret
+%if INCLUDE_ALIGNMENT
     lea eax, [dword eax + 0]
+%endif
 %else
     mov ax, word [eax + 0xe]
     db 0x66, 0x3d, 0x3d, 0x00    ; cmp ax, 0x3d
