@@ -6320,5 +6320,313 @@
         }
       }
     }
+  },
+  {
+    "name": "chdir",
+    "source": "runtime/chdir",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "182263ffd0bc19dc33051714a432786a9bc4f17be3c53e2a1116c7ea786f7c90",
+          "section": 1
+        },
+        "address": 674582,
+        "section": 1,
+        "bindings": {
+          "__set_errno_dos_": [
+            1,
+            613301
+          ],
+          "chdir_": [
+            1,
+            609046
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            33
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/chdir.c": "66a196f67a9135f29d09dd98ba719481e15d6468763970243456a5b0db6f22e9"
+          },
+          "declarations": {
+            "src/runtime/chdir.c:path_dos": "1b50b9c30a575fb00b37d2ec5d80e77f6ec192b5ae2acecb03988c9c49d8ac32"
+          },
+          "code_sha256": "49b222409cb43f10e934dfd2fc9c03ac77f121fcebf425e8d3949e1efdd17b12",
+          "ranges": [
+            {
+              "offset": 5,
+              "bytes": "cd21d1d0d1c8",
+              "declaration": "src/runtime/chdir.c:path_dos"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "182263ffd0bc19dc33051714a432786a9bc4f17be3c53e2a1116c7ea786f7c90",
+          "section": 1
+        },
+        "address": 663510,
+        "section": 1,
+        "bindings": {
+          "__set_errno_dos_": [
+            1,
+            602229
+          ],
+          "chdir_": [
+            1,
+            597974
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            33
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/chdir.c": "66a196f67a9135f29d09dd98ba719481e15d6468763970243456a5b0db6f22e9"
+          },
+          "declarations": {
+            "src/runtime/chdir.c:path_dos": "1b50b9c30a575fb00b37d2ec5d80e77f6ec192b5ae2acecb03988c9c49d8ac32"
+          },
+          "code_sha256": "49b222409cb43f10e934dfd2fc9c03ac77f121fcebf425e8d3949e1efdd17b12",
+          "ranges": [
+            {
+              "offset": 5,
+              "bytes": "cd21d1d0d1c8",
+              "declaration": "src/runtime/chdir.c:path_dos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "unlink",
+    "source": "runtime/unlink",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "57bf9b59b069c21c1cfffb3934350ea052155064f7071643247b0a65820625aa",
+          "section": 1
+        },
+        "address": 665932,
+        "section": 1,
+        "bindings": {
+          "__set_errno_dos_": [
+            1,
+            613301
+          ],
+          "unlink_": [
+            1,
+            600396
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            33
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/unlink.c": "f768c1968472423663950c210be9d1474fd9de40b3846aea1497b04c8b9df3ab"
+          },
+          "declarations": {
+            "src/runtime/unlink.c:path_dos": "1b50b9c30a575fb00b37d2ec5d80e77f6ec192b5ae2acecb03988c9c49d8ac32"
+          },
+          "code_sha256": "41bd1cc41024b65ab7e3652ddc1dc0cd61a2f445d42cc2fafe0aade3d9afcf62",
+          "ranges": [
+            {
+              "offset": 5,
+              "bytes": "cd21d1d0d1c8",
+              "declaration": "src/runtime/unlink.c:path_dos"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "57bf9b59b069c21c1cfffb3934350ea052155064f7071643247b0a65820625aa",
+          "section": 1
+        },
+        "address": 654860,
+        "section": 1,
+        "bindings": {
+          "__set_errno_dos_": [
+            1,
+            602229
+          ],
+          "unlink_": [
+            1,
+            589324
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            33
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/unlink.c": "f768c1968472423663950c210be9d1474fd9de40b3846aea1497b04c8b9df3ab"
+          },
+          "declarations": {
+            "src/runtime/unlink.c:path_dos": "1b50b9c30a575fb00b37d2ec5d80e77f6ec192b5ae2acecb03988c9c49d8ac32"
+          },
+          "code_sha256": "41bd1cc41024b65ab7e3652ddc1dc0cd61a2f445d42cc2fafe0aade3d9afcf62",
+          "ranges": [
+            {
+              "offset": 5,
+              "bytes": "cd21d1d0d1c8",
+              "declaration": "src/runtime/unlink.c:path_dos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "getch",
+    "source": "runtime/getch",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "update": {
+        "omf": {
+          "sha256": "4c5d36134a86829e8718e16319f907d2053a8461fb53f43a5bfdd3a49000c2e0",
+          "section": 1
+        },
+        "address": 658852,
+        "section": 1,
+        "bindings": {
+          "__cbyte": [
+            3,
+            83108
+          ],
+          "getch_": [
+            1,
+            593316
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            29
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/getch.c": "48ed8d7586f72439ec41b231f7a8cbce1b7af1a0e7a5d16a7b4ec49cedaf8ff9"
+          },
+          "declarations": {
+            "src/runtime/getch.c:key_dos": "ec209a858a0d193521bad506b7f1e7a5e1efbed0f570e67a26bc5a4e9b3f4c48"
+          },
+          "code_sha256": "8a664ce79f459079216fff947389288a9f03cd97d50b59bc451c6f0416a74e48",
+          "ranges": [
+            {
+              "offset": 20,
+              "bytes": "cd21",
+              "declaration": "src/runtime/getch.c:key_dos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "getche",
+    "source": "runtime/getche",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "71de5e7211893038b987a9dc05cfe90cfbd178104ad292a563427391d9654dea",
+          "section": 1
+        },
+        "address": 691800,
+        "section": 1,
+        "bindings": {
+          "__cbyte": [
+            3,
+            82948
+          ],
+          "getche_": [
+            1,
+            626264
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            29
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/getche.c": "fc69d7d1233c6a209842fb808920815bd8dfde7eb111b91362cf151a58502e58"
+          },
+          "declarations": {
+            "src/runtime/getche.c:key_dos": "ec209a858a0d193521bad506b7f1e7a5e1efbed0f570e67a26bc5a4e9b3f4c48"
+          },
+          "code_sha256": "ee4a0b7461e93a6e6d0fdf27e744af2a05b4ec1225fcde6b80c59277ad2ce4d1",
+          "ranges": [
+            {
+              "offset": 20,
+              "bytes": "cd21",
+              "declaration": "src/runtime/getche.c:key_dos"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "71de5e7211893038b987a9dc05cfe90cfbd178104ad292a563427391d9654dea",
+          "section": 1
+        },
+        "address": 680728,
+        "section": 1,
+        "bindings": {
+          "__cbyte": [
+            3,
+            83108
+          ],
+          "getche_": [
+            1,
+            615192
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            29
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/getche.c": "fc69d7d1233c6a209842fb808920815bd8dfde7eb111b91362cf151a58502e58"
+          },
+          "declarations": {
+            "src/runtime/getche.c:key_dos": "ec209a858a0d193521bad506b7f1e7a5e1efbed0f570e67a26bc5a4e9b3f4c48"
+          },
+          "code_sha256": "ee4a0b7461e93a6e6d0fdf27e744af2a05b4ec1225fcde6b80c59277ad2ce4d1",
+          "ranges": [
+            {
+              "offset": 20,
+              "bytes": "cd21",
+              "declaration": "src/runtime/getche.c:key_dos"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
