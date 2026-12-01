@@ -4962,5 +4962,163 @@
         ]
       }
     }
+  },
+  {
+    "name": "gusuart",
+    "source": "audio/gusuart",
+    "flags": "/5r /s /of+ /ot /ol /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "6d87b6e565d3be1ea737e8e2a608e89cfd6ebfc47d803eaffa011cd678120838",
+          "section": 1
+        },
+        "address": 529328,
+        "section": 1,
+        "bindings": {
+          "_uart_init_data": [
+            3,
+            68494
+          ],
+          "gf1_midi_reset_": [
+            1,
+            463828
+          ],
+          "_gf1_midi_control": [
+            3,
+            68392
+          ],
+          "outp_": [
+            1,
+            606751
+          ],
+          "gf1_delay_": [
+            1,
+            491649
+          ],
+          "uart_init_": [
+            1,
+            463792
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            33
+          ],
+          [
+            36,
+            35
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "6d87b6e565d3be1ea737e8e2a608e89cfd6ebfc47d803eaffa011cd678120838",
+          "section": 1
+        },
+        "address": 518256,
+        "section": 1,
+        "bindings": {
+          "_uart_init_data": [
+            3,
+            68654
+          ],
+          "gf1_midi_reset_": [
+            1,
+            452756
+          ],
+          "_gf1_midi_control": [
+            3,
+            68552
+          ],
+          "outp_": [
+            1,
+            595679
+          ],
+          "gf1_delay_": [
+            1,
+            480577
+          ],
+          "uart_init_": [
+            1,
+            452720
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            33
+          ],
+          [
+            36,
+            35
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "gusdma",
+    "source": "audio/gusdma",
+    "flags": "/5r /s /of+ /ot /ol /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "e8f9b285ba3c72915bdd125985131c1b704e0489fc6dc0630d90a3e6b1a110c2",
+          "section": 1
+        },
+        "address": 548800,
+        "section": 1,
+        "bindings": {
+          "_dma_parms": [
+            3,
+            2504272
+          ],
+          "os_dma_count_": [
+            1,
+            461160
+          ],
+          "gf1_amount_xferred_": [
+            1,
+            483264
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            61
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "e8f9b285ba3c72915bdd125985131c1b704e0489fc6dc0630d90a3e6b1a110c2",
+          "section": 1
+        },
+        "address": 537728,
+        "section": 1,
+        "bindings": {
+          "_dma_parms": [
+            3,
+            3100000
+          ],
+          "os_dma_count_": [
+            1,
+            450088
+          ],
+          "gf1_amount_xferred_": [
+            1,
+            472192
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            61
+          ]
+        ]
+      }
+    }
   }
 ]
