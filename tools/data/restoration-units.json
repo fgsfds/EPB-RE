@@ -2015,5 +2015,221 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtchr",
+    "name": "rtchr",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "021d9a384dfe82224a359ec3b615f2ce13d8fa4ff923061a19f85affa74c53c3",
+          "section": 1
+        },
+        "address": 666224,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            20
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "021d9a384dfe82224a359ec3b615f2ce13d8fa4ff923061a19f85affa74c53c3",
+          "section": 1
+        },
+        "address": 655316,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            20
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtncopy",
+    "name": "rtncopy",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "40ca550a036078ecaa288cbf26957a14ae9ae523c1a97eaba89107dce8d7ab5c",
+          "section": 1
+        },
+        "address": 670414,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            37
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "40ca550a036078ecaa288cbf26957a14ae9ae523c1a97eaba89107dce8d7ab5c",
+          "section": 1
+        },
+        "address": 659355,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtncmp",
+    "name": "rtncmp",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "aead01a2092f2f4566b3ae27d90c6a732d3851999add5c3ddb79f6a8e1d6cdba",
+          "section": 1
+        },
+        "address": 670297,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            41
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "aead01a2092f2f4566b3ae27d90c6a732d3851999add5c3ddb79f6a8e1d6cdba",
+          "section": 1
+        },
+        "address": 659238,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            41
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtbits",
+    "name": "rtbits",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "3fad691169ae50a49e7150bec96cd161be3dd47f939aa78b6b3b2587745c125d",
+          "section": 1
+        },
+        "address": 687181,
+        "section": 1,
+        "bindings": {
+          "fill_memory_": [
+            1,
+            604928
+          ],
+          "_bit_masks": [
+            3,
+            31560
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            62
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "3fad691169ae50a49e7150bec96cd161be3dd47f939aa78b6b3b2587745c125d",
+          "section": 1
+        },
+        "address": 676109,
+        "section": 1,
+        "bindings": {
+          "fill_memory_": [
+            1,
+            593856
+          ],
+          "_bit_masks": [
+            3,
+            31596
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            62
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtpbrk",
+    "name": "rtpbrk",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "d6370a73d2bb25993ab952d9cb9f222ffff73fd67a38c7ee343af93c6bad34d1",
+          "section": 1
+        },
+        "address": 673592,
+        "section": 1,
+        "bindings": {
+          "build_character_set_": [
+            1,
+            621645
+          ],
+          "_bit_masks": [
+            3,
+            31560
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            74
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "d6370a73d2bb25993ab952d9cb9f222ffff73fd67a38c7ee343af93c6bad34d1",
+          "section": 1
+        },
+        "address": 662520,
+        "section": 1,
+        "bindings": {
+          "build_character_set_": [
+            1,
+            610573
+          ],
+          "_bit_masks": [
+            3,
+            31596
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            74
+          ]
+        ]
+      }
+    }
   }
 ]
