@@ -3101,5 +3101,76 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtfread",
+    "name": "rtfread",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "2174fac7e46416bd79971aec159852adb3884af6fbcc78b2d82825763fd02ca2",
+          "section": 1
+        },
+        "address": 671663,
+        "section": 1,
+        "bindings": {
+          "store_errno_": [
+            1,
+            613706
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            618544
+          ],
+          "read_descriptor_": [
+            1,
+            621614
+          ],
+          "fill_stream_buffer_": [
+            1,
+            615121
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            475
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "2174fac7e46416bd79971aec159852adb3884af6fbcc78b2d82825763fd02ca2",
+          "section": 1
+        },
+        "address": 660591,
+        "section": 1,
+        "bindings": {
+          "store_errno_": [
+            1,
+            602634
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            607472
+          ],
+          "read_descriptor_": [
+            1,
+            610542
+          ],
+          "fill_stream_buffer_": [
+            1,
+            604049
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            475
+          ]
+        ]
+      }
+    }
   }
 ]
