@@ -3423,5 +3423,108 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtstol",
+    "name": "rtstol",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "2b1f34ae946b70ac31c97c7a8222322c059cf8f7b9100ed26bcaeb00e8b4276a",
+          "section": 1
+        },
+        "address": 672519,
+        "section": 1,
+        "bindings": {
+          "_ctype_flags": [
+            3,
+            31292
+          ],
+          "store_errno_": [
+            1,
+            613706
+          ],
+          "_thresholds": [
+            3,
+            82568
+          ],
+          "ascii_lower_": [
+            1,
+            600629
+          ],
+          "parse_root_": [
+            1,
+            606983
+          ],
+          "digit_value_": [
+            1,
+            607356
+          ],
+          "parse_unsigned_": [
+            1,
+            607338
+          ],
+          "parse_signed_": [
+            1,
+            607348
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            467
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "2b1f34ae946b70ac31c97c7a8222322c059cf8f7b9100ed26bcaeb00e8b4276a",
+          "section": 1
+        },
+        "address": 661447,
+        "section": 1,
+        "bindings": {
+          "_ctype_flags": [
+            3,
+            31328
+          ],
+          "store_errno_": [
+            1,
+            602634
+          ],
+          "_thresholds": [
+            3,
+            82728
+          ],
+          "ascii_lower_": [
+            1,
+            589721
+          ],
+          "parse_root_": [
+            1,
+            595911
+          ],
+          "digit_value_": [
+            1,
+            596284
+          ],
+          "parse_unsigned_": [
+            1,
+            596266
+          ],
+          "parse_signed_": [
+            1,
+            596276
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            467
+          ]
+        ]
+      }
+    }
   }
 ]

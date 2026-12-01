@@ -13,6 +13,7 @@ import restoration_coverage as coverage
 import link_omf
 import build_epb
 from le import Span
+from omf_sections import read_object
 
 SHA = 'a' * 64
 
@@ -113,6 +114,35 @@ class HistoricalPlacementTests(unittest.TestCase):
                  patch.object(cr, 'read_externals'), patch.object(cr, 'read_fixups'):
                 with self.assertRaisesRegex(ValueError, 'must be CODE'):
                     cr.bind_payload({'name': 'unit'}, placement(), {}, [], build)
+
+    def test_private_entry_binding_is_checked_for_both_omf_widths(self):
+        def record(kind, data):
+            result = bytes([kind]) + (len(data) + 1).to_bytes(2, 'little') + data
+            return result + bytes([-sum(result) & 255])
+
+        for kind, width in [(0xb6, 2), (0xb7, 4)]:
+            with self.subTest(kind=kind), TemporaryDirectory() as directory:
+                blob = b''.join([
+                    record(0x96, b'\x05_TEXT\x04CODE'),
+                    record(0x99, b'\x69\x04\x00\x00\x00\x01\x02\x00'),
+                    record(0xa1, b'\x01\x00\x00\x00\x00\x90\x90\xc3\xc3'),
+                    record(kind, b'\x00\x01\x06helper' + (2).to_bytes(width, 'little') + b'\x00'),
+                    record(0x8a, b'\x00'),
+                ])
+                self.assertEqual(read_object(blob)[1], [])
+                self.assertEqual(read_object(blob, include_locals=True)[1], [(1, 2, 'helper')])
+                build = Path(directory)
+                (build / 'unit.obj').write_bytes(blob)
+                original = dict(address=65536, section=1, size=4, object=1)
+                objects = [[4, 65536, 0, 1, 1, 0]]
+                with patch.object(cr, 'assert_fresh'):
+                    with self.assertRaisesRegex(ValueError, 'Unexpected public binding for helper'):
+                        cr.bind_payload({'name': 'unit'},
+                            placement(bindings={'helper': [1, 1]}), original, objects, build)
+                    payload, fixups = cr.bind_payload({'name': 'unit'},
+                        placement(bindings={'helper': [1, 2]}), original, objects, build)
+                self.assertEqual(payload, b'\x90\x90\xc3\xc3')
+                self.assertEqual(fixups, ())
 
 
 class HistoricalLinkTests(unittest.TestCase):

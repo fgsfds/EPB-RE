@@ -43,6 +43,8 @@ python tools/restore.py doctor --build work/restoration-build
 
 This is a schema example, not valid EPB bindings. Derive real bindings and OMF section indices from evidence. Include `address` in a placement when a source filename appears more than once in that target; ambiguous matches fail. Placement inherits size/address/object from that target's existing `runtime-layout.json` row. C replaces the complete runtime source section in the production build; each target may use a different unit if needed. Unregistered sections continue through NASM. Keep the assembly oracle for focused probes until an independent oracle exists. Whole-image acceptance always checks both versions, even if only one has a C placement.
 
+Production C binding checks both global PUBDEF and private LPUBDEF entry addresses against any registered own-symbol bindings. Local entries are opt-in for compiled C; ordinary historical-object public enumeration is unchanged.
+
 The port supports complete runtime sections and complete pinned historical CODE sections. Historical placement and instruction attribution are described in [the OMF restoration audit](OMF-C-RESTORATION.md). Arbitrary leaf splitting, startup overlays, switch-group binders and behavioral fixtures remain unsupported; do not infer those Fate features from whole-section support.
 
 ## Compiler evidence and caches

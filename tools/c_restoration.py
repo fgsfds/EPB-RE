@@ -41,7 +41,9 @@ def registrations():
 def bind_payload(row, placement, original, objects, build):
     assert_fresh(build, [row['name']])
     blob = (Path(build) / (row['name'] + '.obj')).read_bytes()
-    sections, publics = read_object(blob)
+    # Local calls can use LEXTDEF/LPUBDEF names just like global calls. Their
+    # registered addresses must agree with the compiled entries as well.
+    sections, publics = read_object(blob, include_locals=True)
     module = sections, publics, read_externals(blob), read_fixups(blob)
     if 'omf' in placement and (placement['section'] >= len(sections)
             or not sections[placement['section']]
