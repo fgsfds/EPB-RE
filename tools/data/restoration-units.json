@@ -1451,5 +1451,445 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rterrno",
+    "name": "rterrno",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "62c116b234dfb60bbbf6d2f38c9fc1c497151bc343b631dcca429df56e1caa8f",
+          "section": 1
+        },
+        "address": 679237,
+        "section": 1,
+        "bindings": {
+          "errno_address_": [
+            1,
+            608183
+          ],
+          "doserrno_address_": [
+            1,
+            608189
+          ],
+          "store_errno_": [
+            1,
+            613706
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            52
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "62c116b234dfb60bbbf6d2f38c9fc1c497151bc343b631dcca429df56e1caa8f",
+          "section": 1
+        },
+        "address": 668165,
+        "section": 1,
+        "bindings": {
+          "errno_address_": [
+            1,
+            597111
+          ],
+          "doserrno_address_": [
+            1,
+            597117
+          ],
+          "store_errno_": [
+            1,
+            602634
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            52
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtflall",
+    "name": "rtflall",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "4e9980965f4669651ee309db6a67871bf4c58ef5ad0be87467b6da30cae15f6d",
+          "section": 1
+        },
+        "address": 687098,
+        "section": 1,
+        "bindings": {
+          "_open_streams": [
+            3,
+            2894596
+          ],
+          "flush_stream_": [
+            1,
+            612949
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            52
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "4e9980965f4669651ee309db6a67871bf4c58ef5ad0be87467b6da30cae15f6d",
+          "section": 1
+        },
+        "address": 676026,
+        "section": 1,
+        "bindings": {
+          "_open_streams": [
+            3,
+            3490324
+          ],
+          "flush_stream_": [
+            1,
+            601877
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            52
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtvprint",
+    "name": "rtvprint",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "b404698a136b3bd5b1df12df8877392b0ab156984297e26559860bf30fbbd873",
+          "section": 1
+        },
+        "address": 673731,
+        "section": 1,
+        "bindings": {
+          "_standard_output": [
+            3,
+            82058
+          ],
+          "stream_format_": [
+            1,
+            609525
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            17
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "b404698a136b3bd5b1df12df8877392b0ab156984297e26559860bf30fbbd873",
+          "section": 1
+        },
+        "address": 662659,
+        "section": 1,
+        "bindings": {
+          "_standard_output": [
+            3,
+            82218
+          ],
+          "stream_format_": [
+            1,
+            598453
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            17
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtprint",
+    "name": "rtprint",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "bcdf9d665ee7ae0cc95b5e9a53b5e4b6fbdd5c6a14be88d2914572f564789715",
+          "section": 1
+        },
+        "address": 665476,
+        "section": 1,
+        "bindings": {
+          "_standard_output": [
+            3,
+            82058
+          ],
+          "stream_format_": [
+            1,
+            609525
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            34
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "bcdf9d665ee7ae0cc95b5e9a53b5e4b6fbdd5c6a14be88d2914572f564789715",
+          "section": 1
+        },
+        "address": 654404,
+        "section": 1,
+        "bindings": {
+          "_standard_output": [
+            3,
+            82218
+          ],
+          "stream_format_": [
+            1,
+            598453
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            34
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtputs",
+    "name": "rtputs",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "9273bff13f9f05691a8f7f7cbc991b5fa298c6a1450c1c61425efcdec1c44e4a",
+          "section": 1
+        },
+        "address": 666179,
+        "section": 1,
+        "bindings": {
+          "_standard_output": [
+            3,
+            82058
+          ],
+          "write_string_": [
+            1,
+            613414
+          ],
+          "write_character_": [
+            1,
+            613537
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            45
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "9273bff13f9f05691a8f7f7cbc991b5fa298c6a1450c1c61425efcdec1c44e4a",
+          "section": 1
+        },
+        "address": 655271,
+        "section": 1,
+        "bindings": {
+          "_standard_output": [
+            3,
+            82218
+          ],
+          "write_string_": [
+            1,
+            602342
+          ],
+          "write_character_": [
+            1,
+            602465
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            45
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtflen",
+    "name": "rtflen",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "9abab34067e03036565ceaffefe8a44904bd83a9c6c8dd80814d630e23513912",
+          "section": 1
+        },
+        "address": 667886,
+        "section": 1,
+        "bindings": {
+          "seek_descriptor_": [
+            1,
+            604811
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            61
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "9abab34067e03036565ceaffefe8a44904bd83a9c6c8dd80814d630e23513912",
+          "section": 1
+        },
+        "address": 656800,
+        "section": 1,
+        "bindings": {
+          "seek_descriptor_": [
+            1,
+            593752
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            61
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rttty",
+    "name": "rttty",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "a32e400a31bdb268c35dfc9a7549e1888efe239949477e987a0492ecaed45bc5",
+          "section": 1
+        },
+        "address": 679289,
+        "section": 1,
+        "bindings": {
+          "is_terminal_": [
+            1,
+            614792
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            49
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "a32e400a31bdb268c35dfc9a7549e1888efe239949477e987a0492ecaed45bc5",
+          "section": 1
+        },
+        "address": 668217,
+        "section": 1,
+        "bindings": {
+          "is_terminal_": [
+            1,
+            603720
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            49
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "source": "runtime/rtflush",
+    "name": "rtflush",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "e775f447576261a64b834a116ec0a871d927e1ce2cf2e950577edceeeb332f94",
+          "section": 1
+        },
+        "address": 678485,
+        "section": 1,
+        "bindings": {
+          "write_descriptor_": [
+            1,
+            618663
+          ],
+          "store_errno_": [
+            1,
+            613706
+          ],
+          "seek_descriptor_": [
+            1,
+            604811
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            217
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "e775f447576261a64b834a116ec0a871d927e1ce2cf2e950577edceeeb332f94",
+          "section": 1
+        },
+        "address": 667413,
+        "section": 1,
+        "bindings": {
+          "write_descriptor_": [
+            1,
+            607591
+          ],
+          "store_errno_": [
+            1,
+            602634
+          ],
+          "seek_descriptor_": [
+            1,
+            593752
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            217
+          ]
+        ]
+      }
+    }
   }
 ]
