@@ -5861,5 +5861,187 @@
         }
       }
     }
+  },
+  {
+    "name": "hclose",
+    "source": "runtime/hclose",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "3a67718f8fc66c3c7284e73a844a95bd292e2f99ddec6e8f0adb9b57c85d898d",
+          "section": 1
+        },
+        "address": 678768,
+        "section": 1,
+        "bindings": {
+          "__SetIOMode_": [
+            1,
+            614916
+          ],
+          "__set_errno_": [
+            1,
+            613706
+          ],
+          "__close_": [
+            1,
+            613232
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            53
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/hclose.c": "4a36579c5c916a81f7cc06bc75907e3e1072665bca2aa8064f65ccb36654abf4"
+          },
+          "declarations": {
+            "src/runtime/hclose.c:close_dos": "2e63eec3af0fb5611c983404e8e3c46b84cea97cf7dee041243797f8fd29559b"
+          },
+          "code_sha256": "ab3b50a6990c8a68fd09a888edc91b84ef8dedf305ad7e6dfa1f2130b083864e",
+          "ranges": [
+            {
+              "offset": 7,
+              "bytes": "b43ecd21d1d0d1c8",
+              "declaration": "src/runtime/hclose.c:close_dos"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "3a67718f8fc66c3c7284e73a844a95bd292e2f99ddec6e8f0adb9b57c85d898d",
+          "section": 1
+        },
+        "address": 667696,
+        "section": 1,
+        "bindings": {
+          "__SetIOMode_": [
+            1,
+            603844
+          ],
+          "__set_errno_": [
+            1,
+            602634
+          ],
+          "__close_": [
+            1,
+            602160
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            53
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/hclose.c": "4a36579c5c916a81f7cc06bc75907e3e1072665bca2aa8064f65ccb36654abf4"
+          },
+          "declarations": {
+            "src/runtime/hclose.c:close_dos": "2e63eec3af0fb5611c983404e8e3c46b84cea97cf7dee041243797f8fd29559b"
+          },
+          "code_sha256": "ab3b50a6990c8a68fd09a888edc91b84ef8dedf305ad7e6dfa1f2130b083864e",
+          "ranges": [
+            {
+              "offset": 7,
+              "bytes": "b43ecd21d1d0d1c8",
+              "declaration": "src/runtime/hclose.c:close_dos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "qread",
+    "source": "runtime/qread",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "fce482afeedbb52ae471c4ffd912dce258c77b55d449722b63c4a6d22ea77453",
+          "section": 1
+        },
+        "address": 687150,
+        "section": 1,
+        "bindings": {
+          "__set_errno_dos_": [
+            1,
+            613301
+          ],
+          "__qread_": [
+            1,
+            621614
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            31
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/qread.c": "a5408fac3d9798e7bc5f962e42d470e0f7056318c4f30398118b8f7b3240de82"
+          },
+          "declarations": {
+            "src/runtime/qread.c:read_dos": "7fb8b8ebf79cde6e6134c7e615dc0302e80ce8f45adbeb51b2436995901d6407"
+          },
+          "code_sha256": "0bd4375cd214f2dd67d89f3636c1cc44e73364009e522145e260837841c58d82",
+          "ranges": [
+            {
+              "offset": 5,
+              "bytes": "b43fcd21d1d0d1c8",
+              "declaration": "src/runtime/qread.c:read_dos"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "fce482afeedbb52ae471c4ffd912dce258c77b55d449722b63c4a6d22ea77453",
+          "section": 1
+        },
+        "address": 676078,
+        "section": 1,
+        "bindings": {
+          "__set_errno_dos_": [
+            1,
+            602229
+          ],
+          "__qread_": [
+            1,
+            610542
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            31
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/qread.c": "a5408fac3d9798e7bc5f962e42d470e0f7056318c4f30398118b8f7b3240de82"
+          },
+          "declarations": {
+            "src/runtime/qread.c:read_dos": "7fb8b8ebf79cde6e6134c7e615dc0302e80ce8f45adbeb51b2436995901d6407"
+          },
+          "code_sha256": "0bd4375cd214f2dd67d89f3636c1cc44e73364009e522145e260837841c58d82",
+          "ranges": [
+            {
+              "offset": 5,
+              "bytes": "b43fcd21d1d0d1c8",
+              "declaration": "src/runtime/qread.c:read_dos"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
