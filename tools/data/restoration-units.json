@@ -3023,5 +3023,83 @@
         ]
       }
     }
+  },
+  {
+    "source": "runtime/rtformat",
+    "name": "rtformat",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "8de73aae0a2d72ff15982c51d49839556d67024660416d4831e952a83a8cbcbf",
+          "section": 1
+        },
+        "address": 675044,
+        "section": 1,
+        "bindings": {
+          "write_character_": [
+            1,
+            613537
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            618544
+          ],
+          "emit_file_": [
+            1,
+            609508
+          ],
+          "format_core_": [
+            1,
+            609652
+          ],
+          "flush_buffered_stream_": [
+            1,
+            612949
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            144
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "8de73aae0a2d72ff15982c51d49839556d67024660416d4831e952a83a8cbcbf",
+          "section": 1
+        },
+        "address": 663972,
+        "section": 1,
+        "bindings": {
+          "write_character_": [
+            1,
+            602465
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            607472
+          ],
+          "emit_file_": [
+            1,
+            598436
+          ],
+          "format_core_": [
+            1,
+            598580
+          ],
+          "flush_buffered_stream_": [
+            1,
+            601877
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            144
+          ]
+        ]
+      }
+    }
   }
 ]
