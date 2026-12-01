@@ -3799,5 +3799,80 @@
         ]
       }
     }
+  },
+  {
+    "name": "rtfloor",
+    "source": "runtime/rtfloor",
+    "flags": "/4r /s /or /of /bt=dos /ms /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "408db2d2d2402374c2f172c2daf76e00cc7829918b5f3a5c627189ca602c3757",
+          "section": 1
+        },
+        "address": 710423,
+        "section": 1,
+        "bindings": {
+          "split_fraction_": [
+            1,
+            645550
+          ],
+          "@segment:CONST": [
+            3,
+            31260
+          ],
+          "rounded_down_": [
+            1,
+            644887
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            60
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "408db2d2d2402374c2f172c2daf76e00cc7829918b5f3a5c627189ca602c3757",
+          "section": 1
+        },
+        "address": 699351,
+        "section": 1,
+        "bindings": {
+          "split_fraction_": [
+            1,
+            634478
+          ],
+          "@segment:CONST": [
+            3,
+            31296
+          ],
+          "rounded_down_": [
+            1,
+            633815
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            60
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      }
+    }
   }
 ]
