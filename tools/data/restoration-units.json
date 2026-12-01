@@ -848,5 +848,87 @@
         }
       }
     }
+  },
+  {
+    "source": "runtime/portbyte",
+    "name": "portbyte",
+    "targets": {
+      "retail-1.0": {
+        "source": "runtime_port_byte",
+        "address": 672287,
+        "section": 1,
+        "bindings": {}
+      },
+      "update": {
+        "source": "runtime_port_byte",
+        "address": 661215,
+        "section": 1,
+        "bindings": {}
+      }
+    }
+  },
+  {
+    "source": "runtime/portword",
+    "name": "portword",
+    "targets": {
+      "retail-1.0": {
+        "source": "runtime_port_word",
+        "address": 672402,
+        "section": 1,
+        "bindings": {}
+      },
+      "update": {
+        "source": "runtime_port_word",
+        "address": 661330,
+        "section": 1,
+        "bindings": {}
+      }
+    }
+  },
+  {
+    "source": "runtime/irqoff",
+    "name": "irqoff",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 671305,
+        "section": 1,
+        "bindings": {}
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 660233,
+        "section": 1,
+        "bindings": {}
+      }
+    }
+  },
+  {
+    "source": "runtime/stkfree",
+    "name": "stkfree",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 670338,
+        "section": 1,
+        "bindings": {
+          "_stack_low": [
+            3,
+            82932
+          ]
+        }
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 659279,
+        "section": 1,
+        "bindings": {
+          "_stack_low": [
+            3,
+            83092
+          ]
+        }
+      }
+    }
   }
 ]

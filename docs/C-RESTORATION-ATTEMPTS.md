@@ -10,4 +10,12 @@ Source/object/log/provenance variants are archived under `work/round5/variants/`
 
 ## Player-state sound dispatch (196 instruction bytes)
 
-The ordinary direct-call switch and a common-call variant both emit 158 bytes under `/4r /s /ot /bt=dos`, pruning the explicit no-sound tiles. A truthful no-instruction AX tile consumer retains them but changes the decision-tree grouping (186 bytes). Complete variants are archived in `work/player-sound/variants/`. Next useful hypothesis: keep the three no-sound source arms distinct until decision-tree construction rather than combining them into one target block. No production registration or coverage credit.
+Watcom 10.5 `/4r /s /ot /bt=dos`: direct-call and common-call switches emit 158 bytes, pruning the no-sound tiles. Distinct truthful AX consumers still emit 186 bytes with the wrong first comparison (0xa46 rather than 0x7fd). Explicit ordered guards emit 221 bytes with redundant comparisons. Variants are archived in `work/player-sound/variants/` and `work/player-arms/variants/`; no coverage credit. Next question: recover the original comparison-tree construction without artificial side effects or redundant guards.
+
+## Sprite drawing wrapper (164 instruction bytes)
+
+Watcom 10.5 `/4r /s /ot /bt=dos`: ordinary C matches the size but reads the flag in AH too early and allocates the angle to EAX. Volatile stack-backed shade and flag inputs retain the native stores; an ECX angle identity still schedules sign extension too early (164 bytes). Separate branch-local ECX identities emit 161 bytes and swap the saved x/y registers at +7. Three variants are archived in `work/draw-sprite/variants/`. Next question: enforce real input lifetimes and angle-call ABI without adding an addressable temporary. No production registration or coverage credit.
+
+## Interrupt enable (2 instruction bytes)
+
+The pure `_enable` intrinsic emits STI, CLD, RET (3 bytes) rather than STI, RET under `/4r /s /or /bt=dos`. `_disable` matches and is registered separately. Preserve `work/machine-leaves/variants/` evidence; next question is whether a documented compiler mode permits the original direction-flag contract. Do not hide a handwritten STI in C and count it as restored C.

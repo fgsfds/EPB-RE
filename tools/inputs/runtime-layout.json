@@ -97499,9 +97499,20 @@
     {
       "source": "runtime_port_byte",
       "address": 672287,
-      "size": 19,
+      "size": 18,
       "bindings": {
-        "START_ADDRESS": "0xa421f"
+        "START_ADDRESS": "0xa421f",
+        "PART": 1
+      },
+      "relocations": []
+    },
+    {
+      "source": "runtime_port_byte",
+      "address": 672305,
+      "size": 1,
+      "bindings": {
+        "START_ADDRESS": "0xa421f",
+        "PART": 2
       },
       "relocations": []
     },
@@ -194786,9 +194797,20 @@
     {
       "source": "runtime_port_byte",
       "address": 661215,
-      "size": 19,
+      "size": 18,
       "bindings": {
-        "START_ADDRESS": "0xa16df"
+        "START_ADDRESS": "0xa16df",
+        "PART": 1
+      },
+      "relocations": []
+    },
+    {
+      "source": "runtime_port_byte",
+      "address": 661233,
+      "size": 1,
+      "bindings": {
+        "START_ADDRESS": "0xa16df",
+        "PART": 2
       },
       "relocations": []
     },
