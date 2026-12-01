@@ -2,6 +2,12 @@
 bits 32
 org START_ADDRESS
 
+%ifndef PART
+%define PART 0
+%endif
+
+%if PART = 0 || PART = 1
+
     mov ax, word [eax + 0xe]
     cmp ax, 0xa3a
     jb short loc_0026
@@ -35,8 +41,14 @@ loc_003d:
 loc_0043:
     xor eax, eax
     ret
+%endif
+
+%if PART = 0 || PART = 2
     db 0x8d, 0x80, 0x00, 0x00, 0x00, 0x00    ; lea eax, [eax]
     db 0x8d, 0x54, 0x22, 0x00    ; lea edx, [edx]
+%endif
+
+%if PART = 0 || PART = 3
     mov ax, word [eax + 0xe]
     cmp ax, 0x93c
     jb short loc_007e
@@ -73,4 +85,8 @@ loc_0095:
 loc_009b:
     xor eax, eax
     ret
+%endif
+
+%if PART = 0 || PART = 4
     db 0x8b, 0xc0    ; mov eax, eax
+%endif

@@ -234,5 +234,199 @@
         }
       }
     }
+  },
+  {
+    "source": "runtime/fpucall",
+    "name": "fpucall",
+    "targets": {
+      "retail-1.0": {
+        "bindings": {
+          "print_converter_": [
+            1,
+            627222
+          ],
+          "scan_converter_": [
+            1,
+            627551
+          ],
+          "_print_handler": [
+            3,
+            83084
+          ],
+          "_scan_handler": [
+            3,
+            83088
+          ],
+          "@segment:_TEXT": [
+            1,
+            621825
+          ]
+        },
+        "source": "runtime_fpu_callbacks",
+        "address": 687361,
+        "section": 1
+      },
+      "update": {
+        "bindings": {
+          "print_converter_": [
+            1,
+            616150
+          ],
+          "scan_converter_": [
+            1,
+            616479
+          ],
+          "_print_handler": [
+            3,
+            83244
+          ],
+          "_scan_handler": [
+            3,
+            83248
+          ],
+          "@segment:_TEXT": [
+            1,
+            610753
+          ]
+        },
+        "source": "runtime_fpu_callbacks",
+        "address": 676289,
+        "section": 1
+      }
+    }
+  },
+  {
+    "source": "runtime/crtinit",
+    "name": "crtinit",
+    "targets": {
+      "retail-1.0": {
+        "bindings": {
+          "_current_handler": [
+            3,
+            81996
+          ],
+          "default_handler_": [
+            1,
+            645831
+          ],
+          "replacement_handler_": [
+            1,
+            644202
+          ],
+          "_startup_handler": [
+            3,
+            82973
+          ],
+          "install_handler_": [
+            1,
+            645738
+          ],
+          "finish_initialization_": [
+            1,
+            645924
+          ],
+          "@segment:_TEXT": [
+            1,
+            645686
+          ]
+        },
+        "source": "runtime_initialization",
+        "address": 711222,
+        "section": 1
+      },
+      "update": {
+        "bindings": {
+          "_current_handler": [
+            3,
+            82156
+          ],
+          "default_handler_": [
+            1,
+            634759
+          ],
+          "replacement_handler_": [
+            1,
+            633130
+          ],
+          "_startup_handler": [
+            3,
+            83133
+          ],
+          "install_handler_": [
+            1,
+            634666
+          ],
+          "finish_initialization_": [
+            1,
+            634852
+          ],
+          "@segment:_TEXT": [
+            1,
+            634614
+          ]
+        },
+        "source": "runtime_initialization",
+        "address": 700150,
+        "section": 1
+      }
+    }
+  },
+  {
+    "source": "game/tilea",
+    "name": "tilea",
+    "flags": "/4r /s /ot /bt=dos",
+    "targets": {
+      "retail-1.0": {
+        "source": "game_map_tile_checks",
+        "address": 93376,
+        "section": 1,
+        "bindings": {
+          "map_tile_family_a_": [
+            1,
+            27840
+          ]
+        }
+      },
+      "update": {
+        "source": "game_map_tile_checks",
+        "address": 93808,
+        "section": 1,
+        "bindings": {
+          "map_tile_family_a_": [
+            1,
+            28272
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "game/tileb",
+    "name": "tileb",
+    "flags": "/4r /s /ot /bt=dos",
+    "targets": {
+      "retail-1.0": {
+        "source": "game_map_tile_checks",
+        "address": 93456,
+        "section": 1,
+        "bindings": {
+          "map_tile_family_b_": [
+            1,
+            27920
+          ]
+        }
+      },
+      "update": {
+        "source": "game_map_tile_checks",
+        "address": 93888,
+        "section": 1,
+        "bindings": {
+          "map_tile_family_b_": [
+            1,
+            28352
+          ]
+        }
+      }
+    }
   }
 ]

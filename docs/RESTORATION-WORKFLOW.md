@@ -56,3 +56,9 @@ Keep `work/<batch>` logs and candidate variants. Record only useful unresolved c
 ## Tool provenance
 
 Compiler driver, recovery helper, diagnostics and bundled DOSBox/Watcom inputs were taken from the local Fate-RE restoration checkout at `c89786694055b284ea2d57598e44ebbc02cb3bf9` and adapted for EPB. Original input hashes and DOSBox GPL license are retained. `recover_watcom105.py` can reconstruct the pinned compiler from separately supplied verified Watcom 10.5 media and Open Watcom decoder sources; these media are not required for normal builds. Recovery uses upstream-attributed generated decoder source in ignored scratch.
+
+## Matched compiler idioms
+
+- The two map-tile family switches match `/4r /s /ot /bt=dos`. Size optimization (`/os`) creates sparse dispatch tables instead of the original comparison trees. Keep their 10-byte and 2-byte alignment spans in assembly; they earn no C credit.
+- Register-only `#pragma aux` identities with truthful input/output and clobber contracts can select callback-address registers without handwritten instructions. For CRT initialization, the actual call-site contract preserves ECX while allowing EAX/EDX scratch. Declaring an unnecessarily narrow initializer clobber set added an incorrect EDX save/restore.
+- A byte-to-full-register promotion is not interchangeable with an explicit full-register mask for exact matching. In the decimal-parser probe, MOVZX versus AND is a real instruction mismatch. Preserve defined upper-bit semantics rather than inventing a register getter with unsupported high bits.

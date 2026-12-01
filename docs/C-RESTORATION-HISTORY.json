@@ -64,9 +64,41 @@
       "previous_batch_seconds": 532.0,
       "new_c_bytes_both_releases": 254,
       "rolling_whole_code_projection_active_days": 31.1
+    },
+    {
+      "observed_utc": "2026-12-01T11:18:28+00:00",
+      "c_bytes_both_releases": 794,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 318991,
+          "data_or_padding": 5054,
+          "c": 368,
+          "opaque_code": 328313,
+          "source_owned_instruction_bytes": 319359,
+          "code_and_opaque_bytes": 647672,
+          "assembly_percent_of_source_owned": 99.884769,
+          "assembly_percent_of_code_and_opaque": 49.251936,
+          "opaque_percent": 50.691245
+        },
+        "update": {
+          "assembly": 308026,
+          "data_or_padding": 4889,
+          "c": 426,
+          "opaque_code": 328342,
+          "source_owned_instruction_bytes": 308452,
+          "code_and_opaque_bytes": 636794,
+          "assembly_percent_of_source_owned": 99.861891,
+          "assembly_percent_of_code_and_opaque": 48.371373,
+          "opaque_percent": 51.56173
+        }
+      },
+      "validation_input_snapshot_sha256": "77ce71be7bc61fbf090b6d2cee12b62e9f2de70be44b18e6f342a3cc74141a3c",
+      "previous_batch_seconds": 645.0,
+      "new_c_bytes_both_releases": 454,
+      "rolling_whole_code_projection_active_days": 21.1
     }
   ],
   "first_batch_seconds": 475.0,
   "naive_whole_code_projection_active_days": 82.1,
-  "eta_limit": "Two small batches establish a measured slope, not representative throughput for larger routines or opaque CODE. The zero-assembly projection can exceed what hardware/ABI constraints permit."
+  "eta_limit": "Measured completion intervals include research, integration, exact verification and publication overhead. Small batches do not predict large-routine or opaque-CODE throughput; hardware/ABI instructions may be irreducible."
 }

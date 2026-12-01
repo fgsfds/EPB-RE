@@ -10267,9 +10267,40 @@
     {
       "source": "game_map_tile_checks",
       "address": 93376,
-      "size": 160,
+      "size": 70,
       "bindings": {
-        "START_ADDRESS": "0x16cc0"
+        "START_ADDRESS": "0x16cc0",
+        "PART": 1
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_map_tile_checks",
+      "address": 93446,
+      "size": 10,
+      "bindings": {
+        "START_ADDRESS": "0x16d06",
+        "PART": 2
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_map_tile_checks",
+      "address": 93456,
+      "size": 78,
+      "bindings": {
+        "START_ADDRESS": "0x16d10",
+        "PART": 3
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_map_tile_checks",
+      "address": 93534,
+      "size": 2,
+      "bindings": {
+        "START_ADDRESS": "0x16d5e",
+        "PART": 4
       },
       "relocations": []
     },
@@ -109396,9 +109427,40 @@
     {
       "source": "game_map_tile_checks",
       "address": 93808,
-      "size": 160,
+      "size": 70,
       "bindings": {
-        "START_ADDRESS": "0x16e70"
+        "START_ADDRESS": "0x16e70",
+        "PART": 1
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_map_tile_checks",
+      "address": 93878,
+      "size": 10,
+      "bindings": {
+        "START_ADDRESS": "0x16eb6",
+        "PART": 2
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_map_tile_checks",
+      "address": 93888,
+      "size": 78,
+      "bindings": {
+        "START_ADDRESS": "0x16ec0",
+        "PART": 3
+      },
+      "relocations": []
+    },
+    {
+      "source": "game_map_tile_checks",
+      "address": 93966,
+      "size": 2,
+      "bindings": {
+        "START_ADDRESS": "0x16f0e",
+        "PART": 4
       },
       "relocations": []
     },
