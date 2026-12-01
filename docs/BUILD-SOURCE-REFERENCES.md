@@ -26,3 +26,19 @@ A direct binary-section check provides a stronger engine lead:
 Both have a 119,771-byte `_TEXT`/`CODE` section with SHA-256 `ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b`. The published object was read through the GitHub connector as base64 and independently decoded as checksum-checked OMF SEGDEF/LEDATA records; the local object used `tools/omf_sections.py`. Object-wide identity does not match. External symbols, relocation tuples, data sections and compilation from the accompanying source remain separate checks; this result does not establish their equality or replace the EPB oracle.
 
 Redneck's pinned [`enginerr/MAKEFILE`](https://github.com/NBlood/Redneck-Rampage-RE/blob/4109fb04260eaaddf9ccfcd5ef42bcd355b5f353/enginerr/MAKEFILE) specifies `wcc386 engine /4r /s /or`. It is a concrete starting point for compiling the shared engine rather than translating each engine routine from scratch. Compiler identity, headers, inline pragmas and all EPB relocation bindings still need qualification. Preserve Ken Silverman's attribution and the accompanying [Build license](https://github.com/NBlood/Redneck-Rampage-RE/blob/4109fb04260eaaddf9ccfcd5ef42bcd355b5f353/enginerr/BUILDLIC.TXT) when source is brought into the checkout. No C restoration credit is assigned merely for this source or object match.
+
+## Fresh compiler qualification (2026-12-01)
+
+The accompanying source now reproduces EPB's engine with the pinned Watcom 10.5 compiler, not only the published Redneck object. All five raw sections (including BSS), all 355 public entries, 480 external-index entries and 6,367 OMF fixups compare equal. The complete linked CODE payload and all 5,788 LE sites also compare equal independently at both retail and update placements. The two placed DATA sections match as well. Whole object files differ in metadata and are not asserted identical.
+
+[Machine-readable evidence](SHARED-ENGINE-QUALIFICATION.json) records section hashes, placed payload hashes, source Git blob identities and compiler identities. [The repeatable qualifier](../tools/qualify_shared_engine.py) pins all six upstream source/license/makefile blobs, preserves every staged source/header/tool hash, compiles in a new retained scratch directory using the shared exclusive windowless DOSBox runner, checks input stability, and fails on any raw-section, public, external, OMF-fixup or bound LE mismatch. Original compiler headers are provided separately; this does not redistribute them.
+
+Example from the checkout (Python 3.10+):
+
+```text
+python tools/qualify_shared_engine.py --sources work/shared-engine/upstream --headers <original-watcom-10.5-H-directory>
+```
+
+Fetch the six `enginerr` files listed in `SOURCE_BLOBS` at the pinned revision. Preserve original bytes. The GitHub connector currently transcodes non-ASCII Latin-1 bytes in ENGINE.C and BUILD.H to UTF-8 even when base64 is requested. Reversing that text transcode is acceptable only after the recovered bytes reproduce the exact pinned Git blob SHA-1; the qualifier independently enforces this check. The line-drawing bytes occur in comments. A first compile of transcoded comments also matched, but the recorded final result uses original byte-verified source files.
+
+This establishes a reproducible historical compiler baseline, with no production replacement or C coverage credit yet. The source and headers contain handwritten assembly pragmas (for example signed multiply/divide and hardware access), and the historical C requires a defined-arithmetic audit. Next: preserve this exact compiler baseline while normalizing those operations and auditing instruction/table/inline ranges before complete-section registration. Until then the engine stays in the opaque historical category. Bringing its complete unreviewed source into production and counting every byte as C would give misleading restoration percentages.

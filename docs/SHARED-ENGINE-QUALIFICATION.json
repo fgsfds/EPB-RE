@@ -1,0 +1,136 @@
+{
+  "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
+  "compiled_sha256": "cbc3af21009502f3d0668c26e8d9eda0fc7e96e3f43d3abcd4f63d26a2edc06e",
+  "publics": 355,
+  "externals": 480,
+  "omf_fixups": 6367,
+  "targets": {
+    "retail-1.0": [
+      {
+        "section": 1,
+        "address": 379918,
+        "bytes": 119771,
+        "le_sites": 5788,
+        "payload_sha256": "d3ea514bcb9cf3d96f3f1f017ec7cca4cf90fda839e2c4b9ee022a82097cf782"
+      },
+      {
+        "section": 2,
+        "address": 802124,
+        "bytes": 340,
+        "le_sites": 0,
+        "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+      },
+      {
+        "section": 4,
+        "address": 827920,
+        "bytes": 464,
+        "le_sites": 0,
+        "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+      }
+    ],
+    "update": [
+      {
+        "section": 1,
+        "address": 368846,
+        "bytes": 119771,
+        "le_sites": 5788,
+        "payload_sha256": "416594bacbf2a94fb35b82ac8d71214d6fda3c41acebb2896b8cf8521abc8fc6"
+      },
+      {
+        "section": 2,
+        "address": 802160,
+        "bytes": 340,
+        "le_sites": 0,
+        "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+      },
+      {
+        "section": 4,
+        "address": 828072,
+        "bytes": 464,
+        "le_sites": 0,
+        "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "name": "_TEXT",
+      "cls": "CODE",
+      "bytes": 119771,
+      "sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b"
+    },
+    {
+      "name": "CONST",
+      "cls": "DATA",
+      "bytes": 340,
+      "sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+    },
+    {
+      "name": "CONST2",
+      "cls": "DATA",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "_DATA",
+      "cls": "DATA",
+      "bytes": 464,
+      "sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+    },
+    {
+      "name": "_BSS",
+      "cls": "BSS",
+      "bytes": 1175469,
+      "sha256": "ae10fa273f51f7be6c9570bcf9f31507864da43894fe3fa61a712f9fb1bf73ce"
+    }
+  ],
+  "observed_utc": "2026-12-01T14:35:01.500397+00:00",
+  "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
+  "inputs_sha256": "9d72c428be10c7820601e4aab6ce47530668aad578cc3098bbc6c39abde2a216",
+  "production_replacement": false,
+  "c_coverage_credit": 0,
+  "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
+  "source_blobs": {
+    "engine.c": "3034afa28fb51f3d54b390dd34ce644f6fe5aaba",
+    "build.h": "9446962e445e9d9c868e5238b38d42dd4f515e03",
+    "pragmas.h": "54d03efba615a4197b4a47e3ab979244a081f6a3",
+    "ves2.h": "4a3ddf06a96c95391cb831c5b4c666e21dccabed",
+    "buildlic.txt": "2751ea106870d5acba69071fc0b105b952153c2c",
+    "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
+  },
+  "flags": "/4r /s /or /bt=dos /i=.",
+  "tools": {
+    "wcc386.exe": "1b97a68f7b8a3efd89b05f64ce99836b1e533f398699305f96dc423254939d6a",
+    "w32run.exe": "f3b2864d171319728baaf95c1188e7b98d5b9ce2bb13768b5272e3ec5c94f4f4",
+    "dosbox.exe": "c519d2bea066a11fae2c3c5baab4ec7c08db5b92200aa7dd7bc348682262e59e",
+    "concrt140.dll": "2405355f0a58067b258f8df33c327e3a3d716eaac5a3a5aebb757842d85bd376",
+    "glib-2.0-0.dll": "232b77fb53b80900b25302a3b3611bb5df0edfd716bbbd03b6af8d134611de4d",
+    "iconv-2.dll": "ba994a918b2b9cc7894bfc6697dc6da99c4428f9bb5ac7dd717974ee2b7be1e2",
+    "iir.dll": "3d19b49b91fae2e4a1261b023f1f883ad5820aa60e41606eab5fe21a176c774a",
+    "intl-8.dll": "5a695fd43279ccdd41c6e8ca1b6c92344ce1d1865cfed506b69c19e3108c1345",
+    "libfluidsynth-3.dll": "43515843da791c6e5a20789a737fcdc5ce2205d2ce4c3cb650dfa1bd396ec7fd",
+    "libpng16.dll": "b17da76c6d8a8a35b3558da337d9bba3d177648e7eaa78740818aacde3c53163",
+    "libspeexdsp.dll": "d5679701279328aee4023d8c02edb073247c440eeab7e83603e6a2167edfd385",
+    "license.txt": "4f5d1f22684db45fee4d26e236c27d60a50b45e59a57196cd0c2fab7bf35b974",
+    "msvcp140.dll": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+    "msvcp140_1.dll": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d",
+    "msvcp140_2.dll": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9",
+    "msvcp140_atomic_wait.dll": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479",
+    "msvcp140_codecvt_ids.dll": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18",
+    "mt32emu-2.dll": "4ed4eedf1ecbfb799284b2105a50221b3f9372473c2c9bdfa8307d3d6fe2c276",
+    "ogg.dll": "d5dd6563a0ba17ac5cd1a4d6e0c500e746affaa5aee30807be178c7c3cc17abd",
+    "opus.dll": "97ae4bd89426d288d84f7756dbfe16f6ffb77289f7e14ceb052cbdeeddea2cf7",
+    "pcre2-8.dll": "87a95675824c276412684a41908874a16015409f18b07f1d10357ec8a23e1b12",
+    "readme.txt": "934b2c2c50d2ec8243a7890bd7e0b31338c08b4efeb09490aab8571c7a13bf7e",
+    "sdl2.dll": "cd9fb0acdf9402d8664dcf2a26bc337106688d698236fd95648df69395dd0706",
+    "sdl2_image.dll": "32cc83e986ae59ac1aa01679e737480f10f19ff0fa9bddbc20004fc422afc650",
+    "slirp-0.dll": "f8089d627ddd2938ec53a3ed91d8438ec15be69e3537827515cfdfe327256bed",
+    "vccorlib140.dll": "19839407c3fdbc824e5bce189bf68ddf8097f12ec28b757797ffa0415c144ddd",
+    "vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+    "vcruntime140_1.dll": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+    "vcruntime140_threads.dll": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa",
+    "zlib-ng2.dll": "c98ce71b3d7a37e4b44d87e56c30b0527f05971dca3ed0e9f24a46f8b0b26af5",
+    "zlib1.dll": "4b2766f3e83f30d470a6ff7c13ab77267a4dff99c3326ede7557d54a186bf24a"
+  },
+  "header_provenance": "Watcom 10.5 wat105a/H from local Witchaven-validation archive; all staged file hashes retained in scratch inputs.json"
+}
