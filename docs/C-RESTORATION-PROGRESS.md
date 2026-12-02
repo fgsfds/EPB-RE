@@ -1,5 +1,22 @@
 # C restoration progress
 
+## Interrupt-wrapper production conversion (2026-12-02T19:43:14+00:00)
+
+The complete 29-byte `int386` and 25-byte `int386x` sections now come from C in the production build: **54 C instruction bytes per release, no authored instructions**. Every raw byte, public entry, external index and all three combined OMF fixups match; both bound placements qualify with zero LE sites. The actual segment reader and interrupt-dispatch core remain original opaque helpers and receive no C credit. Full validation passes 75 tests, both original executable sizes/SHA-256 values and LE records; doctor confirms fresh inputs.
+
+The same 28-byte register union and 12-byte segment record are now included by the existing DPMI caller and both C implementations. All GP/segment helper effects and output initialization were inspected in native code. The compiler naturally keeps the extended wrapper's output pointer in EBP; no EBP input auxiliary, hidden getter or false clobber is used. The local segment block remains live through both calls. DPMI's complete 410-byte body, existing seven authored bytes and 33 LE sites remain exact after sharing the header and refreshing its audit source pins. Apogee/Dose notices and GPL terms remain intact.
+
+| Release | Assembly including inline | Restored C | Assembly / source-owned instructions | Known assembly / all code | Opaque CODE / all code |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| retail-1.0 | 317,331 bytes | 11,242 bytes | 96.578538% | 49.014553% | 49.249022% |
+| update | 306,456 bytes | 11,239 bytes | 96.462330% | 48.143726% | 50.090646% |
+
+Credited C rises to **22,481 bytes** across both releases. Standalone assembly remains 317,176/306,299; authored inline remains 155/157. Source-owned instructions are 328,573/317,695; opaque CODE falls to 318,849 per release. Including opaque code, all still-unconverted instructions are 98.263575% / 98.234372% of all code. There are 115 compiler units, 114/115 active placements and 196/197 routine entries. One hundred units contain no authored instructions; mixed placements remain 14/15. Historical sections are 79/80 with 153/154 entries, plus 43 native-source entries in each release.
+
+The independent GUS patch group is stopped at 308/300/311 bytes versus 303. No matched prefix, slot/copy hypothesis or partial routine is registered. Its bound/packed-member review remains open. Compiler sessions were serialized, windowless and terminated; gameplay smoke was skipped.
+
+This interval adds 108 C bytes in 1795 active seconds, including preceding publication/CI observation, stopped patch research, helper ABI derivation and full integration. The three-interval window has a corrected net 382 C bytes in 3717 active seconds, anchored at 2026-12-02T18:41:17+00:00, excluding 0 pause seconds. Its linear whole-goal estimate is **142.1 continuous active days** remaining (previously 85.3); the latest interval projects 242.7 days. Estimates remain highly uncertain and include failed research and opaque CODE. Weekly usage was 34% at the start, within the <1% / >95% thresholds. The preceding automatic push run for `efdf9c5` completed successfully; no manual dispatch is needed for that commit.
+
 ## Initializer semantic and attribution correction (2026-12-02T19:13:19+00:00)
 
 The previous pure-C initializer acceptance incorrectly excluded a known returning-fatal NULL-store path. That qualification is withdrawn. The complete `rtifile` module now retains the two actual nullable stores as **five audited assembly bytes per release**, with **114 C bytes**. C passes pointer values to the foreign stores and never evaluates a link-member dereference after the returning failure handler. There is no false noreturn assertion, invented recovery, altered branch or narrower failure domain. The native fault/store continuation is preserved.

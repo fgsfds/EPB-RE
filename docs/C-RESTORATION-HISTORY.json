@@ -2420,6 +2420,58 @@
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 512,
       "evidence": "rtifile preserves the returning-fatal nullable-store path through five manually audited authored bytes; 114 C bytes per release remain. Both 119-byte placements, 11 fixups, 8 LE sites, 75 tests and both executable identities pass."
+    },
+    {
+      "observed_utc": "2026-12-02T19:43:14+00:00",
+      "kind": "production_conversion",
+      "c_bytes_both_releases": 22481,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11242,
+          "opaque_code": 318849,
+          "authored_inline_assembly": 155,
+          "c_from_omf": 9059,
+          "source_owned_instruction_bytes": 328573,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.578538,
+          "assembly_percent_of_code_and_opaque": 49.014553,
+          "opaque_percent": 49.249022
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11239,
+          "opaque_code": 318849,
+          "authored_inline_assembly": 157,
+          "c_from_omf": 9086,
+          "source_owned_instruction_bytes": 317695,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.46233,
+          "assembly_percent_of_code_and_opaque": 48.143726,
+          "opaque_percent": 50.090646
+        }
+      },
+      "validation_input_snapshot_sha256": "c722da83a77a074accbc862e98563b4bff3e918b45b90da91220d91f937a8137",
+      "previous_batch_seconds": 1795.0,
+      "new_c_bytes_both_releases": 108,
+      "new_c_from_omf_both_releases": 108,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 0,
+      "opaque_code_bytes_replaced_both_releases": 108,
+      "latest_interval_whole_code_projection_active_days": 242.7,
+      "rolling_whole_code_projection_active_days": 142.1,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-02T18:41:17+00:00",
+      "eta_window_seconds": 3717.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 382,
+      "evidence": "rtint/rtintx: complete 29/25-byte CODE sections per release, identical raw publics/externals/three fixups and both bound placements, no LE sites or authored instructions. Shared DPMI types preserve the existing full410-byte module; 75 tests and both executable identities pass.",
+      "observed_codegen_qualification_utc": "2026-12-02T19:38:19+00:00",
+      "final_acceptance_mode": "exact",
+      "full_tooling_tests": 75,
+      "source_code_unchanged_since_full_gate": true
     }
   ],
   "first_batch_seconds": 475.0,

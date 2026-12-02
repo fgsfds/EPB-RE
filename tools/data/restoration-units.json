@@ -5745,7 +5745,8 @@
         ],
         "inline_assembly": {
           "sources": {
-            "src/audio/dpmi.c": "51b8b2f201dc4c9a613ea3f609d0bd6848ca84418dcc98f6f202bb7bdd2ce756"
+            "src/audio/dpmi.c": "afeebc1e1bb8dbe505a9c0ebd9d08f6eadc6f9bb53840e9b17eef91fdb004155",
+            "src/runtime/dosregs.h": "1c4f4547ade57bd937cf6d216fcc71ea14475bb4747c0828abf5261dfb705b64"
           },
           "declarations": {
             "src/audio/dpmi.c:store_selector": "a1b7b53e1590b50efa054f35004c146703bbbbcc7fadd9e7af241463b08eae4e"
@@ -5845,7 +5846,8 @@
         ],
         "inline_assembly": {
           "sources": {
-            "src/audio/dpmi.c": "51b8b2f201dc4c9a613ea3f609d0bd6848ca84418dcc98f6f202bb7bdd2ce756"
+            "src/audio/dpmi.c": "afeebc1e1bb8dbe505a9c0ebd9d08f6eadc6f9bb53840e9b17eef91fdb004155",
+            "src/runtime/dosregs.h": "1c4f4547ade57bd937cf6d216fcc71ea14475bb4747c0828abf5261dfb705b64"
           },
           "declarations": {
             "src/audio/dpmi.c:store_selector": "a1b7b53e1590b50efa054f35004c146703bbbbcc7fadd9e7af241463b08eae4e"
@@ -7394,6 +7396,124 @@
           [
             0,
             142
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "rtint",
+    "source": "runtime/rtint",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "1d661e481979813975e039e7a2a520067dffbeaec11a14eae4de6a3a58a173c6",
+          "section": 1
+        },
+        "address": 667206,
+        "section": 1,
+        "bindings": {
+          "segread_": [
+            1,
+            605045
+          ],
+          "int386x_": [
+            1,
+            601699
+          ],
+          "int386_": [
+            1,
+            601670
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            29
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "1d661e481979813975e039e7a2a520067dffbeaec11a14eae4de6a3a58a173c6",
+          "section": 1
+        },
+        "address": 656120,
+        "section": 1,
+        "bindings": {
+          "segread_": [
+            1,
+            593973
+          ],
+          "int386x_": [
+            1,
+            590613
+          ],
+          "int386_": [
+            1,
+            590584
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            29
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "rtintx",
+    "source": "runtime/rtintx",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "ce405d96370b4d430c3bdfe6d3487006a27fa4e5105e17778418d14067ea158e",
+          "section": 1
+        },
+        "address": 667235,
+        "section": 1,
+        "bindings": {
+          "__int386x_": [
+            1,
+            613802
+          ],
+          "int386x_": [
+            1,
+            601699
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            25
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "ce405d96370b4d430c3bdfe6d3487006a27fa4e5105e17778418d14067ea158e",
+          "section": 1
+        },
+        "address": 656149,
+        "section": 1,
+        "bindings": {
+          "__int386x_": [
+            1,
+            602730
+          ],
+          "int386x_": [
+            1,
+            590613
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            25
           ]
         ]
       }

@@ -5,13 +5,8 @@
  * Original James R. Dose / Apogee notices and GPL terms follow below.
  */
 #define FP_OFF(p) ((unsigned)(p))
-typedef union Registers {
- struct {unsigned eax,ebx,ecx,edx,esi,edi,cflag;} x;
- struct {unsigned short ax,ax_hi,bx,bx_hi,cx,cx_hi,dx,dx_hi,si,si_hi,di,di_hi;unsigned cflag;} w;
- struct {unsigned char al,ah;unsigned short a_hi;unsigned char bl,bh;unsigned short b_hi;unsigned char cl,ch;unsigned short c_hi;unsigned char dl,dh;unsigned short d_hi;} h;
-} Registers;
-typedef struct SegmentRegisters {unsigned short es,cs,ss,ds,fs,gs;} SegmentRegisters;
-typedef char RegsWidthCheck[sizeof(Registers)==28 && sizeof(SegmentRegisters)==12 && sizeof(unsigned long)==4 && sizeof(void *)==4?1:-1];
+#include "dosregs.h"
+
 extern Registers Regs;
 extern SegmentRegisters SegRegs;
 extern int int386(int,Registers *,Registers *);
