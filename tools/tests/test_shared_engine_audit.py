@@ -110,6 +110,32 @@ class SharedEngineAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'original site'):
             safety.apply(misplaced)
 
+    def test_multiline_function_scope_does_not_cross_prototypes_or_other_bodies(self):
+        row = dict(id='multi', function='segment', before='x-y', after='WORD(x-y)')
+        prefix = b'segment(long x);\nother(long x)\n{\nreturn x-y;\n}\n'
+        body = b'segment(long x,\n        long y)\n{\nreturn x-y;\n}\n'
+        suffix = b'next(long x)\n{\nreturn x-y;\n}\n'
+        with patch.object(safety, 'REWRITES', (row,)):
+            result, rows = safety.apply(prefix + body + suffix)
+            self.assertEqual(result, prefix + body.replace(b'x-y', b'WORD(x-y)') + suffix)
+            self.assertEqual(rows, [row])
+            for invalid in (prefix + suffix, body + body, body.replace(b'x-y', b'x+y')):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    safety.apply(invalid)
+
+    def test_segment_divide_accepted_range_cannot_overflow_signed_quotient(self):
+        # Native signed branch filters imply equal signs and |top| < |bottom|.
+        # Check extremal denominators and both endpoint numerators before IDIV.
+        for bottom in (-2147483648, -2147483647, -2, -1, 1, 2, 2147483647):
+            tops = (0, bottom + 1) if bottom < 0 else (0, bottom - 1)
+            for top in tops:
+                self.assertLess(abs(top), abs(bottom))
+                quotient = (abs(top) << 24) // abs(bottom)
+                self.assertGreaterEqual(quotient, 0)
+                self.assertLess(quotient, 1 << 24)
+        # Ray filters alone do not imply a representable signed32 quotient.
+        self.assertGreater(((2147483647 << 16) // 1), 2147483647)
+
     def test_word_model_rejects_nonidentity_code_definitions_fixups_and_storage(self):
         from copy import deepcopy
         expected = ([None, {'cls': 'CODE', 'data': bytearray(b'\xc3')},

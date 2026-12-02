@@ -14,8 +14,8 @@
     "Pragmas include unused declarations; counts are not emitted assembly bytes.",
     "The adapted view is analysis-only and must never be compiled."
   ],
-  "raw_preprocessed_sha256": "41e3e8dae56d761ba25100eb22ceb47cdddcebe12db7de835f5e53d209af4e29",
-  "analysis_view_sha256": "4081151c3340d5a3ebf964e13738394908cbc2710c1343d138d02b7900d52fc1",
+  "raw_preprocessed_sha256": "76ecdf9a4245dc0f8932d277c6966961628329c24b32cdf7d7869a81ac8a606a",
+  "analysis_view_sha256": "4a2432d802dd7ceb7ac7cc1961b29a8a53e5a0a37c5e75b9fe7408d09c5f387f",
   "summary": {
     "functions": 140,
     "functions_by_file": {
@@ -24,18 +24,18 @@
     },
     "operations_by_kind": {
       "array_access": 3653,
-      "binary_arithmetic": 4408,
+      "binary_arithmetic": 4411,
       "call": 1641,
-      "cast": 611,
-      "compound_assignment": 472,
+      "cast": 738,
+      "compound_assignment": 470,
       "pointer_operation": 545,
-      "unary_arithmetic": 790
+      "unary_arithmetic": 789
     },
     "binary_arithmetic_by_operator": {
       "%": 14,
       "*": 510,
       "+": 1547,
-      "-": 1515,
+      "-": 1518,
       "/": 22,
       "<<": 406,
       ">>": 394
@@ -53,8 +53,8 @@
       "segmented_pointer_syntax_only": 2
     }
   },
-  "observed_utc": "2026-12-02T18:23:28+00:00",
-  "original_inventory_sha256": "bcdc4316428189e0fe96a3fa444871a101980850ec261d6faedc9cd65d18c7e9",
+  "observed_utc": "2026-12-02T21:01:12.023759+00:00",
+  "original_inventory_sha256": "e3be64691aa2afa260a88db0e89b09024a997ed1a26e88201e00faa7c98adfcc",
   "provenance": {
     "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
     "source_blobs": {
@@ -65,7 +65,7 @@
       "buildlic.txt": "2751ea106870d5acba69071fc0b105b952153c2c",
       "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
     },
-    "original_input_manifest_sha256": "ca96113cc6bb3eda9c466bb0a9c4868b94e5ddfa127f3847a7aee41f6774a4af",
+    "original_input_manifest_sha256": "2d5e941f2cec2c4e4918af433223e037f1344f8bc7c0541ccbd469533db0792c",
     "auditor_sha256": "6cd66cd642d95fd93192fd64b9a19e716bcea02898c7b46ba92e6ac035f14b25",
     "source_configuration": "staged_profile",
     "compilation_flags": "/4r /s /or /bt=dos /i=. /d1"
@@ -711,6 +711,7 @@
         "array_access": 3,
         "binary_arithmetic": 17,
         "call": 13,
+        "cast": 4,
         "compound_assignment": 1,
         "pointer_operation": 3,
         "unary_arithmetic": 3
@@ -859,12 +860,11 @@
       "operations": {
         "array_access": 5,
         "binary_arithmetic": 8,
+        "cast": 17,
         "compound_assignment": 2,
         "pointer_operation": 1,
         "unary_arithmetic": 3
-      },
-      "arithmetic_rewrite_rows": 5,
-      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
+      }
     },
     {
       "name": "getangle",
@@ -876,12 +876,10 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 2,
-        "binary_arithmetic": 16,
+        "binary_arithmetic": 17,
         "call": 4,
-        "unary_arithmetic": 1
-      },
-      "arithmetic_rewrite_rows": 1,
-      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
+        "cast": 2
+      }
     },
     {
       "name": "ksqrt",
@@ -1269,6 +1267,7 @@
       "operations": {
         "binary_arithmetic": 27,
         "call": 4,
+        "cast": 61,
         "pointer_operation": 3
       }
     },
@@ -1283,6 +1282,7 @@
       "operations": {
         "binary_arithmetic": 24,
         "call": 4,
+        "cast": 52,
         "pointer_operation": 3
       }
     },
@@ -1409,11 +1409,10 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 2,
-        "binary_arithmetic": 4,
+        "binary_arithmetic": 7,
         "call": 2,
-        "compound_assignment": 2,
-        "pointer_operation": 2,
-        "unary_arithmetic": 1
+        "cast": 14,
+        "pointer_operation": 2
       }
     },
     {
@@ -1480,7 +1479,7 @@
       "operations": {
         "binary_arithmetic": 47,
         "call": 30,
-        "cast": 1,
+        "cast": 7,
         "compound_assignment": 16,
         "unary_arithmetic": 7
       }
@@ -1495,7 +1494,8 @@
       "review_status": "unreviewed",
       "operations": {
         "binary_arithmetic": 4,
-        "call": 5
+        "call": 5,
+        "cast": 6
       }
     },
     {
@@ -1508,7 +1508,8 @@
       "review_status": "unreviewed",
       "operations": {
         "binary_arithmetic": 12,
-        "call": 13
+        "call": 13,
+        "cast": 8
       }
     },
     {
@@ -2019,13 +2020,11 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 9,
-        "binary_arithmetic": 9,
+        "binary_arithmetic": 10,
         "call": 3,
-        "pointer_operation": 1,
-        "unary_arithmetic": 1
-      },
-      "arithmetic_rewrite_rows": 4,
-      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
+        "cast": 24,
+        "pointer_operation": 1
+      }
     },
     {
       "name": "getflorzofslope",
@@ -2037,13 +2036,11 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 9,
-        "binary_arithmetic": 9,
+        "binary_arithmetic": 10,
         "call": 3,
-        "pointer_operation": 1,
-        "unary_arithmetic": 1
-      },
-      "arithmetic_rewrite_rows": 4,
-      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
+        "cast": 24,
+        "pointer_operation": 1
+      }
     },
     {
       "name": "getzsofslope",
@@ -2055,13 +2052,11 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 3,
-        "binary_arithmetic": 10,
+        "binary_arithmetic": 11,
         "call": 4,
-        "pointer_operation": 9,
-        "unary_arithmetic": 1
-      },
-      "arithmetic_rewrite_rows": 5,
-      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
+        "cast": 27,
+        "pointer_operation": 9
+      }
     },
     {
       "name": "alignceilslope",
@@ -2075,11 +2070,10 @@
         "array_access": 9,
         "binary_arithmetic": 12,
         "call": 2,
+        "cast": 21,
         "compound_assignment": 2,
         "pointer_operation": 1
-      },
-      "arithmetic_rewrite_rows": 5,
-      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
+      }
     },
     {
       "name": "alignflorslope",
@@ -2093,11 +2087,10 @@
         "array_access": 9,
         "binary_arithmetic": 12,
         "call": 2,
+        "cast": 21,
         "compound_assignment": 2,
         "pointer_operation": 1
-      },
-      "arithmetic_rewrite_rows": 5,
-      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
+      }
     },
     {
       "name": "owallmost",
@@ -2191,7 +2184,7 @@
       "operations": {
         "binary_arithmetic": 3,
         "call": 8,
-        "cast": 1,
+        "cast": 3,
         "compound_assignment": 1,
         "unary_arithmetic": 1
       }
@@ -2223,7 +2216,7 @@
         "array_access": 1,
         "binary_arithmetic": 6,
         "call": 15,
-        "cast": 1,
+        "cast": 3,
         "unary_arithmetic": 2
       }
     },
@@ -2239,6 +2232,7 @@
         "array_access": 4,
         "binary_arithmetic": 24,
         "call": 7,
+        "cast": 2,
         "compound_assignment": 2,
         "unary_arithmetic": 2
       }
@@ -2277,7 +2271,7 @@
   ],
   "arithmetic_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "8e851ed0a3e7bb5c5b9e62bd1cfe9a35e2d70973873677ce12da9edc6c3d28f3",
+    "compiled_sha256": "b3474deb21bac5708f4dbfc26e436f09bd1b19f50bafd602908cefb2644605ea",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -2435,7 +2429,7 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "41e3e8dae56d761ba25100eb22ceb47cdddcebe12db7de835f5e53d209af4e29",
+      "sha256": "76ecdf9a4245dc0f8932d277c6966961628329c24b32cdf7d7869a81ac8a606a",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "line_info": {
@@ -2454,14 +2448,14 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "0f1df08951e94f3f248792d0708df0bf3d64b0f05fdef461c65c865487b03d46",
+      "object_sha256": "29bf09eb6ab76dc6cceb58b94f7b78c86e6aa263489f9158a4eb5b7e4cd0166c",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
     },
-    "observed_utc": "2026-12-02T17:47:03.984071+00:00",
+    "observed_utc": "2026-12-02T20:57:23.009903+00:00",
     "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
-    "inputs_sha256": "ca96113cc6bb3eda9c466bb0a9c4868b94e5ddfa127f3847a7aee41f6774a4af",
+    "inputs_sha256": "2d5e941f2cec2c4e4918af433223e037f1344f8bc7c0541ccbd469533db0792c",
     "production_replacement": false,
     "c_coverage_credit": 0,
     "semantic_changes": [
@@ -2696,6 +2690,190 @@
         "before": "\t\t\t\t\t\t\t\t\t\t\t\t  nsqrtasm(dax*dax+day*day),i);\n",
         "after": "\t\t\t\t\t\t\t\t\t\t\t\t  nsqrtasm((long)((unsigned long)dax*(unsigned long)dax+(unsigned long)day*(unsigned long)day)),i);\n",
         "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "lintersect-x-differences",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "x21 = x2-x1; x34 = x3-x4;",
+        "after": "x21 = (long)((unsigned long)x2-(unsigned long)x1); x34 = (long)((unsigned long)x3-(unsigned long)x4);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "lintersect-y-differences",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "y21 = y2-y1; y34 = y3-y4;",
+        "after": "y21 = (long)((unsigned long)y2-(unsigned long)y1); y34 = (long)((unsigned long)y3-(unsigned long)y4);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "lintersect-denominator",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "bot = x21*y34 - y21*x34;",
+        "after": "bot = (long)((unsigned long)x21*(unsigned long)y34-(unsigned long)y21*(unsigned long)x34);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "lintersect-positive-numerator",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "x31 = x3-x1; y31 = y3-y1;\n\t\ttopt = x31*y34 - y31*x34; if ((topt < 0) || (topt >= bot)) return(0);",
+        "after": "x31 = (long)((unsigned long)x3-(unsigned long)x1); y31 = (long)((unsigned long)y3-(unsigned long)y1);\n\t\ttopt = (long)((unsigned long)x31*(unsigned long)y34-(unsigned long)y31*(unsigned long)x34); if ((topt < 0) || (topt >= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "lintersect-positive-edge-test",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "topu = x21*y31 - y21*x31; if ((topu < 0) || (topu >= bot)) return(0);",
+        "after": "topu = (long)((unsigned long)x21*(unsigned long)y31-(unsigned long)y21*(unsigned long)x31); if ((topu < 0) || (topu >= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "lintersect-negative-numerator",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "x31 = x3-x1; y31 = y3-y1;\n\t\ttopt = x31*y34 - y31*x34; if ((topt > 0) || (topt <= bot)) return(0);",
+        "after": "x31 = (long)((unsigned long)x3-(unsigned long)x1); y31 = (long)((unsigned long)y3-(unsigned long)y1);\n\t\ttopt = (long)((unsigned long)x31*(unsigned long)y34-(unsigned long)y31*(unsigned long)x34); if ((topt > 0) || (topt <= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "lintersect-negative-edge-test",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "topu = x21*y31 - y21*x31; if ((topu > 0) || (topu <= bot)) return(0);",
+        "after": "topu = (long)((unsigned long)x21*(unsigned long)y31-(unsigned long)y21*(unsigned long)x31); if ((topu > 0) || (topu <= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "lintersect-x-result",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "*intx = x1 + mulscale24(x21,t);",
+        "after": "*intx = (long)((unsigned long)x1+(unsigned long)mulscale24(x21,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "lintersect-y-result",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "*inty = y1 + mulscale24(y21,t);",
+        "after": "*inty = (long)((unsigned long)y1+(unsigned long)mulscale24(y21,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "lintersect-z-result",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "*intz = z1 + mulscale24(z2-z1,t);",
+        "after": "*intz = (long)((unsigned long)z1+(unsigned long)mulscale24((long)((unsigned long)z2-(unsigned long)z1),t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rintersect-edge-differences",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "x34 = x3-x4; y34 = y3-y4;",
+        "after": "x34 = (long)((unsigned long)x3-(unsigned long)x4); y34 = (long)((unsigned long)y3-(unsigned long)y4);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rintersect-denominator",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "bot = vx*y34 - vy*x34;",
+        "after": "bot = (long)((unsigned long)vx*(unsigned long)y34-(unsigned long)vy*(unsigned long)x34);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rintersect-positive-numerator",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "x31 = x3-x1; y31 = y3-y1;\n\t\ttopt = x31*y34 - y31*x34; if (topt < 0) return(0);",
+        "after": "x31 = (long)((unsigned long)x3-(unsigned long)x1); y31 = (long)((unsigned long)y3-(unsigned long)y1);\n\t\ttopt = (long)((unsigned long)x31*(unsigned long)y34-(unsigned long)y31*(unsigned long)x34); if (topt < 0) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rintersect-positive-edge-test",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "topu = vx*y31 - vy*x31; if ((topu < 0) || (topu >= bot)) return(0);",
+        "after": "topu = (long)((unsigned long)vx*(unsigned long)y31-(unsigned long)vy*(unsigned long)x31); if ((topu < 0) || (topu >= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rintersect-negative-numerator",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "x31 = x3-x1; y31 = y3-y1;\n\t\ttopt = x31*y34 - y31*x34; if (topt > 0) return(0);",
+        "after": "x31 = (long)((unsigned long)x3-(unsigned long)x1); y31 = (long)((unsigned long)y3-(unsigned long)y1);\n\t\ttopt = (long)((unsigned long)x31*(unsigned long)y34-(unsigned long)y31*(unsigned long)x34); if (topt > 0) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rintersect-negative-edge-test",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "topu = vx*y31 - vy*x31; if ((topu > 0) || (topu <= bot)) return(0);",
+        "after": "topu = (long)((unsigned long)vx*(unsigned long)y31-(unsigned long)vy*(unsigned long)x31); if ((topu > 0) || (topu <= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rintersect-x-result",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "*intx = x1 + mulscale16(vx,t);",
+        "after": "*intx = (long)((unsigned long)x1+(unsigned long)mulscale16(vx,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rintersect-y-result",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "*inty = y1 + mulscale16(vy,t);",
+        "after": "*inty = (long)((unsigned long)y1+(unsigned long)mulscale16(vy,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rintersect-z-result",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "*intz = z1 + mulscale16(vz,t);",
+        "after": "*intz = (long)((unsigned long)z1+(unsigned long)mulscale16(vz,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rotatepoint-x-difference",
+        "file": "engine.c",
+        "function": "rotatepoint",
+        "before": "x -= xpivot;",
+        "after": "x = (long)((unsigned long)x-(unsigned long)xpivot);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rotatepoint-y-difference",
+        "file": "engine.c",
+        "function": "rotatepoint",
+        "before": "y -= ypivot;",
+        "after": "y = (long)((unsigned long)y-(unsigned long)ypivot);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rotatepoint-x-result",
+        "file": "engine.c",
+        "function": "rotatepoint",
+        "before": "*x2 = dmulscale14(x,dacos,-y,dasin) + xpivot;",
+        "after": "*x2 = (long)((unsigned long)dmulscale14(x,dacos,(long)(0UL-(unsigned long)y),dasin)+(unsigned long)xpivot);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+      },
+      {
+        "id": "rotatepoint-y-result",
+        "file": "engine.c",
+        "function": "rotatepoint",
+        "before": "*y2 = dmulscale14(y,dacos,x,dasin) + ypivot;",
+        "after": "*y2 = (long)((unsigned long)dmulscale14(y,dacos,x,dasin)+(unsigned long)ypivot);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
       }
     ],
     "intrinsic_changes": [
@@ -2731,19 +2909,31 @@
       "getceilzofslope",
       "getflorzofslope",
       "getzsofslope",
-      "inside"
+      "inside",
+      "lintersect",
+      "rintersect",
+      "rotatepoint"
     ],
-    "rows": 29,
-    "new_rows": 27,
+    "rows": 52,
+    "new_rows": 23,
     "target_model": "Pinned Watcom DOS signed32 conversion, explicitly implementation-defined; width/endpoints checked at compile time and the dynamic cast compiles to RET only in a separate module.",
     "unresolved_geometry_contracts": [
       "inside: numsectors in 0..1024; accepted sectors need positive wallnum, wallptr..wallptr+wallnum inside wall[8192], and every point2 inside that array. These caller/data invariants still need integration proof.",
       "Slope routines: valid sector and linked-wall indexes; output pointers denote valid writable long objects. No new no-alias assumption is introduced.",
       "Native multiply/divide/square-root auxiliary contracts and division quotient domains remain unreviewed; unchanged assembly is not C credit.",
       "Other engine functions still require arithmetic and memory review before registration."
-    ]
+    ],
+    "reviewed_expression_rows": 52,
+    "new_expression_rows": 23,
+    "new_functions": [
+      "lintersect",
+      "rintersect",
+      "rotatepoint"
+    ],
+    "status": "Individual arithmetic rows exact-qualified; full functions/engine remain unaccepted.",
+    "new_contract_ledger": "SHARED-ENGINE-SITES.json:function_arithmetic_contracts"
   },
-  "retained_inventory": "work/engine-audit/word-intrinsic-map.json",
+  "retained_inventory": "work/engine-audit/intersections-map.json",
   "auxiliary_review": {
     "summary": {
       "aux_occurrences": 245,
@@ -2889,16 +3079,18 @@
       "uninittimer1mhz"
     ],
     "provenance": {
-      "line_object_sha256": "8e851ed0a3e7bb5c5b9e62bd1cfe9a35e2d70973873677ce12da9edc6c3d28f3",
-      "line_input_manifest_sha256": "ca96113cc6bb3eda9c466bb0a9c4868b94e5ddfa127f3847a7aee41f6774a4af",
+      "line_object_sha256": "b3474deb21bac5708f4dbfc26e436f09bd1b19f50bafd602908cefb2644605ea",
+      "line_input_manifest_sha256": "2d5e941f2cec2c4e4918af433223e037f1344f8bc7c0541ccbd469533db0792c",
       "line_parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f"
     },
     "manual_site_ledger": "SHARED-ENGINE-SITES.json",
-    "manual_sites_sha256": "428eb133914cd25926f66316a27d6d6c736c3781bdfa1e73c3a9f948e70205e9"
+    "manual_sites_sha256": "8baf99fab9441dd708e4804a9da8f70689328f91d02b74a29f2ae46209e7615f",
+    "reviewed_authored_spans": 16,
+    "reviewed_authored_bytes_unregistered": 230
   },
   "line_info_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "8e851ed0a3e7bb5c5b9e62bd1cfe9a35e2d70973873677ce12da9edc6c3d28f3",
+    "compiled_sha256": "b3474deb21bac5708f4dbfc26e436f09bd1b19f50bafd602908cefb2644605ea",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -3048,8 +3240,8 @@
         }
       ]
     },
-    "observed_utc": "2026-12-02T17:47:03.984071+00:00",
-    "inputs_sha256": "ca96113cc6bb3eda9c466bb0a9c4868b94e5ddfa127f3847a7aee41f6774a4af",
+    "observed_utc": "2026-12-02T20:57:23.009903+00:00",
+    "inputs_sha256": "2d5e941f2cec2c4e4918af433223e037f1344f8bc7c0541ccbd469533db0792c",
     "line_info": {
       "modules": [
         "C:\\engine.c"
@@ -3066,7 +3258,7 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "0f1df08951e94f3f248792d0708df0bf3d64b0f05fdef461c65c865487b03d46",
+      "object_sha256": "29bf09eb6ab76dc6cceb58b94f7b78c86e6aa263489f9158a4eb5b7e4cd0166c",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
@@ -3074,7 +3266,7 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "41e3e8dae56d761ba25100eb22ceb47cdddcebe12db7de835f5e53d209af4e29",
+      "sha256": "76ecdf9a4245dc0f8932d277c6966961628329c24b32cdf7d7869a81ac8a606a",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "production_replacement": false,
@@ -3082,7 +3274,7 @@
   },
   "intrinsic_reduction": {
     "ledger": "SHARED-ENGINE-INTRINSICS.json",
-    "ledger_sha256": "01bfd4e4bd428d752acbe959863e990e726f266b664254ecb7bf7e6baf2553fc",
+    "ledger_sha256": "bd232039c98de37e9a1c6e8daaae522c118de300c6f175ef8b7cd728b953f622",
     "site_count": 15,
     "candidate_authored_bytes_removed_per_release": 30,
     "production_c_credit": 0

@@ -257,7 +257,193 @@ GEOMETRY_REWRITES = [
         "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
     }
 ]
-REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES)
+INTERSECTION_REWRITES = [
+    {
+        "id": "lintersect-x-differences",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "x21 = x2-x1; x34 = x3-x4;",
+        "after": "x21 = (long)((unsigned long)x2-(unsigned long)x1); x34 = (long)((unsigned long)x3-(unsigned long)x4);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "lintersect-y-differences",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "y21 = y2-y1; y34 = y3-y4;",
+        "after": "y21 = (long)((unsigned long)y2-(unsigned long)y1); y34 = (long)((unsigned long)y3-(unsigned long)y4);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "lintersect-denominator",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "bot = x21*y34 - y21*x34;",
+        "after": "bot = (long)((unsigned long)x21*(unsigned long)y34-(unsigned long)y21*(unsigned long)x34);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "lintersect-positive-numerator",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "x31 = x3-x1; y31 = y3-y1;\n\t\ttopt = x31*y34 - y31*x34; if ((topt < 0) || (topt >= bot)) return(0);",
+        "after": "x31 = (long)((unsigned long)x3-(unsigned long)x1); y31 = (long)((unsigned long)y3-(unsigned long)y1);\n\t\ttopt = (long)((unsigned long)x31*(unsigned long)y34-(unsigned long)y31*(unsigned long)x34); if ((topt < 0) || (topt >= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "lintersect-positive-edge-test",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "topu = x21*y31 - y21*x31; if ((topu < 0) || (topu >= bot)) return(0);",
+        "after": "topu = (long)((unsigned long)x21*(unsigned long)y31-(unsigned long)y21*(unsigned long)x31); if ((topu < 0) || (topu >= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "lintersect-negative-numerator",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "x31 = x3-x1; y31 = y3-y1;\n\t\ttopt = x31*y34 - y31*x34; if ((topt > 0) || (topt <= bot)) return(0);",
+        "after": "x31 = (long)((unsigned long)x3-(unsigned long)x1); y31 = (long)((unsigned long)y3-(unsigned long)y1);\n\t\ttopt = (long)((unsigned long)x31*(unsigned long)y34-(unsigned long)y31*(unsigned long)x34); if ((topt > 0) || (topt <= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "lintersect-negative-edge-test",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "topu = x21*y31 - y21*x31; if ((topu > 0) || (topu <= bot)) return(0);",
+        "after": "topu = (long)((unsigned long)x21*(unsigned long)y31-(unsigned long)y21*(unsigned long)x31); if ((topu > 0) || (topu <= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "lintersect-x-result",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "*intx = x1 + mulscale24(x21,t);",
+        "after": "*intx = (long)((unsigned long)x1+(unsigned long)mulscale24(x21,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "lintersect-y-result",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "*inty = y1 + mulscale24(y21,t);",
+        "after": "*inty = (long)((unsigned long)y1+(unsigned long)mulscale24(y21,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "lintersect-z-result",
+        "file": "engine.c",
+        "function": "lintersect",
+        "before": "*intz = z1 + mulscale24(z2-z1,t);",
+        "after": "*intz = (long)((unsigned long)z1+(unsigned long)mulscale24((long)((unsigned long)z2-(unsigned long)z1),t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rintersect-edge-differences",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "x34 = x3-x4; y34 = y3-y4;",
+        "after": "x34 = (long)((unsigned long)x3-(unsigned long)x4); y34 = (long)((unsigned long)y3-(unsigned long)y4);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rintersect-denominator",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "bot = vx*y34 - vy*x34;",
+        "after": "bot = (long)((unsigned long)vx*(unsigned long)y34-(unsigned long)vy*(unsigned long)x34);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rintersect-positive-numerator",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "x31 = x3-x1; y31 = y3-y1;\n\t\ttopt = x31*y34 - y31*x34; if (topt < 0) return(0);",
+        "after": "x31 = (long)((unsigned long)x3-(unsigned long)x1); y31 = (long)((unsigned long)y3-(unsigned long)y1);\n\t\ttopt = (long)((unsigned long)x31*(unsigned long)y34-(unsigned long)y31*(unsigned long)x34); if (topt < 0) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rintersect-positive-edge-test",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "topu = vx*y31 - vy*x31; if ((topu < 0) || (topu >= bot)) return(0);",
+        "after": "topu = (long)((unsigned long)vx*(unsigned long)y31-(unsigned long)vy*(unsigned long)x31); if ((topu < 0) || (topu >= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rintersect-negative-numerator",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "x31 = x3-x1; y31 = y3-y1;\n\t\ttopt = x31*y34 - y31*x34; if (topt > 0) return(0);",
+        "after": "x31 = (long)((unsigned long)x3-(unsigned long)x1); y31 = (long)((unsigned long)y3-(unsigned long)y1);\n\t\ttopt = (long)((unsigned long)x31*(unsigned long)y34-(unsigned long)y31*(unsigned long)x34); if (topt > 0) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rintersect-negative-edge-test",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "topu = vx*y31 - vy*x31; if ((topu > 0) || (topu <= bot)) return(0);",
+        "after": "topu = (long)((unsigned long)vx*(unsigned long)y31-(unsigned long)vy*(unsigned long)x31); if ((topu > 0) || (topu <= bot)) return(0);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rintersect-x-result",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "*intx = x1 + mulscale16(vx,t);",
+        "after": "*intx = (long)((unsigned long)x1+(unsigned long)mulscale16(vx,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rintersect-y-result",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "*inty = y1 + mulscale16(vy,t);",
+        "after": "*inty = (long)((unsigned long)y1+(unsigned long)mulscale16(vy,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rintersect-z-result",
+        "file": "engine.c",
+        "function": "rintersect",
+        "before": "*intz = z1 + mulscale16(vz,t);",
+        "after": "*intz = (long)((unsigned long)z1+(unsigned long)mulscale16(vz,t));",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rotatepoint-x-difference",
+        "file": "engine.c",
+        "function": "rotatepoint",
+        "before": "x -= xpivot;",
+        "after": "x = (long)((unsigned long)x-(unsigned long)xpivot);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rotatepoint-y-difference",
+        "file": "engine.c",
+        "function": "rotatepoint",
+        "before": "y -= ypivot;",
+        "after": "y = (long)((unsigned long)y-(unsigned long)ypivot);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rotatepoint-x-result",
+        "file": "engine.c",
+        "function": "rotatepoint",
+        "before": "*x2 = dmulscale14(x,dacos,-y,dasin) + xpivot;",
+        "after": "*x2 = (long)((unsigned long)dmulscale14(x,dacos,(long)(0UL-(unsigned long)y),dasin)+(unsigned long)xpivot);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    },
+    {
+        "id": "rotatepoint-y-result",
+        "file": "engine.c",
+        "function": "rotatepoint",
+        "before": "*y2 = dmulscale14(y,dacos,x,dasin) + ypivot;",
+        "after": "*y2 = (long)((unsigned long)dmulscale14(y,dacos,x,dasin)+(unsigned long)ypivot);",
+        "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
+    }
+]
+REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES)
 
 WORD_MODEL_SOURCE = b"""/* Research-only pinned DOS representation check; never inserted in ENGINE.C. */
 typedef char WordModelCheck[(sizeof(long)==4 && sizeof(unsigned long)==4 && sizeof(int)==4 && sizeof(short)==2 && ~0L==-1L && (long)0xffffffffUL==-1L && (long)0x80000000UL==(-2147483647L-1L))?1:-1];
@@ -270,7 +456,7 @@ def apply(data):
     applied = []
     for row in REWRITES:
         name = row['function'].encode('ascii')
-        pattern = rb'(?m)^' + re.escape(name) + rb'[ \t]*\([^\n]*\)\n\{'
+        pattern = rb'(?m)^' + re.escape(name) + rb'[ \t]*\([^;{}]*?\)[ \t]*\n\{'
         definitions = list(re.finditer(pattern, data))
         if len(definitions) != 1:
             raise ValueError('Expected exactly one original function: ' + row['function'])

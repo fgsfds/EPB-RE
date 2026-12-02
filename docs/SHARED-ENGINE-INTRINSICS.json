@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T18:06:49.400983+00:00",
+  "observed_utc": "2026-12-02T21:03:19.668983+00:00",
   "status": "qualified_research_intrinsic_substitution",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "authored_bytes_replaced_by_compiler_per_release": 30,
   "site_count": 15,
-  "compiled_object_sha256": "8e851ed0a3e7bb5c5b9e62bd1cfe9a35e2d70973873677ce12da9edc6c3d28f3",
+  "compiled_object_sha256": "b3474deb21bac5708f4dbfc26e436f09bd1b19f50bafd602908cefb2644605ea",
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
   "source_sha256": {
-    "engine.c": "a6129b40ab26e6415467e022c6a3fbfbbdbecd4435b75f56b1bc619a1bbed827",
+    "engine.c": "4bc3040eeb4fb552d41e124a6e14da3662d32c77daee6fa80fa615fc5b974aae",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
-  "transformed_preprocessor_sha256": "41e3e8dae56d761ba25100eb22ceb47cdddcebe12db7de835f5e53d209af4e29",
-  "input_manifest_sha256": "ca96113cc6bb3eda9c466bb0a9c4868b94e5ddfa127f3847a7aee41f6774a4af",
+  "transformed_preprocessor_sha256": "76ecdf9a4245dc0f8932d277c6966961628329c24b32cdf7d7869a81ac8a606a",
+  "input_manifest_sha256": "2d5e941f2cec2c4e4918af433223e037f1344f8bc7c0541ccbd469533db0792c",
   "functions": [
     {
       "name": "nextpage",
@@ -849,5 +849,12 @@
     "Other VGA helpers setcolor16/drawpixel16/fillscreen16 still contain authored word outputs; identical OUT opcodes are not automatically classified as compiler code.",
     "Source calls and instruction lists are grouped per function; source order is not assumed to identify machine instruction order.",
     "Caller arithmetic/bounds, other helper ABI contracts and the complete engine remain unreviewed. No production C coverage or assembly decrease is credited."
-  ]
+  ],
+  "profile_reaffirmation": {
+    "previous_source_sha256": {
+      "engine.c": "a6129b40ab26e6415467e022c6a3fbfbbdbecd4435b75f56b1bc619a1bbed827",
+      "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
+    },
+    "reason": "The23 intersection/rotation arithmetic rows change no source body containing the15 reviewed word-output calls. Every such body was checked unchanged, pragmas.h is unchanged, and complete CODE/fixups/placements remain exact. No production credit."
+  }
 }

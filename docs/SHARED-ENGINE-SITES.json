@@ -1,21 +1,26 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T17:09:31.341993+00:00",
+  "observed_utc": "2026-12-02T21:01:12.023759+00:00",
   "status": "partial_manual_site_review",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "production_authored_byte_credit": 0,
-  "reviewed_authored_bytes_unregistered": 138,
+  "reviewed_authored_bytes_unregistered": 230,
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
-  "compiled_object_sha256": "8e851ed0a3e7bb5c5b9e62bd1cfe9a35e2d70973873677ce12da9edc6c3d28f3",
+  "compiled_object_sha256": "b3474deb21bac5708f4dbfc26e436f09bd1b19f50bafd602908cefb2644605ea",
   "source_sha256": {
-    "engine.c": "a6129b40ab26e6415467e022c6a3fbfbbdbecd4435b75f56b1bc619a1bbed827",
+    "engine.c": "4bc3040eeb4fb552d41e124a6e14da3662d32c77daee6fa80fa615fc5b974aae",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
   "declarations": {
     "pragmas.h:14:scale": "418f1d8b45810d9256045267a26f0ad7481209a9e59e98ca112131d2719b9e7d",
     "pragmas.h:254:dmulscale3": "0334f5bb8250b739f5c8823df817e068cc3635455b07e1f198eaa5f52c0aad2d",
-    "engine.c:335:nsqrtasm": "5bbe4ecc6a238f047f0bece955efe7d4e6b27d040d71e0e93d3da3d140bdcd3c"
+    "engine.c:335:nsqrtasm": "5bbe4ecc6a238f047f0bece955efe7d4e6b27d040d71e0e93d3da3d140bdcd3c",
+    "pragmas.h:1305:divscale24": "ca12f9fcf2a070a45ec68580d738086e27da5445c876344a9db31e31d705b498",
+    "pragmas.h:164:mulscale24": "5273a91f29fce829875fc63f18879e81ad31c43dbf147b154aa7541935f4067d",
+    "pragmas.h:1241:divscale16": "36761ac41ed0e990a0c28e56da0266731ad0525c7d2995bc77a7fc7dda5788c9",
+    "pragmas.h:116:mulscale16": "1eb294fbe9cd3ead5c8b172c37a0b1824ec885f6bd3d09ca0c4a2179ab2b0187",
+    "pragmas.h:386:dmulscale14": "7ebdd86229c5b6fdc6803b282ee3697d5a76a93877a256d3ce55a432e2925fd6"
   },
   "functions": [
     {
@@ -39,6 +44,42 @@
       "shared_epilogue_offset": 73273,
       "prologue_hex": "5156575583ec0452",
       "frame": "24 bytes below entry ESP: saved ECX/ESI/EDI/EBP, four-byte local dx, four-byte saved dax. Every exit jumps to the same add-ESP-8/pop-four/RET epilogue; EBP is a sector offset, not a frame pointer."
+    },
+    {
+      "name": "lintersect",
+      "offset": 64583,
+      "bytes": 291,
+      "code_sha256": "3a6ff802852aa3da38b5422651b9040a24b6eb31532e24884933be0038003898",
+      "source_body_sha256": "4645000b2aa8cf80b42de9c092b4e177e738215aacede2633665189e9750f6e5",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations",
+      "shared_epilogue_offset": 64865,
+      "frame": "48 bytes below entry ESP: saved ESI/EDI/EBP plus36 locals. Local epilogue adds36, pops three and RET36 consumes nine stack arguments."
+    },
+    {
+      "name": "rintersect",
+      "offset": 64874,
+      "bytes": 256,
+      "code_sha256": "a8b5822f7d471d11fe75b289b540c355445a6980cb5cf0e37e25429bd4df01c3",
+      "source_body_sha256": "53d2889ab131129a11a906a7d81822b5d77bcff8b45f679e37eecc6334a4ee3e",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations",
+      "shared_epilogue_offset": 64868,
+      "frame": "36 bytes below entry ESP: saved ESI/EDI/EBP plus24 locals. Local ADD ESP,24 then shared pop-three/RET36 at lintersect+285."
+    },
+    {
+      "name": "rotatepoint",
+      "offset": 73281,
+      "bytes": 152,
+      "code_sha256": "e88a993d311d9ff193fda6cbbeaa6d0d872d555cfa95de945c5a58f03b807820",
+      "source_body_sha256": "2204372a1f70d6462ddc37f819b381327f90794dd9f1e50d75d3c2dacffad274",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations",
+      "shared_epilogue_offset": 33782,
+      "frame": "24 bytes below entry ESP: saved ESI/EDI/EBP, four-byte local and two saved pivots. Shared ADD ESP,12/pop-three/RET12 balances frame and three stack arguments."
     }
   ],
   "spans": [
@@ -473,6 +514,374 @@
       ],
       "internal_branches": [],
       "relocations": []
+    },
+    {
+      "function": "lintersect",
+      "offset": 64782,
+      "bytes": "89c2c1fa08c1e018f7fb",
+      "length": 10,
+      "declaration": "pragmas.h:1305:divscale24",
+      "source_call": {
+        "file": "engine.c",
+        "line": 4891,
+        "column": 6
+      },
+      "native_line_candidates": [
+        64794
+      ],
+      "instructions": [
+        {
+          "offset": 64782,
+          "mnemonic": "mov",
+          "operands": "edx, eax"
+        },
+        {
+          "offset": 64784,
+          "mnemonic": "sar",
+          "operands": "edx, 8"
+        },
+        {
+          "offset": 64787,
+          "mnemonic": "shl",
+          "operands": "eax, 0x18"
+        },
+        {
+          "offset": 64790,
+          "mnemonic": "idiv",
+          "operands": "ebx"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "lintersect",
+      "offset": 64798,
+      "bytes": "f7ea0facd018",
+      "length": 6,
+      "declaration": "pragmas.h:164:mulscale24",
+      "source_call": {
+        "file": "engine.c",
+        "line": 4892,
+        "column": 50
+      },
+      "native_line_candidates": [
+        64810
+      ],
+      "instructions": [
+        {
+          "offset": 64798,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 64800,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 0x18"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "lintersect",
+      "offset": 64816,
+      "bytes": "f7ea0facd018",
+      "length": 6,
+      "declaration": "pragmas.h:164:mulscale24",
+      "source_call": {
+        "file": "engine.c",
+        "line": 4893,
+        "column": 50
+      },
+      "native_line_candidates": [
+        64834
+      ],
+      "instructions": [
+        {
+          "offset": 64816,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 64818,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 0x18"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "lintersect",
+      "offset": 64842,
+      "bytes": "f7ea0facd018",
+      "length": 6,
+      "declaration": "pragmas.h:164:mulscale24",
+      "source_call": {
+        "file": "engine.c",
+        "line": 4894,
+        "column": 50
+      },
+      "native_line_candidates": [
+        64860
+      ],
+      "instructions": [
+        {
+          "offset": 64842,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 64844,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 0x18"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "rintersect",
+      "offset": 65044,
+      "bytes": "89c2c1fa10c1e010f7fb",
+      "length": 10,
+      "declaration": "pragmas.h:1241:divscale16",
+      "source_call": {
+        "file": "engine.c",
+        "line": 4918,
+        "column": 6
+      },
+      "native_line_candidates": [
+        65056
+      ],
+      "instructions": [
+        {
+          "offset": 65044,
+          "mnemonic": "mov",
+          "operands": "edx, eax"
+        },
+        {
+          "offset": 65046,
+          "mnemonic": "sar",
+          "operands": "edx, 0x10"
+        },
+        {
+          "offset": 65049,
+          "mnemonic": "shl",
+          "operands": "eax, 0x10"
+        },
+        {
+          "offset": 65052,
+          "mnemonic": "idiv",
+          "operands": "ebx"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "rintersect",
+      "offset": 65060,
+      "bytes": "f7ea0facd010",
+      "length": 6,
+      "declaration": "pragmas.h:116:mulscale16",
+      "source_call": {
+        "file": "engine.c",
+        "line": 4919,
+        "column": 50
+      },
+      "native_line_candidates": [
+        65072
+      ],
+      "instructions": [
+        {
+          "offset": 65060,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 65062,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 0x10"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "rintersect",
+      "offset": 65080,
+      "bytes": "f7ea0facd010",
+      "length": 6,
+      "declaration": "pragmas.h:116:mulscale16",
+      "source_call": {
+        "file": "engine.c",
+        "line": 4920,
+        "column": 50
+      },
+      "native_line_candidates": [
+        65092
+      ],
+      "instructions": [
+        {
+          "offset": 65080,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 65082,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 0x10"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "rintersect",
+      "offset": 65100,
+      "bytes": "f7ea0facd010",
+      "length": 6,
+      "declaration": "pragmas.h:116:mulscale16",
+      "source_call": {
+        "file": "engine.c",
+        "line": 4921,
+        "column": 50
+      },
+      "native_line_candidates": [
+        65117
+      ],
+      "instructions": [
+        {
+          "offset": 65100,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 65102,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 0x10"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "rotatepoint",
+      "offset": 73361,
+      "bytes": "f7ea89c389f089d6f7ef01d811f20facd00e",
+      "length": 18,
+      "declaration": "pragmas.h:386:dmulscale14",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5538,
+        "column": 30
+      },
+      "native_line_candidates": [
+        73395
+      ],
+      "instructions": [
+        {
+          "offset": 73361,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 73363,
+          "mnemonic": "mov",
+          "operands": "ebx, eax"
+        },
+        {
+          "offset": 73365,
+          "mnemonic": "mov",
+          "operands": "eax, esi"
+        },
+        {
+          "offset": 73367,
+          "mnemonic": "mov",
+          "operands": "esi, edx"
+        },
+        {
+          "offset": 73369,
+          "mnemonic": "imul",
+          "operands": "edi"
+        },
+        {
+          "offset": 73371,
+          "mnemonic": "add",
+          "operands": "eax, ebx"
+        },
+        {
+          "offset": 73373,
+          "mnemonic": "adc",
+          "operands": "edx, esi"
+        },
+        {
+          "offset": 73375,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 0xe"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "rotatepoint",
+      "offset": 73402,
+      "bytes": "f7ea89c389f089d6f7ef01d811f20facd00e",
+      "length": 18,
+      "declaration": "pragmas.h:386:dmulscale14",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5539,
+        "column": 30
+      },
+      "native_line_candidates": [],
+      "instructions": [
+        {
+          "offset": 73402,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 73404,
+          "mnemonic": "mov",
+          "operands": "ebx, eax"
+        },
+        {
+          "offset": 73406,
+          "mnemonic": "mov",
+          "operands": "eax, esi"
+        },
+        {
+          "offset": 73408,
+          "mnemonic": "mov",
+          "operands": "esi, edx"
+        },
+        {
+          "offset": 73410,
+          "mnemonic": "imul",
+          "operands": "edi"
+        },
+        {
+          "offset": 73412,
+          "mnemonic": "add",
+          "operands": "eax, ebx"
+        },
+        {
+          "offset": 73414,
+          "mnemonic": "adc",
+          "operands": "edx, esi"
+        },
+        {
+          "offset": 73416,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 0xe"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
     }
   ],
   "shared_epilogue": {
@@ -493,17 +902,63 @@
     "scale": {
       "inputs": "EAX is sign-extended heinum, EDX the initialized determinant result, ECX the nonzero shifted square-root result.",
       "operation": "Signed IMUL followed by IDIV; normal-path EAX quotient/EDX remainder are initialized. Original nonzero-divisor and representable-quotient domain is retained; geometry/caller proof of the quotient bound remains open."
+    },
+    "divscale24": {
+      "operation": "EDX:EAX is the exact signed64 numerator topt*2^24, formed by MOV/SAR8/SHL24; IDIV EBX truncates toward zero. EAX/EDX modified; EBX/ECX/ESI/EDI/EBP/ESP preserved.",
+      "caller_bound": "Signed bot !=0; accepted branches imply same signs, |topt|<|bot|, so 0<=quotient<2^24 even for bot=LONG_MIN. No quotient overflow can reach this IDIV through these branches."
+    },
+    "divscale16": {
+      "operation": "MOV/SAR16/SHL16 forms signed64 topt*2^16; IDIV EBX returns signed quotient/remainder and modifies EAX/EDX only.",
+      "caller_bound": "Signed bot !=0 and topt has same sign or is zero. Quotient overflow is possible and remains the original hardware fault. Example vx=1,vy=0,x1=y1=y3=0,x3=x4=LONG_MAX,y4=-1 gives bot1,topt LONG_MAX,topu0 and passes branch tests. No guard, clamp, helper replacement or new domain exclusion is introduced."
+    },
+    "mulscale16/mulscale24": {
+      "operation": "One-operand signed IMUL EDX forms exact64-bit product; SHRD returns bits16..47 or24..55 as a32-bit result. Full signed32 products fit signed64. EAX/EDX modified; other GP and ESP preserved. No C signed multiply/shift evaluates these helpers."
+    },
+    "dmulscale14": {
+      "operation": "Two signed32 products added by ADD/ADC modulo64, then SHRD returns bits14..45. EAX/EDX/EBX/ESI modified; ECX/EDI/EBP/ESP preserved.",
+      "caller_bound": "rotatepoint EDX=dacos and EDI=dasin come from signed16 sintable entries; both magnitudes <=32768 without relying on ideal trigonometry. Other inputs signed32, so absolute sum <=2^47, well inside signed64. Wrapped NEG of y is defined before helper entry."
     }
   },
   "limitations": [
-    "Only six manually inspected spans in two functions are reviewed here. Other engine sites remain unreviewed.",
+    "Sixteen manually inspected spans in five functions total230 bytes; all other engine sites remain unreviewed.",
     "This is not the production inline_assembly schema and cannot grant C or authored-byte attribution.",
     "Complete original sections, globals, BSS and both linked placements are separately qualified.",
     "Native line candidates include surrounding C setup and are not used as authored boundaries."
   ],
   "profile_reaffirmation": {
-    "observed_utc": "2026-12-02T18:06:49.405988+00:00",
-    "previous_header_sha256": "cbdee7faa51665e4ee9dd1726ed2daa15cc32e958f125965adc569a395caa945",
-    "reason": "Only the separate koutpw declaration/macro route changed. The complete engine C source, all three reviewed pragma texts, whole CODE and all six ranges remain identical; the two reviewed slope functions contain no koutpw use. Semantic acceptance remains false."
+    "observed_utc": "2026-12-02T21:01:12.023759+00:00",
+    "previous_source_sha256": {
+      "engine.c": "a6129b40ab26e6415467e022c6a3fbfbbdbecd4435b75f56b1bc619a1bbed827",
+      "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
+    },
+    "reason": "The23 new arithmetic rows touch only lintersect/rintersect/rotatepoint. Prior slope function source bodies, declaration hashes, whole CODE and all six old authored spans were explicitly rechecked unchanged. Ten new helper spans add92 bytes; semantic acceptance remains false."
+  },
+  "shared_epilogues": [
+    {
+      "offset": 64865,
+      "bytes": "83c4245d5f5ec22400",
+      "functions": [
+        "lintersect"
+      ]
+    },
+    {
+      "offset": 64868,
+      "bytes": "5d5f5ec22400",
+      "functions": [
+        "rintersect"
+      ]
+    },
+    {
+      "offset": 33782,
+      "bytes": "83c40c5d5f5ec20c00",
+      "functions": [
+        "rotatepoint"
+      ]
+    }
+  ],
+  "function_arithmetic_contracts": {
+    "lintersect": "All coordinate differences, three determinants and three result additions are normalized. Branches remain signed after pinned word reinterpretation. Zero denominator returns0 before helper; accepted fixed quotient is bounded. intx/inty/intz each require a writable four-byte long on the success path; they may alias each other, and ordered stores retain final-write behavior. Full caller/integration and API-return declaration review remains open.",
+    "rintersect": "All coordinate differences/determinants/result additions normalized. Signed filtering preserved; zero bot returns0 and an overflowing IDIV still faults. Three output pointers require writable four-byte storage on successful return and may alias. Caller/integration/API-return review remains open.",
+    "rotatepoint": "Short angle promotions with additions2048/2560 fit signed32; mask2047 bounds both indices within sintable[2048]. Signed16 coefficient promotion is defined. Wrapped x/y differences, NEG and two result sums normalized. x2/y2 may alias; no restrict introduced. Table initialization, caller output-storage and ignored/void return ABI remain integration review requirements."
   }
 }
