@@ -7271,5 +7271,84 @@
         ]
       }
     }
+  },
+  {
+    "name": "rtclock",
+    "source": "runtime/rtclock",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "cdc756b518273343f569664de3fd6d328ce70559a124c4d8f2621831dcd09a72",
+          "section": 1
+        },
+        "address": 686956,
+        "section": 1,
+        "bindings": {
+          "intdos_": [
+            1,
+            626894
+          ],
+          "clock_value_": [
+            1,
+            621420
+          ],
+          "_clock_start": [
+            3,
+            2894604
+          ],
+          "clock_init_": [
+            1,
+            621511
+          ],
+          "read_clock_": [
+            1,
+            621522
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            142
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "cdc756b518273343f569664de3fd6d328ce70559a124c4d8f2621831dcd09a72",
+          "section": 1
+        },
+        "address": 675884,
+        "section": 1,
+        "bindings": {
+          "intdos_": [
+            1,
+            615822
+          ],
+          "clock_value_": [
+            1,
+            610348
+          ],
+          "_clock_start": [
+            3,
+            3490332
+          ],
+          "clock_init_": [
+            1,
+            610439
+          ],
+          "read_clock_": [
+            1,
+            610450
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            142
+          ]
+        ]
+      }
+    }
   }
 ]

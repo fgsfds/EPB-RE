@@ -1,5 +1,24 @@
 # C restoration progress
 
+## Clock production conversion (2026-12-02T19:01:59+00:00)
+
+The complete 142-byte CRT clock module now comes from `src/runtime/rtclock.c` in production: **142 C instruction bytes per release, no authored assembly**. Its three entries remain 0/91/102. Raw CODE, external ordering and all six OMF fixups match; both complete bound payloads and three LE sites per release qualify. Full validation passes 75 tests, both original executable sizes/SHA-256 values and LE serialization; doctor confirms current identities. Compiler sessions were exclusive, windowless and terminated; gameplay smoke was skipped.
+
+There are 113 registered compiler units: 112 retail / 113 update placements and 194/195 routine entries. Ninety-nine units contain no authored instructions; mixed-unit counts remain 13/14. Historical sections are 77/78 with 151/152 entries, plus 43 native-source entries per image. Total credited C is **22,383 bytes** across both releases. The original four-byte clock-start BSS remains external and receives no instruction credit.
+
+| Release | Assembly including inline | Restored C | Assembly / source-owned instructions | Known assembly / all code | Opaque CODE / all code |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| retail-1.0 | 317,326 bytes | 11,193 bytes | 96.592891% | 49.013781% | 49.257362% |
+| update | 306,451 bytes | 11,190 bytes | 96.477155% | 48.142941% | 50.099129% |
+
+Standalone assembly remains 317,176/306,299 bytes and authored inline remains 150/152. Source-owned instructions grow to 328,519/317,641; opaque CODE falls to 318,903 per release. Including opaque code, all still-unconverted instructions are 98.271143% / 98.242070% of all code. Shared-engine and GUS-address candidates remain unregistered.
+
+The native 28-byte DOS register block is retained. AH=2Ch is the only required service input; the original wrapper writes every output word before C consumes its CH/CL/DH/DL bytes. Unsigned arithmetic is bounded even for byte255: 15,555 minutes, 933,555 seconds and 93,355,755 centiseconds. Every private EAX/EDX read follows a complete assignment or full zero plus an initialized byte. The elapsed routine keeps both clock-start reads and the native single-midnight adjustment. [The audit](OMF-C-RESTORATION.md) records the emitted producer/path contracts.
+
+Three whole-module variants emit 128/142/139. The third makes the first 102 bytes exact but folds the wrap result into EAX. A separate isolated register-result fixture then reproduces the complete 40-byte tail and both contexts' relocation records by consuming the actual initialized EDX branch output. Only after that new evidence does a new complete-source trial qualify all 142 bytes. No partial fixture or close variant receives credit. The independent GUS address group remains stopped at 257/258/261.
+
+This accepted interval adds 284 C bytes in 1242 active seconds, including prior publication/CI observation, stopped GUS probes, the isolated clock question and full integration. The latest three intervals contain 522 C bytes in 6190 active seconds, anchored at 2026-12-02T17:18:49+00:00, excluding 0 pause seconds. The recorded linear estimate is **173.1 continuous active days** remaining (previously 445.8); the latest interval gives 63.9 days. The estimate remains highly uncertain and includes opaque CODE and failed research. Weekly usage was 32% at the start, within the <1% / >95% thresholds. CI for preceding commit `1eb110b` remains absent; no CI success is claimed.
+
 ## Stream initialization production conversion (2026-12-02T18:41:17+00:00)
 
 The complete 119-byte CRT stream initializer now comes from `src/runtime/rtifile.c` in the production build: **119 C instruction bytes per release, no authored assembly**. The pinned object is `initfile-e9708d9ffebf.obj`; both complete payloads, all 11 OMF fixups and eight LE sites per release qualify. Full acceptance passes 75 tests and both original executable sizes/SHA-256 values; doctor confirms current identities. Compiler sessions were serialized, windowless and terminated; gameplay smoke was skipped.
