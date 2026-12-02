@@ -7895,5 +7895,148 @@
         }
       }
     }
+  },
+  {
+    "name": "rtcmain",
+    "source": "runtime/rtcmain",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "d740a348a10888b285a9b8058bf3fbc37069e7fa6d1db4cf397d9f0c5d979983",
+          "section": 1
+        },
+        "address": 684332,
+        "section": 1,
+        "bindings": {
+          "__ASTACKSIZ": [
+            3,
+            82940
+          ],
+          "stackavail_": [
+            1,
+            604802
+          ],
+          "__ASTACKPTR": [
+            3,
+            82944
+          ],
+          "__CommonInit_": [
+            1,
+            626370
+          ],
+          "____Argv": [
+            3,
+            2894612
+          ],
+          "____Argc": [
+            3,
+            2894608
+          ],
+          "main_": [
+            1,
+            73104
+          ],
+          "exit_": [
+            1,
+            600430
+          ],
+          "__CMain": [
+            1,
+            618796
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            79
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtcmain.c": "314f7e2abea996969dbee65e201efa6d97ba7aefc162bf1361b585f6c300dfd2"
+          },
+          "declarations": {
+            "src/runtime/rtcmain.c:__doalloca": "d03a9319b00e8beebcf21d96ddc8b59167aded82a4dfe83723b16d09ca2a5418"
+          },
+          "code_sha256": "4055240951b5914dcc51c9edb4aba6cb1e13f6b283c0b23b97509aabf4cd89d2",
+          "ranges": [
+            {
+              "offset": 27,
+              "bytes": "29c4",
+              "declaration": "src/runtime/rtcmain.c:__doalloca"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "d740a348a10888b285a9b8058bf3fbc37069e7fa6d1db4cf397d9f0c5d979983",
+          "section": 1
+        },
+        "address": 673260,
+        "section": 1,
+        "bindings": {
+          "__ASTACKSIZ": [
+            3,
+            83100
+          ],
+          "stackavail_": [
+            1,
+            593743
+          ],
+          "__ASTACKPTR": [
+            3,
+            83104
+          ],
+          "__CommonInit_": [
+            1,
+            615298
+          ],
+          "____Argv": [
+            3,
+            3490340
+          ],
+          "____Argc": [
+            3,
+            3490336
+          ],
+          "main_": [
+            1,
+            73984
+          ],
+          "exit_": [
+            1,
+            589358
+          ],
+          "__CMain": [
+            1,
+            607724
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            79
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtcmain.c": "314f7e2abea996969dbee65e201efa6d97ba7aefc162bf1361b585f6c300dfd2"
+          },
+          "declarations": {
+            "src/runtime/rtcmain.c:__doalloca": "d03a9319b00e8beebcf21d96ddc8b59167aded82a4dfe83723b16d09ca2a5418"
+          },
+          "code_sha256": "4055240951b5914dcc51c9edb4aba6cb1e13f6b283c0b23b97509aabf4cd89d2",
+          "ranges": [
+            {
+              "offset": 27,
+              "bytes": "29c4",
+              "declaration": "src/runtime/rtcmain.c:__doalloca"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

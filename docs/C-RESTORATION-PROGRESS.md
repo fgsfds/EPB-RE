@@ -1,5 +1,22 @@
 # C restoration progress
 
+## C entry/automatic-stack production conversion (2026-12-02T20:52:48+00:00)
+
+The complete 79-byte historical `__CMain` section now comes from `src/runtime/rtcmain.c`: **77 C instruction bytes and two explicitly authored bytes per release**. C generates request alignment, strict available-stack comparison, end-marker publication, initialization/main/exit calls and frame restoration. The sole authored SUB ESP,EAX is the pinned MALLOC.H allocation primitive; its ESP effect is declared and all two bytes count as assembly. Raw CODE/publics/externals and all nine OMF fixups match; both complete placements retain all five LE sites. Full validation passes 75 tests, both fixed executable sizes/SHA-256 values and LE serialization; doctor confirms current identities.
+
+The actual stackavail helper modifies only EAX; common initialization saves/restores EBX/ECX/EDX/ESI/EDI and also modifies only EAX. The final source uses those contracts. Compiler-generated EBP framing restores the pre-allocation ESP on both paths, with native EDX preservation. Rounded size and marker-address arithmetic retain native unsigned wrapping, size zero, strict comparison and both original request-word reads. The null-allocation marker is formed through integer address arithmetic, avoiding C null-pointer addition. Returning exit retains the native epilogue. [The audit](OMF-C-RESTORATION.md) records the primitive and frame proof. This is the complete ordinary historical C-entry section; the separate binary startup remains opaque and receives no credit.
+
+| Release | Assembly including inline (bytes) | C bytes | Assembly / source-owned instructions | Known assembly / all code | Opaque CODE / all code |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| retail-1.0 | 317,410 | 11,400 | 96.532952% | 49.026755% | 49.212415% |
+| update | 306,535 | 11,397 | 96.415271% | 48.156137% | 50.053413% |
+
+Total C is **22,797 bytes** across both releases. Standalone assembly remains 317,176/306,299; authored inline is 234/236. Source-owned instructions are 328,810/317,932; opaque CODE is 318,612 per release. All still-unconverted instructions including opaque CODE are 98.239170% / 98.209550% of all code. Direct registration/object counts give 119 compiler units, 115/116 active placements and 203/204 CODE entry definitions including aliases. Historical sections are 83/84 with 160/161 entry definitions, plus 43 native-source definitions per release. Audited mixed placements are 18/19; one hundred units contain no authored instructions.
+
+The read group emits 240 rather than 251 bytes, then rejects explicit EBP allocation with E1122 in two profiles; it remains unregistered with zero credit. The first CMain experiment treats alloca as an unresolved external; the original header's explicit allocation primitive supplies the native two-byte operation. Native symbol bindings and actual helper preservation are separately checked; no output bytes or fixups are patched.
+
+This interval adds 154 C bytes in 630 active seconds and exposes four authored bytes from 158 formerly opaque bytes. It includes preceding publication/CI observation, stopped read trials, header/ABI/stack derivation, exact probes and full acceptance. The latest three intervals add 260 C bytes in 3156 seconds, anchored at 2026-12-02T20:00:12+00:00, excluding zero pause seconds. The linear whole-goal estimate is **177.2 continuous active days** remaining (previously 319.4); the latest interval gives 59.7 days. These estimates are highly uncertain and include opaque CODE, verification and failed research. Weekly usage was 39% at the start, within the <1% / >95% thresholds. Compiler sessions were serialized, windowless and terminated; gameplay smoke was skipped.
+
 ## DOS interrupt wrapper production conversion (2026-12-02T20:42:18+00:00)
 
 The complete 78-byte `intdos` module now comes from `src/runtime/rtintdos.c`: **33 C instruction bytes and 45 explicitly authored bytes per release**. C generates ABI preservation, carry publication, error-helper arguments/call and the final return reload. The retained raw register-transfer/interrupt boundary is fully counted as assembly. Raw CODE/publics/externals and its one relative OMF fixup match; both full placements qualify with zero LE sites. Full validation passes 75 tests, both fixed executable sizes/SHA-256 values and LE serialization; doctor confirms current identities.
