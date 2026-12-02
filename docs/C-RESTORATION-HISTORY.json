@@ -3105,6 +3105,55 @@
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 48,
       "evidence": "rtabort: complete24-byte CODE, two entries at0/6, three normalized CODE fixups and two LE sites per release. Returning indirect hook falls through to termination; real fatal EAX/EDX clobber and returning debugger path preserved. Original23-byte message pinned, relocated4-byte callback vector remains in original runtime DATA owner.85 tests, both executable hashes and doctor pass. No authored bytes or data/padding C credit. Final declaration matches the real fatal helper signed int status; exact probes and full85-test/hash validation rerun after correction."
+    },
+    {
+      "observed_utc": "2026-12-02T23:39:58+00:00",
+      "kind": "production_conversion",
+      "c_bytes_both_releases": 22871,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11437,
+          "opaque_code": 318542,
+          "authored_inline_assembly": 267,
+          "c_from_omf": 9254,
+          "source_owned_instruction_bytes": 328880,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.52244,
+          "assembly_percent_of_code_and_opaque": 49.031852,
+          "opaque_percent": 49.201603
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11434,
+          "opaque_code": 318542,
+          "authored_inline_assembly": 269,
+          "c_from_omf": 9281,
+          "source_owned_instruction_bytes": 318002,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.404425,
+          "assembly_percent_of_code_and_opaque": 48.161321,
+          "opaque_percent": 50.042417
+        }
+      },
+      "validation_input_snapshot_sha256": "889673ef9927cfc6c71c8bf0d60d1a5fa59471c52b181214cded01ae5b3b90f5",
+      "previous_batch_seconds": 906.0,
+      "new_c_bytes_both_releases": 26,
+      "new_c_from_omf_both_releases": 26,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 66,
+      "opaque_code_bytes_replaced_both_releases": 92,
+      "latest_interval_whole_code_projection_active_days": 508.6,
+      "latest_interval_projection_reason": "Complete46-byte DOS file CODE per release:13 C and33 explicitly authored bytes. All partial-register/interrupt/carry/store boundaries counted.",
+      "rolling_whole_code_projection_active_days": 452.7,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-02T23:01:43+00:00",
+      "eta_window_seconds": 2295.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 74,
+      "evidence": "rtdfile: three complete APIs at0/15/31, all46 CODE bytes/definitions/externals/three fixups match; both placements have zero LE sites. Fully initialized command union generates service AH bytes. Six authored spans total33 bytes preserve partial BX, XCHG, DOS interrupts/carry-consuming CALLs, commit CLC and nullable conditional DWORD store. Official DOS.H types and native error386/dosret register/stack behavior checked.85 tests,both production hashes,doctor pass. First51-byte trial also fails service setup;second61-byte lifetime copies;third exact. Word-fill repeat remains unqualified."
     }
   ],
   "first_batch_seconds": 475.0,

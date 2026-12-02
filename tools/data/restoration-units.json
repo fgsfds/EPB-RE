@@ -8113,5 +8113,142 @@
         ]
       }
     }
+  },
+  {
+    "name": "rtdfile",
+    "source": "runtime/rtdfile",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "f8774570d005f9e9719062482a87703920d00270460e50fe094c864d2aa63403",
+          "section": 1
+        },
+        "address": 672356,
+        "section": 1,
+        "bindings": {
+          "__doserror_": [
+            1,
+            619496
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            46
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtdfile.c": "68683691c748b9e7ac76a7ce89762045d756bcdca64b89e96641ac0b2da342f5"
+          },
+          "declarations": {
+            "src/runtime/rtdfile.c:seed_handle": "e2fcb7543b888969a8d0bb825d92b7ae6a3d6a6a2c8a23d7145c4893f9b895bc",
+            "src/runtime/rtdfile.c:swap_open": "4241842ff4078d3b2bba163ccbf1dd76aec8e795ecedef44ccce41338fd01ae4",
+            "src/runtime/rtdfile.c:closecall": "a43688490f8686be59531989116fa1e680d1f59452dd349414c6e5614eca3b75",
+            "src/runtime/rtdfile.c:commitcall": "2b3d6285328ed737b8cd26c6ba9e48cd427566e1bfae7c8c9c710524ba75547b",
+            "src/runtime/rtdfile.c:open_call": "5020590b158e32313c6ef34ebd648cc90eb2ad9e55d430d48e17453a467cd751"
+          },
+          "code_sha256": "55132063a3d3dce27aecc8b073fab314967e79bdcf5ad9386bfbecfa2cad5846",
+          "ranges": [
+            {
+              "offset": 1,
+              "bytes": "6689c3",
+              "declaration": "src/runtime/rtdfile.c:seed_handle"
+            },
+            {
+              "offset": 6,
+              "bytes": "cd21e800000000",
+              "declaration": "src/runtime/rtdfile.c:closecall"
+            },
+            {
+              "offset": 16,
+              "bytes": "6689c3",
+              "declaration": "src/runtime/rtdfile.c:seed_handle"
+            },
+            {
+              "offset": 21,
+              "bytes": "f8cd21e800000000",
+              "declaration": "src/runtime/rtdfile.c:commitcall"
+            },
+            {
+              "offset": 31,
+              "bytes": "92",
+              "declaration": "src/runtime/rtdfile.c:swap_open"
+            },
+            {
+              "offset": 34,
+              "bytes": "cd2172028903e800000000",
+              "declaration": "src/runtime/rtdfile.c:open_call"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "f8774570d005f9e9719062482a87703920d00270460e50fe094c864d2aa63403",
+          "section": 1
+        },
+        "address": 661284,
+        "section": 1,
+        "bindings": {
+          "__doserror_": [
+            1,
+            608424
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            46
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtdfile.c": "68683691c748b9e7ac76a7ce89762045d756bcdca64b89e96641ac0b2da342f5"
+          },
+          "declarations": {
+            "src/runtime/rtdfile.c:seed_handle": "e2fcb7543b888969a8d0bb825d92b7ae6a3d6a6a2c8a23d7145c4893f9b895bc",
+            "src/runtime/rtdfile.c:swap_open": "4241842ff4078d3b2bba163ccbf1dd76aec8e795ecedef44ccce41338fd01ae4",
+            "src/runtime/rtdfile.c:closecall": "a43688490f8686be59531989116fa1e680d1f59452dd349414c6e5614eca3b75",
+            "src/runtime/rtdfile.c:commitcall": "2b3d6285328ed737b8cd26c6ba9e48cd427566e1bfae7c8c9c710524ba75547b",
+            "src/runtime/rtdfile.c:open_call": "5020590b158e32313c6ef34ebd648cc90eb2ad9e55d430d48e17453a467cd751"
+          },
+          "code_sha256": "55132063a3d3dce27aecc8b073fab314967e79bdcf5ad9386bfbecfa2cad5846",
+          "ranges": [
+            {
+              "offset": 1,
+              "bytes": "6689c3",
+              "declaration": "src/runtime/rtdfile.c:seed_handle"
+            },
+            {
+              "offset": 6,
+              "bytes": "cd21e800000000",
+              "declaration": "src/runtime/rtdfile.c:closecall"
+            },
+            {
+              "offset": 16,
+              "bytes": "6689c3",
+              "declaration": "src/runtime/rtdfile.c:seed_handle"
+            },
+            {
+              "offset": 21,
+              "bytes": "f8cd21e800000000",
+              "declaration": "src/runtime/rtdfile.c:commitcall"
+            },
+            {
+              "offset": 31,
+              "bytes": "92",
+              "declaration": "src/runtime/rtdfile.c:swap_open"
+            },
+            {
+              "offset": 34,
+              "bytes": "cd2172028903e800000000",
+              "declaration": "src/runtime/rtdfile.c:open_call"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
