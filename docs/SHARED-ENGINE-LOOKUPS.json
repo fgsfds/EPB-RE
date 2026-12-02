@@ -2,8 +2,8 @@
   "scope": "Pinned local initializer and lookup bounds only",
   "production_replacement": false,
   "c_coverage_credit": 0,
-  "inputs_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
-  "compiled_object_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
+  "inputs_sha256": "621907457649d9303fed9b0124180eb8665ead7b4acdca4b112b225d707c0fc9",
+  "compiled_object_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
   "reviewer_sha256": "45bcabfab72b4709e069057c27428674e76b35fb9ad68b4b5f70bb27304d7788",
   "source_body_sha256": {
     "initksqrt": "50286db1be8dafc420e08ea87afa4229e7b0cb5a8d9cecda87d021f354da599e",
@@ -40,7 +40,7 @@
   },
   "whole_object_comparison": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
+    "compiled_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,

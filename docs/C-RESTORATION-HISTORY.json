@@ -3007,6 +3007,55 @@
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 154,
       "evidence": "126 scoped source rows across20 functions:14 new color arithmetic rows and two reverse cursors. Separate pointer/address modules each compile to complete RET and reject altered code/symbol/storage/fixups. All5 engine sections/473 definitions/480 externals/6367 fixups/storage/both placements exact. Two clearbufbyte spans add122 authored bytes;37 spans/548 bytes in eleven functions plus five zero-authored bodies. Conditional initialized6-bit palette graph proof preserves the known overflow gate. Full85 tests,both production hashes,doctor pass;zero production credit."
+    },
+    {
+      "observed_utc": "2026-12-02T23:12:35+00:00",
+      "kind": "research_checkpoint",
+      "c_bytes_both_releases": 22797,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11400,
+          "opaque_code": 318612,
+          "authored_inline_assembly": 234,
+          "c_from_omf": 9217,
+          "source_owned_instruction_bytes": 328810,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.532952,
+          "assembly_percent_of_code_and_opaque": 49.026755,
+          "opaque_percent": 49.212415
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11397,
+          "opaque_code": 318612,
+          "authored_inline_assembly": 236,
+          "c_from_omf": 9244,
+          "source_owned_instruction_bytes": 317932,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.415271,
+          "assembly_percent_of_code_and_opaque": 48.156137,
+          "opaque_percent": 50.053413
+        }
+      },
+      "validation_input_snapshot_sha256": "a2f36742748193e80e84872240075ea5a97e8ad193f8b9af78b638275a2f07ef",
+      "previous_batch_seconds": 652.0,
+      "new_c_bytes_both_releases": 0,
+      "new_c_from_omf_both_releases": 0,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 0,
+      "opaque_code_bytes_replaced_both_releases": 0,
+      "latest_interval_whole_code_projection_active_days": null,
+      "latest_interval_projection_reason": "Twenty-two exact view/aspect rows and sixteen complete helper-site audits; no registered engine replacement.",
+      "rolling_whole_code_projection_active_days": 854.7,
+      "eta_window_intervals": 9,
+      "eta_anchor_utc": "2026-12-02T20:42:18+00:00",
+      "eta_window_seconds": 9017.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 154,
+      "evidence": "148 source rows across22 functions;22 new setview/dosetaspect arithmetic rows including active SUPERBUILD threshold. setaspect has no ordinary arithmetic;four helpers reviewed. All5 engine sections/473 definitions/480 externals/6367 fixups/storage/both placements exact. Sixteen helper spans/104 bytes add up to53 spans/652 bytes in fourteen functions plus five zero-authored bodies. Native divides/faults, table/counter ranges and two-stage shared return reviewed. One anonymous global overlay probe rejected E1026, process terminated; no storage change. Full85 tests,both production hashes and doctor pass;zero C credit."
     }
   ],
   "first_batch_seconds": 475.0,

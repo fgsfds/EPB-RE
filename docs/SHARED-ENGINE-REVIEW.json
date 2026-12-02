@@ -14,8 +14,8 @@
     "Pragmas include unused declarations; counts are not emitted assembly bytes.",
     "The adapted view is analysis-only and must never be compiled."
   ],
-  "raw_preprocessed_sha256": "50f8af3b38a98c0baa628d6d915bf41c913889d5bd7c2288fd77a7532b4e30d2",
-  "analysis_view_sha256": "8668d79b90f5e543a7e778a5663050aad2bddc91c3f826d52e8ad5d85a38e768",
+  "raw_preprocessed_sha256": "db4608e644392f5ab2510ae0e0de9c129b07280a375124af89d2ea7e05745dba",
+  "analysis_view_sha256": "46246a1f88731fc2bbef24755f6eeb72853485809c648471eb4060fd8e6fc9d2",
   "summary": {
     "functions": 140,
     "functions_by_file": {
@@ -24,17 +24,17 @@
     },
     "operations_by_kind": {
       "array_access": 3653,
-      "binary_arithmetic": 4447,
+      "binary_arithmetic": 4449,
       "call": 1641,
-      "cast": 1159,
-      "compound_assignment": 438,
+      "cast": 1214,
+      "compound_assignment": 437,
       "pointer_operation": 547,
-      "unary_arithmetic": 785
+      "unary_arithmetic": 784
     },
     "binary_arithmetic_by_operator": {
       "%": 14,
       "*": 526,
-      "+": 1559,
+      "+": 1561,
       "-": 1526,
       "/": 22,
       "<<": 406,
@@ -53,7 +53,7 @@
       "segmented_pointer_syntax_only": 2
     }
   },
-  "observed_utc": "2026-12-02T22:58:34.585360+00:00",
+  "observed_utc": "2026-12-02T23:09:56.960523+00:00",
   "original_inventory_sha256": "412f031a85ff81623766421d661e53dd649d00d9df97eb5c0fb2fa48a0bb2811",
   "provenance": {
     "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
@@ -65,7 +65,7 @@
       "buildlic.txt": "2751ea106870d5acba69071fc0b105b952153c2c",
       "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
     },
-    "original_input_manifest_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
+    "original_input_manifest_sha256": "621907457649d9303fed9b0124180eb8665ead7b4acdca4b112b225d707c0fc9",
     "input_files": {
       "addrmod.c": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
       "ASSERT.H": "6993a95f7827cf4fbc0a031ab46f6523f408d60653fbf7ac1810cc8b6c93cfbd",
@@ -81,7 +81,7 @@
       "DOS.H": "b378ba1d1855ae07a2d3c82dabd34e4396a154236540ba8e555f239d5b994168",
       "DOSFUNC.H": "2ab26bf2e148f0c917774c9cfb57bb138fd21d8dc715241bf25b8614263e48d5",
       "EH.H": "230b4d5c6a4498ebef6aa3ce14531cc6d7f9a4493a4bbe1a0ad9f638dd1927d4",
-      "engine.c": "2f08d423713bbf816ffcd9a340b6f2fda7e6cf2d83da65513a075d8e81e62ec2",
+      "engine.c": "296e7fbda5aa655dc18b467f9c4a477fb2eb88a8f21ffb7a896e47ae4fbc68e4",
       "ENV.H": "8986233ae6a5504123abdef905f1f0fb369d8e55ea2e11f3513a3e961fd60c6b",
       "ERRNO.H": "afab3654551019aa20f9190eadafb9376533922b68831328f442a191a58af03d",
       "EXCEPT.H": "6f058b78a6aa8a7f818ef9379c4ab091b8ed849b7f99132cb8d80f771a4f772a",
@@ -2321,10 +2321,10 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 6,
-        "binary_arithmetic": 24,
+        "binary_arithmetic": 25,
         "call": 6,
-        "cast": 2,
-        "unary_arithmetic": 3
+        "cast": 37,
+        "unary_arithmetic": 2
       }
     },
     {
@@ -2349,10 +2349,9 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 9,
-        "binary_arithmetic": 18,
+        "binary_arithmetic": 19,
         "call": 8,
-        "cast": 4,
-        "compound_assignment": 1,
+        "cast": 24,
         "unary_arithmetic": 3
       }
     },
@@ -2958,7 +2957,7 @@
   ],
   "arithmetic_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
+    "compiled_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -3116,7 +3115,7 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "50f8af3b38a98c0baa628d6d915bf41c913889d5bd7c2288fd77a7532b4e30d2",
+      "sha256": "db4608e644392f5ab2510ae0e0de9c129b07280a375124af89d2ea7e05745dba",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "line_info": {
@@ -3135,7 +3134,7 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "9c38e5cf9e27abf953c0c123b629091cb7645b44ce817244f390a62a1b96af04",
+      "object_sha256": "8ed6894232f450fa45ad746f08fe7f6f16436a9dcb03eaa78c7667cceb3bcb27",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
@@ -3143,22 +3142,22 @@
     "pointer_model": {
       "ptrmod": {
         "source_sha256": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
-        "object_sha256": "863f00c2dc53863ca2f6dcfe422dc7ab187c1596dce101065304622cb4a2e5fa",
+        "object_sha256": "036b0127d255631eab9ababcdea957376361ee18587276119012ac42ef3ca1f6",
         "log_sha256": "c61f2cc704304c9560e0c57ecda342b26edddd775cd72bd227d5bcbee1274139",
         "code_hex": "c3",
         "contract": "Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions."
       },
       "addrmod": {
         "source_sha256": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
-        "object_sha256": "88f29c3da8c2fef457bcba6d485a3c0dedffa2b661a2e652886ab0ddfa2850d8",
+        "object_sha256": "3f333ac749ea68475a18e0800ce4bc8e2455d2d8db60ddae1c2060439759ce05",
         "log_sha256": "bdd51609aec2db7a34e7719acc5716b10f5578b4b18b7f879c4b3e7c4c3164ec",
         "code_hex": "c3",
         "contract": "Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement."
       }
     },
-    "observed_utc": "2026-12-02T22:55:56.652617+00:00",
+    "observed_utc": "2026-12-02T23:07:05.773006+00:00",
     "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
-    "inputs_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
+    "inputs_sha256": "621907457649d9303fed9b0124180eb8665ead7b4acdca4b112b225d707c0fc9",
     "production_replacement": false,
     "c_coverage_credit": 0,
     "semantic_changes": [
@@ -4169,6 +4168,182 @@
         "before": "\n\t\tdist += bdist[pal1[2]+b]; if (dist >= mindist) continue;\n",
         "after": "\n\t\tdist = (long)((unsigned long)dist+(unsigned long)bdist[(long)((unsigned long)pal1[2]+(unsigned long)b)]); if (dist >= mindist) continue;\n",
         "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "aspect-near-threshold",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "nytooclose = xdimen*2100;",
+        "after": "nytooclose = (long)((unsigned long)xdimen*2100UL);",
+        "contract": "SUPERBUILD is active in the pinned preprocessing configuration. Its near-threshold product wraps unsigned32 before signed32 interpretation. The constant far threshold and distrecip loop bounds fit signed32; no threshold clamp or inactive-branch claim."
+      },
+      {
+        "id": "view-x-lower",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "wx1 = (x1<<12);",
+        "after": "wx1 = (long)((unsigned long)x1<<12);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-x-upper",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "wx2 = ((x2+1)<<12);",
+        "after": "wx2 = (long)(((unsigned long)x2+1UL)<<12);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-y-lower",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "wy1 = (y1<<12);",
+        "after": "wy1 = (long)((unsigned long)y1<<12);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-y-upper",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "wy2 = ((y2+1)<<12);",
+        "after": "wy2 = (long)(((unsigned long)y2+1UL)<<12);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-x-width",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "xdimen = (x2-x1)+1;",
+        "after": "xdimen = (long)((unsigned long)x2-(unsigned long)x1+1UL);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-y-height",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "ydimen = (y2-y1)+1;",
+        "after": "ydimen = (long)((unsigned long)y2-(unsigned long)y1+1UL);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-screen-products",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "divscale16(ydim*320L,xdim*200L)",
+        "after": "divscale16((long)((unsigned long)ydim*320UL),(long)((unsigned long)xdim*200UL))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-middle-counter",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "for(i=windowx1;i<=windowx2;i++)",
+        "after": "for(i=windowx1;i<=windowx2;i=(long)((unsigned long)i+1UL))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-column-limit",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "startdmost[i] = windowy2+1;",
+        "after": "startdmost[i] = (long)((unsigned long)windowy2+1UL);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-upper-start",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "for(i=windowx2+1;i<xdim;i++)",
+        "after": "for(i=(long)((unsigned long)windowx2+1UL);i<xdim;i++)",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-offset",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "viewoffset = windowy1*bytesperline + windowx1;",
+        "after": "viewoffset = (long)((unsigned long)windowy1*(unsigned long)bytesperline + (unsigned long)windowx1);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-stereo-width",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "xdimen = (windowx2-windowx1+1)+(stereopixelwidth<<1);",
+        "after": "xdimen = (long)((unsigned long)windowx2-(unsigned long)windowx1+1UL+((unsigned long)stereopixelwidth<<1));",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "view-stereo-ratio",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "divscale16(xdimen,windowx2-windowx1+1)",
+        "after": "divscale16(xdimen,(long)((unsigned long)windowx2-(unsigned long)windowx1+1UL))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "aspect-scale-product",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "j = xyaspect*320;",
+        "after": "j = (long)((unsigned long)xyaspect*320UL);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "aspect-center-index",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "horizlookup2[horizycent-1]",
+        "after": "horizlookup2[(long)((unsigned long)horizycent-1UL)]",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "aspect-row-count",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "for(i=ydim*4-1;i>=0;i--)",
+        "after": "for(i=(long)((unsigned long)ydim*4UL-1UL);i>=0;i--)",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "aspect-center-filter",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "if (i != (horizycent-1))",
+        "after": "if (i != (long)((unsigned long)horizycent-1UL))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "aspect-row-denominator",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "divscale28(1,i-(horizycent-1))",
+        "after": "divscale28(1,(long)((unsigned long)i-((unsigned long)horizycent-1UL)))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "aspect-range-product",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "mulscale32(viewingrange*320,xdimenrecip)",
+        "after": "mulscale32((long)((unsigned long)viewingrange*320UL),xdimenrecip)",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "aspect-angle-start",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "x = (640<<16)-mulscale1(xinc,xdimen);",
+        "after": "x = (long)((640UL<<16)-(unsigned long)mulscale1(xinc,xdimen));",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+      },
+      {
+        "id": "aspect-angle-accumulator",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "x += xinc;",
+        "after": "x = (long)((unsigned long)x+(unsigned long)xinc);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
       }
     ],
     "intrinsic_changes": [
@@ -4203,6 +4378,7 @@
       "cansee",
       "clipinsidebox",
       "clipinsideboxline",
+      "dosetaspect",
       "getangle",
       "getceilzofslope",
       "getclosestcol",
@@ -4217,10 +4393,11 @@
       "preparemirror",
       "raytrace",
       "rintersect",
-      "rotatepoint"
+      "rotatepoint",
+      "setview"
     ],
-    "rows": 126,
-    "new_rows": 16,
+    "rows": 148,
+    "new_rows": 22,
     "target_model": "Pinned Watcom DOS signed32 conversion, explicitly implementation-defined; width/endpoints checked at compile time and the dynamic cast compiles to RET only in a separate module.",
     "unresolved_geometry_contracts": [
       "inside: numsectors in 0..1024; accepted sectors need positive wallnum, wallptr..wallptr+wallnum inside wall[8192], and every point2 inside that array. These caller/data invariants still need integration proof.",
@@ -4228,18 +4405,19 @@
       "Native multiply/divide/square-root auxiliary contracts and division quotient domains remain unreviewed; unchanged assembly is not C credit.",
       "Other engine functions still require arithmetic and memory review before registration."
     ],
-    "reviewed_expression_rows": 126,
-    "new_expression_rows": 16,
+    "reviewed_expression_rows": 148,
+    "new_expression_rows": 22,
     "new_functions": [
-      "getclosestcol",
-      "initfastcolorlookup"
+      "dosetaspect",
+      "setview"
     ],
     "status": "Individual arithmetic rows exact-qualified; full functions/engine remain unaccepted.",
     "new_contract_ledger": "SHARED-ENGINE-SITES.json:function_arithmetic_contracts",
     "local_body_review": "clipinsideboxline: all32-bit inputs and stack-only accesses; clipinsidebox: arithmetic complete, wall/map index integration open.",
-    "pointer_model": "Separate complete RET modules prove both flat32 pointer/address conversion directions; char is unsigned8. This does not prove bounds, effective types, alignment or arbitrary machine-memory access."
+    "pointer_model": "Separate complete RET modules prove both flat32 pointer/address conversion directions; char is unsigned8. This does not prove bounds, effective types, alignment or arbitrary machine-memory access.",
+    "additional_no_rewrite_body": "setaspect: assignments and four authored helper sites, no ordinary arithmetic."
   },
-  "retained_inventory": "work/engine-audit/color-map.json",
+  "retained_inventory": "work/engine-audit/aspect-map.json",
   "auxiliary_review": {
     "summary": {
       "aux_occurrences": 245,
@@ -4385,19 +4563,19 @@
       "uninittimer1mhz"
     ],
     "provenance": {
-      "line_object_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
-      "line_input_manifest_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
+      "line_object_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
+      "line_input_manifest_sha256": "621907457649d9303fed9b0124180eb8665ead7b4acdca4b112b225d707c0fc9",
       "line_parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f"
     },
     "manual_site_ledger": "SHARED-ENGINE-SITES.json",
-    "manual_sites_sha256": "75de89354861509049c9b408c6da4934c666e63b209e97cd88d422a263fb4e99",
-    "reviewed_authored_spans": 37,
-    "reviewed_authored_bytes_unregistered": 548,
+    "manual_sites_sha256": "fe92c0b73eab7202f032cdc00a3f54da5dbb00699cfcd6544ccc28f8bc17a3e9",
+    "reviewed_authored_spans": 53,
+    "reviewed_authored_bytes_unregistered": 652,
     "reviewed_zero_authored_function_bodies": 5
   },
   "line_info_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
+    "compiled_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -4547,8 +4725,8 @@
         }
       ]
     },
-    "observed_utc": "2026-12-02T22:55:56.652617+00:00",
-    "inputs_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
+    "observed_utc": "2026-12-02T23:07:05.773006+00:00",
+    "inputs_sha256": "621907457649d9303fed9b0124180eb8665ead7b4acdca4b112b225d707c0fc9",
     "line_info": {
       "modules": [
         "C:\\engine.c"
@@ -4565,7 +4743,7 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "9c38e5cf9e27abf953c0c123b629091cb7645b44ce817244f390a62a1b96af04",
+      "object_sha256": "8ed6894232f450fa45ad746f08fe7f6f16436a9dcb03eaa78c7667cceb3bcb27",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
@@ -4573,7 +4751,7 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "50f8af3b38a98c0baa628d6d915bf41c913889d5bd7c2288fd77a7532b4e30d2",
+      "sha256": "db4608e644392f5ab2510ae0e0de9c129b07280a375124af89d2ea7e05745dba",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "production_replacement": false,
@@ -4581,14 +4759,14 @@
     "pointer_model": {
       "ptrmod": {
         "source_sha256": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
-        "object_sha256": "863f00c2dc53863ca2f6dcfe422dc7ab187c1596dce101065304622cb4a2e5fa",
+        "object_sha256": "036b0127d255631eab9ababcdea957376361ee18587276119012ac42ef3ca1f6",
         "log_sha256": "c61f2cc704304c9560e0c57ecda342b26edddd775cd72bd227d5bcbee1274139",
         "code_hex": "c3",
         "contract": "Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions."
       },
       "addrmod": {
         "source_sha256": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
-        "object_sha256": "88f29c3da8c2fef457bcba6d485a3c0dedffa2b661a2e652886ab0ddfa2850d8",
+        "object_sha256": "3f333ac749ea68475a18e0800ce4bc8e2455d2d8db60ddae1c2060439759ce05",
         "log_sha256": "bdd51609aec2db7a34e7719acc5716b10f5578b4b18b7f879c4b3e7c4c3164ec",
         "code_hex": "c3",
         "contract": "Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement."
@@ -4597,14 +4775,14 @@
   },
   "intrinsic_reduction": {
     "ledger": "SHARED-ENGINE-INTRINSICS.json",
-    "ledger_sha256": "4cb5f817a8e46a7ea331280a07207ce6cf8057675b251bd93336dfc622e36eb7",
+    "ledger_sha256": "39f9bac4dd012ad376e2b28a74d34835f7ea183a98ced6484c9d06011e4be6d7",
     "site_count": 15,
     "candidate_authored_bytes_removed_per_release": 30,
     "production_c_credit": 0
   },
   "lookup_initialization_review": {
     "ledger": "SHARED-ENGINE-LOOKUPS.json",
-    "ledger_sha256": "28dd6522101127442b1055653b3da2996b6978f4f48f1d8ecfead6ba05332b43",
+    "ledger_sha256": "c7af9ecc8e6c92f06b9540a94312c347b4f2b1acae6557b6d3b83105f3488c2e",
     "root_inputs_checked": 4096,
     "shift_entries_initialized": 4352,
     "input_words_covered": 4294967296,
@@ -4619,7 +4797,7 @@
   },
   "color_lookup_review": {
     "ledger": "SHARED-ENGINE-COLORS.json",
-    "ledger_sha256": "c3d0ec1181ec35e53a9cc66829a8918a7aa8e9f5db3ed7a2fdaeeb29778a23ec",
+    "ledger_sha256": "c94b5b1275a43e0a15eecdb64e5ad8c83b037f9dd260d4796708f13cf275a963",
     "production_credit": 0,
     "scope": "Conditional local graph/range/cursor proof, not all native inputs or memory continuations."
   }

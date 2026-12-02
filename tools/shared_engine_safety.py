@@ -1045,7 +1045,185 @@ COLOR_REWRITES = [
         "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
     }
 ]
-REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES) + tuple(RAY_REWRITES) + tuple(VISIBILITY_REWRITES) + tuple(MISC_REWRITES) + tuple(COLOR_REWRITES)
+ASPECT_REWRITES = [
+    {
+        "id": "aspect-near-threshold",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "nytooclose = xdimen*2100;",
+        "after": "nytooclose = (long)((unsigned long)xdimen*2100UL);",
+        "contract": "SUPERBUILD is active in the pinned preprocessing configuration. Its near-threshold product wraps unsigned32 before signed32 interpretation. The constant far threshold and distrecip loop bounds fit signed32; no threshold clamp or inactive-branch claim."
+    },
+    {
+        "id": "view-x-lower",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "wx1 = (x1<<12);",
+        "after": "wx1 = (long)((unsigned long)x1<<12);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-x-upper",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "wx2 = ((x2+1)<<12);",
+        "after": "wx2 = (long)(((unsigned long)x2+1UL)<<12);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-y-lower",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "wy1 = (y1<<12);",
+        "after": "wy1 = (long)((unsigned long)y1<<12);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-y-upper",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "wy2 = ((y2+1)<<12);",
+        "after": "wy2 = (long)(((unsigned long)y2+1UL)<<12);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-x-width",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "xdimen = (x2-x1)+1;",
+        "after": "xdimen = (long)((unsigned long)x2-(unsigned long)x1+1UL);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-y-height",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "ydimen = (y2-y1)+1;",
+        "after": "ydimen = (long)((unsigned long)y2-(unsigned long)y1+1UL);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-screen-products",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "divscale16(ydim*320L,xdim*200L)",
+        "after": "divscale16((long)((unsigned long)ydim*320UL),(long)((unsigned long)xdim*200UL))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-middle-counter",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "for(i=windowx1;i<=windowx2;i++)",
+        "after": "for(i=windowx1;i<=windowx2;i=(long)((unsigned long)i+1UL))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-column-limit",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "startdmost[i] = windowy2+1;",
+        "after": "startdmost[i] = (long)((unsigned long)windowy2+1UL);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-upper-start",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "for(i=windowx2+1;i<xdim;i++)",
+        "after": "for(i=(long)((unsigned long)windowx2+1UL);i<xdim;i++)",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-offset",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "viewoffset = windowy1*bytesperline + windowx1;",
+        "after": "viewoffset = (long)((unsigned long)windowy1*(unsigned long)bytesperline + (unsigned long)windowx1);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-stereo-width",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "xdimen = (windowx2-windowx1+1)+(stereopixelwidth<<1);",
+        "after": "xdimen = (long)((unsigned long)windowx2-(unsigned long)windowx1+1UL+((unsigned long)stereopixelwidth<<1));",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "view-stereo-ratio",
+        "file": "engine.c",
+        "function": "setview",
+        "before": "divscale16(xdimen,windowx2-windowx1+1)",
+        "after": "divscale16(xdimen,(long)((unsigned long)windowx2-(unsigned long)windowx1+1UL))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "aspect-scale-product",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "j = xyaspect*320;",
+        "after": "j = (long)((unsigned long)xyaspect*320UL);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "aspect-center-index",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "horizlookup2[horizycent-1]",
+        "after": "horizlookup2[(long)((unsigned long)horizycent-1UL)]",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "aspect-row-count",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "for(i=ydim*4-1;i>=0;i--)",
+        "after": "for(i=(long)((unsigned long)ydim*4UL-1UL);i>=0;i--)",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "aspect-center-filter",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "if (i != (horizycent-1))",
+        "after": "if (i != (long)((unsigned long)horizycent-1UL))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "aspect-row-denominator",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "divscale28(1,i-(horizycent-1))",
+        "after": "divscale28(1,(long)((unsigned long)i-((unsigned long)horizycent-1UL)))",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "aspect-range-product",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "mulscale32(viewingrange*320,xdimenrecip)",
+        "after": "mulscale32((long)((unsigned long)viewingrange*320UL),xdimenrecip)",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "aspect-angle-start",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "x = (640<<16)-mulscale1(xinc,xdimen);",
+        "after": "x = (long)((640UL<<16)-(unsigned long)mulscale1(xinc,xdimen));",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    },
+    {
+        "id": "aspect-angle-accumulator",
+        "file": "engine.c",
+        "function": "dosetaspect",
+        "before": "x += xinc;",
+        "after": "x = (long)((unsigned long)x+(unsigned long)xinc);",
+        "contract": "Unsigned32 products, sums, differences and left shifts preserve native low words before the pinned signed32 interpretation. Native signed comparisons and SAR remain unchanged. Existing auxiliary division faults are retained; this expression rewrite does not prove screen/table indexes, extents, ES/DF, caller setup, public return use or global initialization. No dimension clamp, denominator guard or narrowed returning path."
+    }
+]
+REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES) + tuple(RAY_REWRITES) + tuple(VISIBILITY_REWRITES) + tuple(MISC_REWRITES) + tuple(COLOR_REWRITES) + tuple(ASPECT_REWRITES)
 
 WORD_MODEL_SOURCE = b"""/* Research-only pinned DOS representation check; never inserted in ENGINE.C. */
 typedef char WordModelCheck[(sizeof(long)==4 && sizeof(unsigned long)==4 && sizeof(int)==4 && sizeof(short)==2 && ~0L==-1L && (long)0xffffffffUL==-1L && (long)0x80000000UL==(-2147483647L-1L))?1:-1];

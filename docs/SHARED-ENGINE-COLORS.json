@@ -3,23 +3,23 @@
   "status": "conditional_local_review_not_API_acceptance",
   "production_replacement": false,
   "c_coverage_credit": 0,
-  "observed_utc": "2026-12-02T22:58:34.585360+00:00",
-  "compiled_object_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
+  "observed_utc": "2026-12-02T23:09:56.960523+00:00",
+  "compiled_object_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
   "source_sha256": {
-    "engine.c": "2f08d423713bbf816ffcd9a340b6f2fda7e6cf2d83da65513a075d8e81e62ec2",
+    "engine.c": "296e7fbda5aa655dc18b467f9c4a477fb2eb88a8f21ffb7a896e47ae4fbc68e4",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
   "pointer_model": {
     "ptrmod": {
       "source_sha256": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
-      "object_sha256": "863f00c2dc53863ca2f6dcfe422dc7ab187c1596dce101065304622cb4a2e5fa",
+      "object_sha256": "036b0127d255631eab9ababcdea957376361ee18587276119012ac42ef3ca1f6",
       "log_sha256": "c61f2cc704304c9560e0c57ecda342b26edddd775cd72bd227d5bcbee1274139",
       "code_hex": "c3",
       "contract": "Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions."
     },
     "addrmod": {
       "source_sha256": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
-      "object_sha256": "88f29c3da8c2fef457bcba6d485a3c0dedffa2b661a2e652886ab0ddfa2850d8",
+      "object_sha256": "3f333ac749ea68475a18e0800ce4bc8e2455d2d8db60ddae1c2060439759ce05",
       "log_sha256": "bdd51609aec2db7a34e7719acc5716b10f5578b4b18b7f879c4b3e7c4c3164ec",
       "code_hex": "c3",
       "contract": "Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement."
@@ -99,5 +99,6 @@
   "remaining_gates": [
     "Inputs outside the conditional6-bit domain and native returning memory continuations require a faithful representation, not exclusion.",
     "Worklist graph mutation, broader caller/initialization/ES/DF and public return-use review remain open."
-  ]
+  ],
+  "profile_reaffirmation": "Only view/aspect expressions changed; both palette bodies, source body hashes, helper spans, conditional graph/range/cursor proofs remain unchanged."
 }
