@@ -2312,7 +2312,12 @@
       "eta_window_seconds": 7265.0,
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 238,
-      "evidence": "rtifile: complete 119-byte production CODE section per release, 11 OMF fixups, 8 LE sites, no authored instructions; 75 tests and both fixed executable identities pass."
+      "evidence": "rtifile: complete 119-byte production CODE section per release, 11 OMF fixups, 8 LE sites, no authored instructions; 75 tests and both fixed executable identities pass.",
+      "later_attribution_correction": {
+        "observed_utc": "2026-12-02T19:13:19+00:00",
+        "c_bytes_overcredited_per_release": 5,
+        "reason": "The initializer NULL-store continuation required explicit authored stores; published values are preserved as historical observations, not current qualified credit."
+      }
     },
     {
       "observed_utc": "2026-12-02T19:01:59+00:00",
@@ -2360,7 +2365,61 @@
       "eta_window_seconds": 6190.0,
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 522,
-      "evidence": "rtclock: complete 142-byte production CODE per release, all six raw OMF fixups, all three LE sites, no authored instructions; 75 tests and both fixed executable identities pass."
+      "evidence": "rtclock: complete 142-byte production CODE per release, all six raw OMF fixups, all three LE sites, no authored instructions; 75 tests and both fixed executable identities pass.",
+      "later_attribution_correction": {
+        "observed_utc": "2026-12-02T19:13:19+00:00",
+        "c_bytes_overcredited_per_release": 5,
+        "reason": "The initializer NULL-store continuation required explicit authored stores; published values are preserved as historical observations, not current qualified credit."
+      }
+    },
+    {
+      "observed_utc": "2026-12-02T19:13:19+00:00",
+      "kind": "semantic_and_attribution_correction",
+      "c_bytes_both_releases": 22373,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11188,
+          "opaque_code": 318903,
+          "authored_inline_assembly": 155,
+          "c_from_omf": 9005,
+          "source_owned_instruction_bytes": 328519,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.594413,
+          "assembly_percent_of_code_and_opaque": 49.014553,
+          "opaque_percent": 49.257362
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11185,
+          "opaque_code": 318903,
+          "authored_inline_assembly": 157,
+          "c_from_omf": 9032,
+          "source_owned_instruction_bytes": 317641,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.478729,
+          "assembly_percent_of_code_and_opaque": 48.143726,
+          "opaque_percent": 50.099129
+        }
+      },
+      "validation_input_snapshot_sha256": "e4bd449689af1be75e359e291ad04ee426bea01d974784fcc85a87fe03ef110c",
+      "previous_batch_seconds": 680.0,
+      "new_c_bytes_both_releases": -10,
+      "new_c_from_omf_both_releases": -10,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 10,
+      "opaque_code_bytes_replaced_both_releases": 0,
+      "latest_interval_whole_code_projection_active_days": null,
+      "latest_interval_projection_reason": "Semantic/attribution correction, not a positive C conversion: five bytes per release must remain explicit native stores.",
+      "rolling_whole_code_projection_active_days": 85.3,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-02T18:23:28+00:00",
+      "eta_window_seconds": 2991.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 512,
+      "evidence": "rtifile preserves the returning-fatal nullable-store path through five manually audited authored bytes; 114 C bytes per release remain. Both 119-byte placements, 11 fixups, 8 LE sites, 75 tests and both executable identities pass."
     }
   ],
   "first_batch_seconds": 475.0,

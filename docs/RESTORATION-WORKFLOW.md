@@ -51,6 +51,8 @@ For owned zero storage in a historical unit, add `"bss_sections": [{"section": 5
 
 The BSS base must be independently established by original segment bindings and/or original symbol bindings minus their pinned definition offsets. Every available proof must agree. The compiled `@segment:<name>` binding must equal that base, and every supplied owned-symbol binding must equal base plus its original/compiled offset. A native bound symbol cannot disappear from the compiled bindings. The complete extent must fit the original LE virtual object and lie wholly after its file-backed pages. Mapping zero bytes inside file-backed pages is deliberately unsupported. No storage or file bytes are added or overwritten, and BSS receives no instruction credit. This placement proof does not establish C-level array bounds, pointer arithmetic or type/ABI safety.
 
+Known error continuations belong to qualification. A failure handler that may return must not be declared noreturn or excluded merely to make later C accesses defined. Preserve any native operation that cannot yet be expressed with defined source semantics at an explicitly audited foreign boundary, and count its actual instructions as assembly.
+
 The port supports complete runtime sections and complete pinned historical CODE sections. Historical placement and instruction attribution are described in [the OMF restoration audit](OMF-C-RESTORATION.md). Arbitrary leaf splitting, startup overlays, switch-group binders and behavioral fixtures remain unsupported; do not infer those Fate features from whole-section support.
 
 ## Compiler evidence and caches

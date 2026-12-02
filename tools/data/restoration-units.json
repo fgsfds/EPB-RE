@@ -7192,7 +7192,31 @@
             0,
             119
           ]
-        ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/crtfile.h": "51473db55feeb75b66b19e09368d779d7bb98d5795f4307d3d99f717474e54c3",
+            "src/runtime/crtstrm.h": "5f9b6efa235bf849ac94248ef67189d561060125172e578d0b570f2d5484fe0e",
+            "src/runtime/rtifile.c": "9c3124749b96dec8511458e342964d07637d261e0ed91033d3f67622fc31eb70"
+          },
+          "declarations": {
+            "src/runtime/rtifile.c:link_stream": "32b7c5931b156c1487c720666281b24ee469e09878a8610cc1c66911428b9787",
+            "src/runtime/rtifile.c:link_next": "50296bfad110a0ca791038c94d1f3c4a927928a5cb7ad9beb3a918fa4b7df9b5"
+          },
+          "code_sha256": "d48a0870515a4352e4a6df2a61154549187b29cadbe4bf4324ce9a765d4f1e8b",
+          "ranges": [
+            {
+              "offset": 88,
+              "bytes": "894b04",
+              "declaration": "src/runtime/rtifile.c:link_stream"
+            },
+            {
+              "offset": 100,
+              "bytes": "8903",
+              "declaration": "src/runtime/rtifile.c:link_next"
+            }
+          ]
+        }
       },
       "update": {
         "omf": {
@@ -7268,7 +7292,31 @@
             0,
             119
           ]
-        ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/crtfile.h": "51473db55feeb75b66b19e09368d779d7bb98d5795f4307d3d99f717474e54c3",
+            "src/runtime/crtstrm.h": "5f9b6efa235bf849ac94248ef67189d561060125172e578d0b570f2d5484fe0e",
+            "src/runtime/rtifile.c": "9c3124749b96dec8511458e342964d07637d261e0ed91033d3f67622fc31eb70"
+          },
+          "declarations": {
+            "src/runtime/rtifile.c:link_stream": "32b7c5931b156c1487c720666281b24ee469e09878a8610cc1c66911428b9787",
+            "src/runtime/rtifile.c:link_next": "50296bfad110a0ca791038c94d1f3c4a927928a5cb7ad9beb3a918fa4b7df9b5"
+          },
+          "code_sha256": "d48a0870515a4352e4a6df2a61154549187b29cadbe4bf4324ce9a765d4f1e8b",
+          "ranges": [
+            {
+              "offset": 88,
+              "bytes": "894b04",
+              "declaration": "src/runtime/rtifile.c:link_stream"
+            },
+            {
+              "offset": 100,
+              "bytes": "8903",
+              "declaration": "src/runtime/rtifile.c:link_next"
+            }
+          ]
+        }
       }
     }
   },

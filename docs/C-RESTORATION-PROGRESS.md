@@ -1,5 +1,20 @@
 # C restoration progress
 
+## Initializer semantic and attribution correction (2026-12-02T19:13:19+00:00)
+
+The previous pure-C initializer acceptance incorrectly excluded a known returning-fatal NULL-store path. That qualification is withdrawn. The complete `rtifile` module now retains the two actual nullable stores as **five audited assembly bytes per release**, with **114 C bytes**. C passes pointer values to the foreign stores and never evaluates a link-member dereference after the returning failure handler. There is no false noreturn assertion, invented recovery, altered branch or narrower failure domain. The native fault/store continuation is preserved.
+
+Both full 119-byte placements, all eleven OMF fixups and eight LE sites per release still match. Full validation passes 75 tests and both original executable sizes/SHA-256 values including LE serialization; doctor confirms fresh inputs. The stores at 88..90 and 100..101 have complete source/header/declaration/CODE/range pins. Native EBX/ECX/EAX producers, both allocation paths and the returning-fatal path are explicitly audited. Compiler sessions were serialized, windowless and terminated; game smoke was skipped.
+
+| Release | Assembly including inline | Restored C | Assembly / source-owned instructions | Known assembly / all code | Opaque CODE / all code |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| retail-1.0 | 317,331 bytes | 11,188 bytes | 96.594413% | 49.014553% | 49.257362% |
+| update | 306,456 bytes | 11,185 bytes | 96.478729% | 48.143726% | 50.099129% |
+
+Credited C is corrected from 22,383 to **22,373 bytes** across both releases; authored inline rises to 155/157 bytes. Standalone assembly remains 317,176/306,299. Source-owned instructions remain 328,519/317,641 and opaque CODE 318,903 per release. Including opaque code, all unconverted instructions are 98.271915% / 98.242855% of all code. There are 113 compiler units, 112/113 active placements and 194/195 routine entries. Pure units fall to 98; audited mixed placements are 14/15. The reported earlier values remain in history with explicit correction references.
+
+This correction took 680 active seconds, including prior publication and CI observation. It claims **no new C conversion** and has no finite latest-interval C throughput. The three-interval window contains a corrected net 512 C bytes in 2991 active seconds, anchored at 2026-12-02T18:23:28+00:00, excluding 0 pause seconds. Its linear whole-goal estimate is **85.3 continuous active days** remaining (previously 173.1), with high uncertainty. The changed window and corrected credit are recorded explicitly; no negative-gain interval is presented as rewrite speed. Weekly usage was 33% at the start, within the <1% / >95% thresholds.
+
 ## Clock production conversion (2026-12-02T19:01:59+00:00)
 
 The complete 142-byte CRT clock module now comes from `src/runtime/rtclock.c` in production: **142 C instruction bytes per release, no authored assembly**. Its three entries remain 0/91/102. Raw CODE, external ordering and all six OMF fixups match; both complete bound payloads and three LE sites per release qualify. Full validation passes 75 tests, both original executable sizes/SHA-256 values and LE serialization; doctor confirms current identities. Compiler sessions were exclusive, windowless and terminated; gameplay smoke was skipped.
@@ -20,6 +35,8 @@ Three whole-module variants emit 128/142/139. The third makes the first 102 byte
 This accepted interval adds 284 C bytes in 1242 active seconds, including prior publication/CI observation, stopped GUS probes, the isolated clock question and full integration. The latest three intervals contain 522 C bytes in 6190 active seconds, anchored at 2026-12-02T17:18:49+00:00, excluding 0 pause seconds. The recorded linear estimate is **173.1 continuous active days** remaining (previously 445.8); the latest interval gives 63.9 days. The estimate remains highly uncertain and includes opaque CODE and failed research. Weekly usage was 32% at the start, within the <1% / >95% thresholds. CI for preceding commit `1eb110b` remains absent; no CI success is claimed.
 
 ## Stream initialization production conversion (2026-12-02T18:41:17+00:00)
+
+**Corrected 2026-12-02T19:13:19+00:00:** the pure-C qualification below is withdrawn for the known returning-fatal path; current credit is 114 C / 5 authored bytes per release. Historical measurements remain visible.
 
 The complete 119-byte CRT stream initializer now comes from `src/runtime/rtifile.c` in the production build: **119 C instruction bytes per release, no authored assembly**. The pinned object is `initfile-e9708d9ffebf.obj`; both complete payloads, all 11 OMF fixups and eight LE sites per release qualify. Full acceptance passes 75 tests and both original executable sizes/SHA-256 values; doctor confirms current identities. Compiler sessions were serialized, windowless and terminated; gameplay smoke was skipped.
 
