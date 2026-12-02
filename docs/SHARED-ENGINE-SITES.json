@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T22:19:17.407957+00:00",
+  "observed_utc": "2026-12-02T22:48:28.450344+00:00",
   "status": "partial_manual_site_review",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "production_authored_byte_credit": 0,
-  "reviewed_authored_bytes_unregistered": 353,
+  "reviewed_authored_bytes_unregistered": 426,
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
-  "compiled_object_sha256": "b183f854aa5aa62827aae157cd46c5f06ac8c12ef4f6be1f8b470a4adefeccc8",
+  "compiled_object_sha256": "de8239107bff69efcd4cb1ae8c2635aa2e9b53c64f333bf76f49b78aff3b95e0",
   "source_sha256": {
-    "engine.c": "ae9ad0005d377fa44e3702214fb68672286ee3b0033eafe20d88746549d05058",
+    "engine.c": "746f7c3b00ef25871173b52c1b4bf0d38bfe0c8c2e0ce50972bff546868b9cc2",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
   "declarations": {
@@ -23,7 +23,8 @@
     "pragmas.h:386:dmulscale14": "7ebdd86229c5b6fdc6803b282ee3697d5a76a93877a256d3ce55a432e2925fd6",
     "engine.c:351:msqrtasm": "9492bdbd5729131ce375c8957e8b2029b27061691078a98b42d12c82286338f0",
     "pragmas.h:1689:ksgn": "57b5502934fde91c93ff81cc0f9da9bfbb041123ac496476bb71f46566788d68",
-    "pragmas.h:1682:klabs": "5ed1d04032ed2f0c939213f754a8e57d26ccb79a6a35fbf14603ca23a1720276"
+    "pragmas.h:1682:klabs": "5ed1d04032ed2f0c939213f754a8e57d26ccb79a6a35fbf14603ca23a1720276",
+    "pragmas.h:1428:clearbufbyte": "76ecbbe22ce32070a8c1568b1faa4337b2dddbdd0305eafae086f5b52d67b4c6"
   },
   "functions": [
     {
@@ -167,6 +168,40 @@
       "arithmetic_status": "normalized_wrapped_word_operations",
       "shared_epilogue_offset": 58538,
       "frame": "76 bytes below entry ESP: saved ESI/EDI/EBP,52 locals and three saved register arguments. ADD ESP,64/pop-three/RET16 restores every path. Two getzsofslope calls use valid local long output slots and balance their own fifth-argument stack word."
+    },
+    {
+      "name": "krand",
+      "offset": 80785,
+      "bytes": 20,
+      "code_sha256": "83f3c4b0c44e081d7188e6efb9827784aafc9c3a1bad4bdaac22369f3ffbf29d",
+      "source_body_sha256": "af555e81b24032556fb50dd5170c5cf4ca8817ef1a3c9980b2c2c0069fe33a3a",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations",
+      "frame": "No frame, leaf RET."
+    },
+    {
+      "name": "getpalookup",
+      "offset": 116154,
+      "bytes": 46,
+      "code_sha256": "3b7d0e1e645fea8d90fc53f68acdd0a513b5988b1fd2316ee2e666b3023f3660",
+      "source_body_sha256": "034ce9121369e83c9b1e6afa77dcc33223b0a01f389323e74c8e0713b9c41d5b",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations",
+      "frame": "PUSH EBX/ECX8; both local returns POP ECX/EBX; no stack arguments."
+    },
+    {
+      "name": "preparemirror",
+      "offset": 107010,
+      "bytes": 529,
+      "code_sha256": "358434802fa68684bcaa4f98f84416070f954a221f96bf1cf9c8b5c0b1f45447",
+      "source_body_sha256": "9aec782aa9b20b888181d37312036f40935c5be72fbe7a4dd35519117e02177f",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations",
+      "shared_epilogue_offset": 71471,
+      "frame": "36 bytes below entry ESP: ESI/EDI/EBP12, locals16, saved EAX/EDX8. ADD ESP24 then shared POP EBP/EDI/ESI/RET24 consumes six stack arguments. All local exits use this tail; no invented C return value."
     }
   ],
   "spans": [
@@ -1556,6 +1591,264 @@
       ],
       "internal_branches": [],
       "relocations": []
+    },
+    {
+      "function": "preparemirror",
+      "offset": 107139,
+      "bytes": "f7eaf7f9",
+      "length": 4,
+      "declaration": "pragmas.h:14:scale",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7824,
+        "column": 57
+      },
+      "native_line_candidates": [
+        107161
+      ],
+      "instructions": [
+        {
+          "offset": 107139,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 107141,
+          "mnemonic": "idiv",
+          "operands": "ecx"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "preparemirror",
+      "offset": 107183,
+      "bytes": "f7eaf7f9",
+      "length": 4,
+      "declaration": "pragmas.h:14:scale",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7825,
+        "column": 57
+      },
+      "native_line_candidates": [
+        107200
+      ],
+      "instructions": [
+        {
+          "offset": 107183,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 107185,
+          "mnemonic": "idiv",
+          "operands": "ecx"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "preparemirror",
+      "offset": 107323,
+      "bytes": "f7eaf7f9",
+      "length": 4,
+      "declaration": "pragmas.h:14:scale",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7832,
+        "column": 37
+      },
+      "native_line_candidates": [
+        107335
+      ],
+      "instructions": [
+        {
+          "offset": 107323,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 107325,
+          "mnemonic": "idiv",
+          "operands": "ecx"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "preparemirror",
+      "offset": 107470,
+      "bytes": "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa",
+      "length": 61,
+      "declaration": "pragmas.h:1428:clearbufbyte",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7836,
+        "column": 3
+      },
+      "native_line_candidates": [],
+      "instructions": [
+        {
+          "offset": 107470,
+          "mnemonic": "cmp",
+          "operands": "ecx, 4"
+        },
+        {
+          "offset": 107473,
+          "mnemonic": "jae",
+          "operands": "0x1a3e0"
+        },
+        {
+          "offset": 107475,
+          "mnemonic": "test",
+          "operands": "cl, 1"
+        },
+        {
+          "offset": 107478,
+          "mnemonic": "je",
+          "operands": "0x1a3d9"
+        },
+        {
+          "offset": 107480,
+          "mnemonic": "stosb",
+          "operands": "byte ptr es:[edi], al"
+        },
+        {
+          "offset": 107481,
+          "mnemonic": "shr",
+          "operands": "ecx, 1"
+        },
+        {
+          "offset": 107483,
+          "mnemonic": "rep stosw",
+          "operands": "word ptr es:[edi], ax"
+        },
+        {
+          "offset": 107486,
+          "mnemonic": "jmp",
+          "operands": "0x1a40b"
+        },
+        {
+          "offset": 107488,
+          "mnemonic": "test",
+          "operands": "edi, 1"
+        },
+        {
+          "offset": 107494,
+          "mnemonic": "je",
+          "operands": "0x1a3ea"
+        },
+        {
+          "offset": 107496,
+          "mnemonic": "stosb",
+          "operands": "byte ptr es:[edi], al"
+        },
+        {
+          "offset": 107497,
+          "mnemonic": "dec",
+          "operands": "ecx"
+        },
+        {
+          "offset": 107498,
+          "mnemonic": "test",
+          "operands": "edi, 2"
+        },
+        {
+          "offset": 107504,
+          "mnemonic": "je",
+          "operands": "0x1a3f7"
+        },
+        {
+          "offset": 107506,
+          "mnemonic": "stosw",
+          "operands": "word ptr es:[edi], ax"
+        },
+        {
+          "offset": 107508,
+          "mnemonic": "sub",
+          "operands": "ecx, 2"
+        },
+        {
+          "offset": 107511,
+          "mnemonic": "mov",
+          "operands": "ebx, ecx"
+        },
+        {
+          "offset": 107513,
+          "mnemonic": "shr",
+          "operands": "ecx, 2"
+        },
+        {
+          "offset": 107516,
+          "mnemonic": "rep stosd",
+          "operands": "dword ptr es:[edi], eax"
+        },
+        {
+          "offset": 107518,
+          "mnemonic": "test",
+          "operands": "bl, 2"
+        },
+        {
+          "offset": 107521,
+          "mnemonic": "je",
+          "operands": "0x1a405"
+        },
+        {
+          "offset": 107523,
+          "mnemonic": "stosw",
+          "operands": "word ptr es:[edi], ax"
+        },
+        {
+          "offset": 107525,
+          "mnemonic": "test",
+          "operands": "bl, 1"
+        },
+        {
+          "offset": 107528,
+          "mnemonic": "je",
+          "operands": "0x1a40b"
+        },
+        {
+          "offset": 107530,
+          "mnemonic": "stosb",
+          "operands": "byte ptr es:[edi], al"
+        }
+      ],
+      "internal_branches": [
+        {
+          "from_offset": 107473,
+          "to_offset": 107488
+        },
+        {
+          "from_offset": 107478,
+          "to_offset": 107481
+        },
+        {
+          "from_offset": 107486,
+          "to_offset": 107531
+        },
+        {
+          "from_offset": 107494,
+          "to_offset": 107498
+        },
+        {
+          "from_offset": 107504,
+          "to_offset": 107511
+        },
+        {
+          "from_offset": 107521,
+          "to_offset": 107525
+        },
+        {
+          "from_offset": 107528,
+          "to_offset": 107531
+        }
+      ],
+      "relocations": []
     }
   ],
   "shared_epilogue": {
@@ -1576,7 +1869,8 @@
     "scale": {
       "inputs": "EAX is sign-extended heinum, EDX the initialized determinant result, ECX the nonzero shifted square-root result.",
       "operation": "Signed IMUL followed by IDIV; normal-path EAX quotient/EDX remainder are initialized. Original nonzero-divisor and representable-quotient domain is retained; geometry/caller proof of the quotient bound remains open.",
-      "machine_fault_contract": "No C division is evaluated. The native IMUL/IDIV boundary preserves hardware division faults. Raytrace filters zero bot but does not clamp quotient overflow. A mathematical quotient bound would be required before replacing this boundary with ordinary C; it is not assumed here."
+      "machine_fault_contract": "No C division is evaluated. The native IMUL/IDIV boundary preserves hardware division faults. Raytrace filters zero bot but does not clamp quotient overflow. A mathematical quotient bound would be required before replacing this boundary with ordinary C; it is not assumed here.",
+      "mirror_inputs": "First two sites: EAX=dx/dy, EDX=wrapped doubled projection, ECX=nonzero wrapped squared length j. Third: EAX=wrapped(dahoriz-100), EDX=wrapped(windowx2-windowx1), ECX320. Full signed32 products fit signed64, but signed quotient overflow is not excluded; native IDIV fault remains."
     },
     "divscale24": {
       "operation": "EDX:EAX is the exact signed64 numerator topt*2^24, formed by MOV/SAR8/SHL24; IDIV EBX truncates toward zero. EAX/EDX modified; EBX/ECX/ESI/EDI/EBP/ESP preserved.",
@@ -1606,20 +1900,24 @@
     "klabs": {
       "inputs": "Initialized signed32 EAX.",
       "operation": "TEST/JNS/NEG returns the native low word. INT_MIN remains INT_MIN (negative), not a mathematical nonnegative magnitude. EAX/flags change; other GP and ESP are unchanged. Every six-byte branch targets its exact span end."
+    },
+    "clearbufbyte": {
+      "inputs": "EDI=initialized wrapped screen address, ECX=unsigned byte-count word, EAX=0xffffffff.",
+      "operation": "All61 bytes retained, including both length/alignment paths and 7 branches to internal boundaries/span end. STOS consumes ES:EDI and original DF; EDI/ECX and the long-path EBX remainder change, EAX/EDX/ESI/EBP/ESP stay unchanged. No stack or fixups in this span. Rendering ES/DF and storage validity remain open; negative C count words are not capped or silently reinterpreted as a smaller request."
     }
   },
   "limitations": [
-    "Thirty-one authored spans in nine functions total353 bytes; two additional clipping bodies have zero authored sites. Other bodies/sites and returning native memory-overflow representation remain unreviewed.",
+    "Thirty-five authored spans in ten functions total426 bytes; four additional bodies have zero authored sites. Other bodies/sites and returning native memory-overflow representation remain unreviewed.",
     "This is not the production inline_assembly schema and cannot grant C or authored-byte attribution.",
     "Complete original sections, globals, BSS and both linked placements are separately qualified.",
     "Native line candidates include surrounding C setup and are not used as authored boundaries."
   ],
   "profile_reaffirmation": {
     "previous_source_sha256": {
-      "engine.c": "38901da663b605c707ef03fa116f473c67e3a06c3871c4ca81e6512f121a4d11",
+      "engine.c": "ae9ad0005d377fa44e3702214fb68672286ee3b0033eafe20d88746549d05058",
       "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
     },
-    "reason": "Nine new visibility rows leave all ten prior reviewed bodies,27 spans/325 bytes and shared tails unchanged. Four new fixed-point spans add28 authored bytes. No production credit."
+    "reason": "Fourteen new rows in krand/getpalookup/preparemirror leave all eleven prior bodies,31 spans/353 bytes and shared tails unchanged. Three scale spans and clearbufbyte add73 authored bytes; no production credit."
   },
   "shared_epilogues": [
     {
@@ -1670,6 +1968,13 @@
       "functions": [
         "cansee"
       ]
+    },
+    {
+      "offset": 71471,
+      "bytes": "5d5f5ec21800",
+      "functions": [
+        "preparemirror"
+      ]
     }
   ],
   "function_arithmetic_contracts": {
@@ -1681,12 +1986,15 @@
     "initksqrt": "i iterates0..4095 then exits at4096; j is1,4,16,64,256,1024,4096 and k0..6. All signed shifts/additions remain nonnegative and below signed32 limits. The4096 msqrt inputs are exhaustively checked against independent exact isqrt; result<=32765 makes signed doubling<=65530. Root stores cover4096 unsigned-short entries; low shift stores cover0..4095 and high stores4096..4351, with nonnegative count fields. loadtables initialization precedes file I/O and does not depend on file success; other caller/return-use integration remains open.",
     "keepaway": "All coordinate differences, wrapped -dy, side products and pointed-to additions normalized. first is0/1 and XOR1 stays0/1; ksgn increments are-1/0/+1. Two writable long pointers may alias; no restrict qualifier or cap is added. Degenerate geometry may loop indefinitely, as before. w must index clipit[512]; producer/map proof and return-value-use integration remain open.",
     "raytrace": "clipnum is signed16, so initial clipnum-1 fits signed32, including negative values; valid positive lists need clipnum<=512. cnt walks256..-1, returning before a257th pair of scale calls. Positive topu is decremented at most256 times and remains >=-255, so its original decrement is defined. bot==0 is filtered; IDIV quotient overflow remains the original machine fault. Wrapped abs arguments and both Manhattan sums are reinterpreted signed before comparison, preserving INT_MIN behavior. Two writable long outputs may alias; fallback stores x3 then y3 and successful stores retain order. addclipline has no local capacity guard; the producer bound remains an explicit integration gate. If clipnum<=0, it returns -1 without accessing clipit or either output pointer; no non-null precondition is added to that path.",
-    "cansee": "Nine rows normalize all ray/wall coordinate differences, three determinants and three interpolated sums. Signed bot>0 and0<=t<bot tests bound divscale24 to0..2^24-1; signed32 products in mulscale24 fit signed64 before bit extraction. Coincident x/y returns sect1==sect2 before any sector/worklist access, including otherwise invalid sector numbers; no new sector-index precondition is added there. On traversal paths, valid sector/wall links and writable local slope outputs are separate memory requirements. Deduplication bounds worklist length by reachable sectors, not by512: a native513-sector witness returns1 after overwriting colnext[0] low16. Complete registration requires a faithful raw-memory access representation ; a new cap/widened array cannot silently replace this continuation."
+    "cansee": "Nine rows normalize all ray/wall coordinate differences, three determinants and three interpolated sums. Signed bot>0 and0<=t<bot tests bound divscale24 to0..2^24-1; signed32 products in mulscale24 fit signed64 before bit extraction. Coincident x/y returns sect1==sect2 before any sector/worklist access, including otherwise invalid sector numbers; no new sector-index precondition is added there. On traversal paths, valid sector/wall links and writable local slope outputs are separate memory requirements. Deduplication bounds worklist length by reachable sectors, not by512: a native513-sector witness returns1 after overwriting colnext[0] low16. Complete registration requires a faithful raw-memory access representation ; a new cap/widened array cannot silently replace this continuation.",
+    "krand": "Unsigned32 multiplication by27584621 and increment model all2^32 input seed words; signed32 cast stores the same representation. The logical16-bit shift returns0..65535. Five decoded native instructions, no authored helper, two randomseed fixups, no frame; EAX result, other GP and ESP preserved. Global seed object is owned; no game-seed selection restriction. Full engine remains unregistered.",
+    "getpalookup": "Signed SAR8 follows the pinned native implementation. Sum wraps unsigned32 and is interpreted signed32 before max0/min(numpalookups-1); both repeated macro evaluations are pure under the original single-threaded/no-signal contract. Short count minus1 always fits signed32, including nonpositive counts: original possibly negative return is retained. No table access or authored helper. Eight-byte EBX/ECX save frame restored on both RET paths; EAX result. No new initialization or positive-count precondition.",
+    "preparemirror": "All coordinate/projection/angle/horizon/address/count arithmetic normalized modulo32, retaining signed comparisons and SAR. j==0 returns before outputs; nonzero negative j and possible scale IDIV overflow still reach native helpers. Stores remain tposx,tposy,tang then mirror globals; long output aliases retain their order. Three scale spans and one61-byte clearbufbyte span remain authored. Valid wall/point2/sector/output objects, ES/DF rendering context, ylookup/screen extent, public return/caller use and broader initialization remain open integration gates. No worklist capacity assumption or new bounds guard."
   },
-  "reviewed_zero_authored_function_bodies": 2,
+  "reviewed_zero_authored_function_bodies": 4,
   "lookup_review": {
     "ledger": "SHARED-ENGINE-LOOKUPS.json",
-    "sha256": "03e2df4d77d435d201b87aab1bcd83c2fc42d40ac947f8a6c06e0b8026f5ad1f",
+    "sha256": "91384784a053a4ff191eb06ce4182b78458285d500f823108afdde9792e226b3",
     "reviewer": "tools/review_engine_lookups.py",
     "scope": "Pinned local initializer and lookup bounds only"
   },

@@ -1,5 +1,17 @@
 # C restoration progress
 
+## Shared-engine random, palette and mirror review (2026-12-02T22:51:12+00:00)
+
+The shared engine research profile now contains **110 scoped arithmetic rows across 18 functions**, adding 14 rows in krand, getpalookup and preparemirror. Seed multiplication/increment wraps modulo32 for every input word. Palette shade addition preserves native signed SAR and the original clamp for nonpositive palette counts. Twelve mirror rows normalize coordinate/projection/angle/horizon/address/count operations without narrowing the native division or memory domain. The complete profile matches all five sections, 473 definitions, 480 externals, 6367 fixups, owned storage and both linked placements. Evidence is retained under work/shared-engine/compile-20261202T224608347010Z.
+
+Three scale spans and the 61-byte clearbufbyte body add 73 manually identified authored bytes. The [site ledger](SHARED-ENGINE-SITES.json) now covers **35 spans /426 bytes in ten functions**, plus four zero-authored bodies. Prior bodies, sites and shared tails remain unchanged; the mirror frame and shared POP3/RET24 epilogue are checked. Original IDIV faults, output/global store ordering, ES/DF-dependent clearing and uncapped counts remain intact. Caller/return, map/index, screen storage/context and whole-engine integration remain open gates.
+
+Two pure-C worklist representation probes are stopped: memcpy expands to general string copies; unsigned-byte composition emits separate byte loads/stores. Neither reproduces native word operands. Integer-to-pointer bit identity alone does not establish bounds or effective-type validity for returning overflow into colnext. The native 513-sector witness remains authoritative; no cap or enlarged array is accepted.
+
+Full validation passes **84 tests**, both production executable sizes/hashes and LE records; doctor verifies fresh identities. DOSBox compiler sessions ran windowlessly and terminated; gameplay smoke was skipped. This is research progress with **zero new production C credit**. Restored C remains 22,797 bytes across both releases. Assembly including inline remains **96.532952% retail /96.415271% update** of source-owned instructions. Opaque CODE remains 49.212415% /50.053413% of all code; total code still unconverted including opaque is 98.239170% /98.209550%.
+
+This interval took 1473 active seconds. The zero-gain recent window expands through the last conversion: **154 C bytes in 7734 seconds across 7 intervals**, anchored at 2026-12-02T20:42:18+00:00, excluding zero pause seconds. Whole-goal linear extrapolation is **733.1 continuous active days** remaining (previously 593.4); this interval has no finite estimate. This uncertain slope includes research, verification and publication overhead. Weekly usage was 46% at the start, within the <1% / >95% thresholds.
+
 ## Shared-engine visibility and returning-overflow review (2026-12-02T22:26:39+00:00)
 
 The exact research profile now has **96 scoped arithmetic rewrites across fifteen functions**, adding nine rows in `cansee`. All ray/wall differences, determinants and interpolated sums use unsigned low-word operations before the pinned signed32 interpretation. The first complete build matches all five sections, all 473 definitions, 480 externals, 6,367 fixups, owned DATA/BSS and both full linked placements. Current compiler/source/log/preprocessor evidence is retained under `work/shared-engine/compile-20261202T220600267593Z`.

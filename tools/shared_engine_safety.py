@@ -801,7 +801,121 @@ VISIBILITY_REWRITES = [
         "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
     }
 ]
-REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES) + tuple(RAY_REWRITES) + tuple(VISIBILITY_REWRITES)
+MISC_REWRITES = [
+    {
+        "id": "mirror-angle-word",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "*tang = (((getangle(dx,dy)<<1)-daang)&2047);",
+        "after": "*tang = (((unsigned long)getangle(dx,dy)<<1)-(unsigned long)(long)daang)&2047UL;",
+        "contract": "Shift and angle subtraction use modulo unsigned32, followed by mask2047. The result0..2047 is representable in short without narrowing dependence. No assumption about the called getangle result is required for these operations; its own memory/table semantics remain separate."
+    },
+    {
+        "id": "krand-modular-step",
+        "file": "engine.c",
+        "function": "krand",
+        "before": "randomseed = (randomseed*27584621)+1;",
+        "after": "randomseed = (long)((unsigned long)randomseed*27584621UL+1UL);",
+        "contract": "The initialized signed32 seed is interpreted as its unsigned32 representation before multiply/add. Both operations wrap modulo 2^32, followed by the pinned signed32 cast. The existing unsigned right shift returns bits16..31. All 2^32 initial seed words are supported; no signed overflow or new seed restriction."
+    },
+    {
+        "id": "palette-shade-sum",
+        "file": "engine.c",
+        "function": "getpalookup",
+        "before": "dashade+(davis>>8)",
+        "after": "(long)((unsigned long)dashade+(unsigned long)(davis>>8))",
+        "contract": "Pinned signed right shift retains native SAR8. Add the sign-extended shifted word and dashade modulo 2^32, then interpret signed32 before the original signed min/max comparisons. numpalookups is short, so subtracting one is representable even for -32768. No palette-count or shade clamp is added."
+    },
+    {
+        "id": "mirror-x-delta",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "dx = wall[wall[dawall].point2].x-x;",
+        "after": "dx = (long)((unsigned long)wall[wall[dawall].point2].x-(unsigned long)x);",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-y-delta",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "dy = wall[wall[dawall].point2].y-y;",
+        "after": "dy = (long)((unsigned long)wall[wall[dawall].point2].y-(unsigned long)y);",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-length-square",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "j = dx*dx + dy*dy;",
+        "after": "j = (long)((unsigned long)dx*(unsigned long)dx + (unsigned long)dy*(unsigned long)dy);",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-projection",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "i = (((dax-x)*dx + (day-y)*dy)<<1);",
+        "after": "i = (long)((((unsigned long)dax-(unsigned long)x)*(unsigned long)dx + ((unsigned long)day-(unsigned long)y)*(unsigned long)dy)<<1);",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-x-result",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "*tposx = (x<<1) + scale(dx,i,j) - dax;",
+        "after": "*tposx = (long)(((unsigned long)x<<1) + (unsigned long)scale(dx,i,j) - (unsigned long)dax);",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-y-result",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "*tposy = (y<<1) + scale(dy,i,j) - day;",
+        "after": "*tposy = (long)(((unsigned long)y<<1) + (unsigned long)scale(dy,i,j) - (unsigned long)day);",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-horizon",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "mirthoriz = scale(dahoriz-100,windowx2-windowx1,320)+((windowy1+windowy2)>>1);",
+        "after": "mirthoriz = (long)((unsigned long)scale((long)((unsigned long)dahoriz-100UL),(long)((unsigned long)windowx2-(unsigned long)windowx1),320)+(unsigned long)((long)((unsigned long)windowy1+(unsigned long)windowy2)>>1));",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-height-test",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "if ((daz<<1) > sector[dasector].ceilingz+sector[dasector].floorz)",
+        "after": "if ((long)((unsigned long)daz<<1) > (long)((unsigned long)sector[dasector].ceilingz+(unsigned long)sector[dasector].floorz))",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-horizon-step",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "mirthoriz--; else mirthoriz++;",
+        "after": "mirthoriz = (long)((unsigned long)mirthoriz-1UL); else mirthoriz = (long)((unsigned long)mirthoriz+1UL);",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-clear-span",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "windowx2-windowx1+1,0xffffffff",
+        "after": "(long)((unsigned long)windowx2-(unsigned long)windowx1+1UL),0xffffffff",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    },
+    {
+        "id": "mirror-clear-address",
+        "file": "engine.c",
+        "function": "preparemirror",
+        "before": "frameplace+ylookup[mirthoriz]+windowx1",
+        "after": "(long)((unsigned long)frameplace+(unsigned long)ylookup[mirthoriz]+(unsigned long)windowx1)",
+        "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+    }
+]
+REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES) + tuple(RAY_REWRITES) + tuple(VISIBILITY_REWRITES) + tuple(MISC_REWRITES)
 
 WORD_MODEL_SOURCE = b"""/* Research-only pinned DOS representation check; never inserted in ENGINE.C. */
 typedef char WordModelCheck[(sizeof(long)==4 && sizeof(unsigned long)==4 && sizeof(int)==4 && sizeof(short)==2 && ~0L==-1L && (long)0xffffffffUL==-1L && (long)0x80000000UL==(-2147483647L-1L))?1:-1];
