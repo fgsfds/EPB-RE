@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T21:01:12.023759+00:00",
+  "observed_utc": "2026-12-02T21:15:40.085624+00:00",
   "status": "partial_manual_site_review",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "production_authored_byte_credit": 0,
   "reviewed_authored_bytes_unregistered": 230,
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
-  "compiled_object_sha256": "b3474deb21bac5708f4dbfc26e436f09bd1b19f50bafd602908cefb2644605ea",
+  "compiled_object_sha256": "7b57251e1b674795e1e6fef8c3d96ffa298e14cab3513388ab001a70ef9a5283",
   "source_sha256": {
-    "engine.c": "4bc3040eeb4fb552d41e124a6e14da3662d32c77daee6fa80fa615fc5b974aae",
+    "engine.c": "312d3a904372fc104f022dea5e65f137d19ddd801004d6ed405264c44633ba45",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
   "declarations": {
@@ -80,6 +80,40 @@
       "arithmetic_status": "normalized_wrapped_word_operations",
       "shared_epilogue_offset": 33782,
       "frame": "24 bytes below entry ESP: saved ESI/EDI/EBP, four-byte local and two saved pivots. Shared ADD ESP,12/pop-three/RET12 balances frame and three stack arguments."
+    },
+    {
+      "name": "clipinsidebox",
+      "offset": 33331,
+      "bytes": 235,
+      "code_sha256": "ce81e84d4453f9d5f6b0a7671f2822742a70322c846241dfb10f472f91e47f2b",
+      "source_body_sha256": "800d1cb69dcc895af95ebe7ec0036937dbff9ee997f54de755ab69f124dd2140",
+      "authored_site_inventory": "manually_reviewed_zero_authored_sites",
+      "authored_site_count": 0,
+      "authored_bytes": 0,
+      "semantic_acceptance": false,
+      "local_body_review": "arithmetic complete; wall-index caller/integration proof remains open",
+      "frame": "24 bytes: push ESI/EDI/EBP plus12 locals; local ADD ESP,12/pop-three/RET balances every path.",
+      "decoded_instruction_count": 98,
+      "decoded_bytes": 235,
+      "native_fixup_count": 2,
+      "review_scope": "Exact function body only; not a production section acceptance or C-byte credit."
+    },
+    {
+      "name": "clipinsideboxline",
+      "offset": 33566,
+      "bytes": 225,
+      "code_sha256": "0061274d37723e8ce92d7fcf4436fd5f2d5914310ab10d1078c926a96ea16123",
+      "source_body_sha256": "3624865de6b54f6ed93729ec086b5bb7e24068ecd893a04262ff1ff98e15908a",
+      "authored_site_inventory": "manually_reviewed_zero_authored_sites",
+      "authored_site_count": 0,
+      "authored_bytes": 0,
+      "semantic_acceptance": false,
+      "local_body_review": "all32-bit input words; no external memory or helper boundaries",
+      "frame": "24 bytes: push ESI/EDI/EBP,8 locals and saved x. Shared tail at0x83f6 adds12,pops three and RET12 consumes the three caller stack arguments; rotatepoint also uses this identical tail.",
+      "decoded_instruction_count": 93,
+      "decoded_bytes": 225,
+      "native_fixup_count": 0,
+      "review_scope": "Exact function body only; not a production section acceptance or C-byte credit."
     }
   ],
   "spans": [
@@ -920,18 +954,18 @@
     }
   },
   "limitations": [
-    "Sixteen manually inspected spans in five functions total230 bytes; all other engine sites remain unreviewed.",
+    "Sixteen authored spans in five functions total230 bytes; two further complete clipping bodies have zero authored sites. Other engine bodies/sites remain unreviewed.",
     "This is not the production inline_assembly schema and cannot grant C or authored-byte attribution.",
     "Complete original sections, globals, BSS and both linked placements are separately qualified.",
     "Native line candidates include surrounding C setup and are not used as authored boundaries."
   ],
   "profile_reaffirmation": {
-    "observed_utc": "2026-12-02T21:01:12.023759+00:00",
+    "observed_utc": "2026-12-02T21:15:40.085624+00:00",
     "previous_source_sha256": {
-      "engine.c": "a6129b40ab26e6415467e022c6a3fbfbbdbecd4435b75f56b1bc619a1bbed827",
+      "engine.c": "4bc3040eeb4fb552d41e124a6e14da3662d32c77daee6fa80fa615fc5b974aae",
       "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
     },
-    "reason": "The23 new arithmetic rows touch only lintersect/rintersect/rotatepoint. Prior slope function source bodies, declaration hashes, whole CODE and all six old authored spans were explicitly rechecked unchanged. Ten new helper spans add92 bytes; semantic acceptance remains false."
+    "reason": "Eighteen new rows touch only the two clipping bodies. All five prior reviewed function source bodies, declarations,16 spans/230 bytes, shared tails and complete CODE were explicitly rechecked unchanged. Two additional complete bodies have zero authored sites. No production credit."
   },
   "shared_epilogues": [
     {
@@ -959,6 +993,9 @@
   "function_arithmetic_contracts": {
     "lintersect": "All coordinate differences, three determinants and three result additions are normalized. Branches remain signed after pinned word reinterpretation. Zero denominator returns0 before helper; accepted fixed quotient is bounded. intx/inty/intz each require a writable four-byte long on the success path; they may alias each other, and ordered stores retain final-write behavior. Full caller/integration and API-return declaration review remains open.",
     "rintersect": "All coordinate differences/determinants/result additions normalized. Signed filtering preserved; zero bot returns0 and an overflowing IDIV still faults. Three output pointers require writable four-byte storage on successful return and may alias. Caller/integration/API-return review remains open.",
-    "rotatepoint": "Short angle promotions with additions2048/2560 fit signed32; mask2047 bounds both indices within sintable[2048]. Signed16 coefficient promotion is defined. Wrapped x/y differences, NEG and two result sums normalized. x2/y2 may alias; no restrict introduced. Table initialization, caller output-storage and ignored/void return ABI remain integration review requirements."
-  }
+    "rotatepoint": "Short angle promotions with additions2048/2560 fit signed32; mask2047 bounds both indices within sintable[2048]. Signed16 coefficient promotion is defined. Wrapped x/y differences, NEG and two result sums normalized. x2/y2 may alias; no restrict introduced. Table initialization, caller output-storage and ignored/void return ABI remain integration review requirements.",
+    "clipinsideboxline": "Every input is a defined signed32 word. All translation differences/sums, edge differences, distance doubling, front-test and branch products are unsigned32 modulo operations before target signed32 interpretation. Each product is separately converted before signed comparison. Every branch returns0,1 or2; final boolean<<1 is defined. No division, external pointer/array access, calls or authored declarations occur. All native memory operands are frame/argument ESP-relative, frame/restoration and RET12 match. This closes local arithmetic/ABI/memory-body review for arbitrary input words under the pinned model, without full-engine production acceptance.",
+    "clipinsidebox": "Same complete modulo-word arithmetic and signed comparisons as the line routine. The packed32-byte wall record has x0,y4,point2 8; MAXWALLS8192 and the original wall array extent262144 belong to the independently owned BSS. Both wallnum and loaded point2 must index0..8191 for these C object accesses. The routine reads wall data and writes only its own frame. No new wall/distance guard, narrowing or recovery was added. Caller/map invariants remain an open integration gate."
+  },
+  "reviewed_zero_authored_function_bodies": 2
 }

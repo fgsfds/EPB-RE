@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T21:03:19.668983+00:00",
+  "observed_utc": "2026-12-02T21:15:40.085624+00:00",
   "status": "qualified_research_intrinsic_substitution",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "authored_bytes_replaced_by_compiler_per_release": 30,
   "site_count": 15,
-  "compiled_object_sha256": "b3474deb21bac5708f4dbfc26e436f09bd1b19f50bafd602908cefb2644605ea",
+  "compiled_object_sha256": "7b57251e1b674795e1e6fef8c3d96ffa298e14cab3513388ab001a70ef9a5283",
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
   "source_sha256": {
-    "engine.c": "4bc3040eeb4fb552d41e124a6e14da3662d32c77daee6fa80fa615fc5b974aae",
+    "engine.c": "312d3a904372fc104f022dea5e65f137d19ddd801004d6ed405264c44633ba45",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
-  "transformed_preprocessor_sha256": "76ecdf9a4245dc0f8932d277c6966961628329c24b32cdf7d7869a81ac8a606a",
-  "input_manifest_sha256": "2d5e941f2cec2c4e4918af433223e037f1344f8bc7c0541ccbd469533db0792c",
+  "transformed_preprocessor_sha256": "4da5d6cb6d3e243670c71cf17ceb47ed6704dc6210c91f26b9f397e0d13b75a6",
+  "input_manifest_sha256": "6a5555a743632cdd45d9cd677758c0edf698c7bc9d296a2c27bfb9755e314935",
   "functions": [
     {
       "name": "nextpage",
@@ -852,9 +852,9 @@
   ],
   "profile_reaffirmation": {
     "previous_source_sha256": {
-      "engine.c": "a6129b40ab26e6415467e022c6a3fbfbbdbecd4435b75f56b1bc619a1bbed827",
+      "engine.c": "4bc3040eeb4fb552d41e124a6e14da3662d32c77daee6fa80fa615fc5b974aae",
       "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
     },
-    "reason": "The23 intersection/rotation arithmetic rows change no source body containing the15 reviewed word-output calls. Every such body was checked unchanged, pragmas.h is unchanged, and complete CODE/fixups/placements remain exact. No production credit."
+    "reason": "The18 clipping arithmetic rows change none of the seven source bodies containing15 reviewed compiler word-output calls. Bodies/header, complete CODE and bindings rechecked unchanged;no production credit."
   }
 }

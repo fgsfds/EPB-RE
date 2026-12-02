@@ -443,7 +443,153 @@ INTERSECTION_REWRITES = [
         "contract": "Coordinates, determinants, negation and final result additions use unsigned32 low-word operations before an explicit pinned signed32 interpretation. Existing signed comparisons remain signed. Assembly scale helpers and pointer bounds require their own review; no IDIV fault path or output alias behavior is removed."
     }
 ]
-REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES)
+CLIPPING_REWRITES = [
+    {
+        "id": "clipinsidebox-distance",
+        "file": "engine.c",
+        "function": "clipinsidebox",
+        "before": "r = (walldist<<1);",
+        "after": "r = (long)((unsigned long)walldist<<1);",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsidebox-translated-1",
+        "file": "engine.c",
+        "function": "clipinsidebox",
+        "before": "x1 = wal->x+walldist-x; y1 = wal->y+walldist-y;",
+        "after": "x1 = (long)((unsigned long)wal->x+(unsigned long)walldist-(unsigned long)x); y1 = (long)((unsigned long)wal->y+(unsigned long)walldist-(unsigned long)y);",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsidebox-translated-2",
+        "file": "engine.c",
+        "function": "clipinsidebox",
+        "before": "x2 = wal->x+walldist-x; y2 = wal->y+walldist-y;",
+        "after": "x2 = (long)((unsigned long)wal->x+(unsigned long)walldist-(unsigned long)x); y2 = (long)((unsigned long)wal->y+(unsigned long)walldist-(unsigned long)y);",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsidebox-edge-differences",
+        "file": "engine.c",
+        "function": "clipinsidebox",
+        "before": "x2 -= x1; y2 -= y1;",
+        "after": "x2 = (long)((unsigned long)x2-(unsigned long)x1); y2 = (long)((unsigned long)y2-(unsigned long)y1);",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsidebox-front-test",
+        "file": "engine.c",
+        "function": "clipinsidebox",
+        "before": "if (x2*(walldist-y1) >= y2*(walldist-x1))",
+        "after": "if ((long)((unsigned long)x2*((unsigned long)walldist-(unsigned long)y1)) >= (long)((unsigned long)y2*((unsigned long)walldist-(unsigned long)x1)))",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsidebox-x2-branch-0",
+        "file": "engine.c",
+        "function": "clipinsidebox",
+        "before": "if (x2 > 0) x2 *= (0-y1); else x2 *= (r-y1);",
+        "after": "if (x2 > 0) x2 = (long)((unsigned long)x2*(0UL-(unsigned long)y1)); else x2 = (long)((unsigned long)x2*((unsigned long)r-(unsigned long)y1));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsidebox-x2-branch-r",
+        "file": "engine.c",
+        "function": "clipinsidebox",
+        "before": "if (x2 > 0) x2 *= (r-y1); else x2 *= (0-y1);",
+        "after": "if (x2 > 0) x2 = (long)((unsigned long)x2*((unsigned long)r-(unsigned long)y1)); else x2 = (long)((unsigned long)x2*(0UL-(unsigned long)y1));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsidebox-y2-branch-0",
+        "file": "engine.c",
+        "function": "clipinsidebox",
+        "before": "if (y2 > 0) y2 *= (0-x1); else y2 *= (r-x1);",
+        "after": "if (y2 > 0) y2 = (long)((unsigned long)y2*(0UL-(unsigned long)x1)); else y2 = (long)((unsigned long)y2*((unsigned long)r-(unsigned long)x1));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsidebox-y2-branch-r",
+        "file": "engine.c",
+        "function": "clipinsidebox",
+        "before": "if (y2 > 0) y2 *= (r-x1); else y2 *= (0-x1);",
+        "after": "if (y2 > 0) y2 = (long)((unsigned long)y2*((unsigned long)r-(unsigned long)x1)); else y2 = (long)((unsigned long)y2*(0UL-(unsigned long)x1));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsideboxline-distance",
+        "file": "engine.c",
+        "function": "clipinsideboxline",
+        "before": "r = (walldist<<1);",
+        "after": "r = (long)((unsigned long)walldist<<1);",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsideboxline-x-translated",
+        "file": "engine.c",
+        "function": "clipinsideboxline",
+        "before": "x1 += walldist-x; x2 += walldist-x;",
+        "after": "x1 = (long)((unsigned long)x1+((unsigned long)walldist-(unsigned long)x)); x2 = (long)((unsigned long)x2+((unsigned long)walldist-(unsigned long)x));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsideboxline-y-translated",
+        "file": "engine.c",
+        "function": "clipinsideboxline",
+        "before": "y1 += walldist-y; y2 += walldist-y;",
+        "after": "y1 = (long)((unsigned long)y1+((unsigned long)walldist-(unsigned long)y)); y2 = (long)((unsigned long)y2+((unsigned long)walldist-(unsigned long)y));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsideboxline-edge-differences",
+        "file": "engine.c",
+        "function": "clipinsideboxline",
+        "before": "x2 -= x1; y2 -= y1;",
+        "after": "x2 = (long)((unsigned long)x2-(unsigned long)x1); y2 = (long)((unsigned long)y2-(unsigned long)y1);",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsideboxline-front-test",
+        "file": "engine.c",
+        "function": "clipinsideboxline",
+        "before": "if (x2*(walldist-y1) >= y2*(walldist-x1))",
+        "after": "if ((long)((unsigned long)x2*((unsigned long)walldist-(unsigned long)y1)) >= (long)((unsigned long)y2*((unsigned long)walldist-(unsigned long)x1)))",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsideboxline-x2-branch-0",
+        "file": "engine.c",
+        "function": "clipinsideboxline",
+        "before": "if (x2 > 0) x2 *= (0-y1); else x2 *= (r-y1);",
+        "after": "if (x2 > 0) x2 = (long)((unsigned long)x2*(0UL-(unsigned long)y1)); else x2 = (long)((unsigned long)x2*((unsigned long)r-(unsigned long)y1));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsideboxline-x2-branch-r",
+        "file": "engine.c",
+        "function": "clipinsideboxline",
+        "before": "if (x2 > 0) x2 *= (r-y1); else x2 *= (0-y1);",
+        "after": "if (x2 > 0) x2 = (long)((unsigned long)x2*((unsigned long)r-(unsigned long)y1)); else x2 = (long)((unsigned long)x2*(0UL-(unsigned long)y1));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsideboxline-y2-branch-0",
+        "file": "engine.c",
+        "function": "clipinsideboxline",
+        "before": "if (y2 > 0) y2 *= (0-x1); else y2 *= (r-x1);",
+        "after": "if (y2 > 0) y2 = (long)((unsigned long)y2*(0UL-(unsigned long)x1)); else y2 = (long)((unsigned long)y2*((unsigned long)r-(unsigned long)x1));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    },
+    {
+        "id": "clipinsideboxline-y2-branch-r",
+        "file": "engine.c",
+        "function": "clipinsideboxline",
+        "before": "if (y2 > 0) y2 *= (r-x1); else y2 *= (0-x1);",
+        "after": "if (y2 > 0) y2 = (long)((unsigned long)y2*((unsigned long)r-(unsigned long)x1)); else y2 = (long)((unsigned long)y2*(0UL-(unsigned long)x1));",
+        "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+    }
+]
+REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES)
 
 WORD_MODEL_SOURCE = b"""/* Research-only pinned DOS representation check; never inserted in ENGINE.C. */
 typedef char WordModelCheck[(sizeof(long)==4 && sizeof(unsigned long)==4 && sizeof(int)==4 && sizeof(short)==2 && ~0L==-1L && (long)0xffffffffUL==-1L && (long)0x80000000UL==(-2147483647L-1L))?1:-1];
