@@ -2568,6 +2568,54 @@
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 204,
       "evidence": "rtdrive: full40-byte CODE per release;20 C plus20 authored bytes in six spans;void APIs and actual four-byte caller slots preserved. Raw CODE/publics/externals/fixups and both placements match;zero LE sites;full validation and both executable identities pass."
+    },
+    {
+      "observed_utc": "2026-12-02T20:42:18+00:00",
+      "kind": "production_conversion",
+      "c_bytes_both_releases": 22643,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11323,
+          "opaque_code": 318691,
+          "authored_inline_assembly": 232,
+          "c_from_omf": 9140,
+          "source_owned_instruction_bytes": 328731,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.555542,
+          "assembly_percent_of_code_and_opaque": 49.026446,
+          "opaque_percent": 49.224617
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11320,
+          "opaque_code": 318691,
+          "authored_inline_assembly": 234,
+          "c_from_omf": 9167,
+          "source_owned_instruction_bytes": 317853,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.438605,
+          "assembly_percent_of_code_and_opaque": 48.155823,
+          "opaque_percent": 50.065824
+        }
+      },
+      "validation_input_snapshot_sha256": "3e349d8280414509beebc4d06ab043f3046f9cbed0668d396e8dcf8e84fb2140",
+      "previous_batch_seconds": 585.0,
+      "new_c_bytes_both_releases": 66,
+      "new_c_from_omf_both_releases": 66,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 90,
+      "opaque_code_bytes_replaced_both_releases": 156,
+      "latest_interval_whole_code_projection_active_days": 129.4,
+      "rolling_whole_code_projection_active_days": 319.4,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-02T19:43:14+00:00",
+      "eta_window_seconds": 3544.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 162,
+      "evidence": "rtintdos: full78-byte CODE per release,33 C and45 explicitly audited raw-register core;one identical raw relative fixup and zero LE sites. All75 tests, both fixed executable hashes and LE verification pass. Includes stopped three-profile date/time research without credit."
     }
   ],
   "first_batch_seconds": 475.0,

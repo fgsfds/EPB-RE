@@ -7806,5 +7806,94 @@
         }
       }
     }
+  },
+  {
+    "name": "rtintdos",
+    "source": "runtime/rtintdos",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "3fd08d1f741ee462e6466de2fcea42901e4515dbb5e55835384a82ce57e951c1",
+          "section": 1
+        },
+        "address": 692430,
+        "section": 1,
+        "bindings": {
+          "_dosretax_": [
+            1,
+            613297
+          ],
+          "intdos_": [
+            1,
+            626894
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            78
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtintdos.c": "29193f280a7400791aa070252850f731ca20961bf6e086a4e678815ea172f0e4",
+            "src/runtime/dosregs.h": "1c4f4547ade57bd937cf6d216fcc71ea14475bb4747c0828abf5261dfb705b64"
+          },
+          "declarations": {
+            "src/runtime/rtintdos.c:raw_intdos": "4fd686ce72e3c2995d2893bb36bc296507d0c86ac9f66dbcb9f0cb2834f62376"
+          },
+          "code_sha256": "74f73bffa669aa3a204569992d16a8626e569c1056bd9cc96374a288cd67bee3",
+          "ranges": [
+            {
+              "offset": 9,
+              "bytes": "55528b078b5f048b4f088b570c8b77108b7f14f8cd2189fd5f8907895f04894f0889570c897710896f1419c05d",
+              "declaration": "src/runtime/rtintdos.c:raw_intdos"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "3fd08d1f741ee462e6466de2fcea42901e4515dbb5e55835384a82ce57e951c1",
+          "section": 1
+        },
+        "address": 681358,
+        "section": 1,
+        "bindings": {
+          "_dosretax_": [
+            1,
+            602225
+          ],
+          "intdos_": [
+            1,
+            615822
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            78
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtintdos.c": "29193f280a7400791aa070252850f731ca20961bf6e086a4e678815ea172f0e4",
+            "src/runtime/dosregs.h": "1c4f4547ade57bd937cf6d216fcc71ea14475bb4747c0828abf5261dfb705b64"
+          },
+          "declarations": {
+            "src/runtime/rtintdos.c:raw_intdos": "4fd686ce72e3c2995d2893bb36bc296507d0c86ac9f66dbcb9f0cb2834f62376"
+          },
+          "code_sha256": "74f73bffa669aa3a204569992d16a8626e569c1056bd9cc96374a288cd67bee3",
+          "ranges": [
+            {
+              "offset": 9,
+              "bytes": "55528b078b5f048b4f088b570c8b77108b7f14f8cd2189fd5f8907895f04894f0889570c897710896f1419c05d",
+              "declaration": "src/runtime/rtintdos.c:raw_intdos"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

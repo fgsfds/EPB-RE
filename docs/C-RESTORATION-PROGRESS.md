@@ -1,5 +1,22 @@
 # C restoration progress
 
+## DOS interrupt wrapper production conversion (2026-12-02T20:42:18+00:00)
+
+The complete 78-byte `intdos` module now comes from `src/runtime/rtintdos.c`: **33 C instruction bytes and 45 explicitly authored bytes per release**. C generates ABI preservation, carry publication, error-helper arguments/call and the final return reload. The retained raw register-transfer/interrupt boundary is fully counted as assembly. Raw CODE/publics/externals and its one relative OMF fixup match; both full placements qualify with zero LE sites. Full validation passes 75 tests, both fixed executable sizes/SHA-256 values and LE serialization; doctor confirms current identities.
+
+The core balances its two temporary stack words and restores EBP. It loads all six native input words before any output store, preserving alias behavior, writes all six outputs, and captures actual carry as zero or UINT_MAX. The C publication retains that exact representation. Private EAX is consumed only after SBB and before argument setup overwrites it. The original error translator retains its side effects; its returned status is discarded, and C reloads the output EAX field. Actual clock callers initialize only AH for DOS2Ch: the retained foreign boundary loads native representations without introducing C reads of unspecified register fields. [The audit](OMF-C-RESTORATION.md) records the full contracts.
+
+| Release | Assembly including inline (bytes) | C bytes | Assembly / source-owned instructions | Known assembly / all code | Opaque CODE / all code |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| retail-1.0 | 317,408 | 11,323 | 96.555542% | 49.026446% | 49.224617% |
+| update | 306,533 | 11,320 | 96.438605% | 48.155823% | 50.065824% |
+
+Total C is **22,643 bytes** across both releases. Standalone assembly remains 317,176/306,299; authored inline is 232/234. Source-owned instructions are 328,731/317,853; opaque CODE falls to 318,691 per release. All still-unconverted instructions including opaque CODE are 98.251063% / 98.221647% of all code. There are 118 registered compiler units and **114/115 active placements**, directly counted from target registrations. Earlier headline counts overstated active placements by three per release; this correction changes no byte attribution. Compiled CODE has 202/203 entry definitions including aliases: 159/160 historical plus 43 native-source definitions. Historical sections are 82/83; audited mixed placements are 17/18. One hundred units contain no authored instructions.
+
+Three date/time profiles emit 49/54/58 rather than 53 bytes, differing in register-save order and tail merging. They remain unregistered with zero C credit. The first intdos candidate matches 78 bytes except carry publication scheduling; consuming the initialized EAX result at the real native point closes the complete match without a false clobber or padding.
+
+This interval adds 66 C bytes in 585 active seconds and exposes 90 authored bytes from 156 formerly opaque bytes. It includes previous publication/CI observation, stopped date/time trials, ABI/error-helper derivation, bounded intdos trials and full acceptance. The three-interval window adds 162 C bytes in 3544 seconds, anchored at 2026-12-02T19:43:14+00:00, excluding zero pause seconds. The whole-goal linear estimate is **319.4 continuous active days** remaining (previously 340.2); the latest interval projects 129.4 days. This estimate remains highly uncertain and includes opaque CODE and failed research. Weekly usage was 39% at the start, within the <1% / >95% thresholds. Compiler sessions were serialized, windowless and terminated; gameplay smoke was skipped.
+
 ## DOS drive production conversion (2026-12-02T20:32:33+00:00)
 
 The complete 40-byte DOS drive module now comes from `src/runtime/rtdrive.c`: **20 C instruction bytes and 20 explicitly authored bytes per release**, retaining both void APIs. C generates pointer transfers, service-byte assignments, DWORD stores and register preservation. Six audited spans retain interrupt/AX operations, zero seeds, DEC and final AX/EAX clears. Raw CODE/publics/externals/fixups and both complete placements match, with zero LE sites. Full validation passes 75 tests and both original executable sizes/SHA-256 values; doctor confirms current inputs. [The audit](OMF-C-RESTORATION.md) records caller bounds and register contracts.
