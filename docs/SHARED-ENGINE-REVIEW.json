@@ -14,8 +14,8 @@
     "Pragmas include unused declarations; counts are not emitted assembly bytes.",
     "The adapted view is analysis-only and must never be compiled."
   ],
-  "raw_preprocessed_sha256": "c447b5ee73680c02ba7401fbb9acfd4e0a942d006c9dc0440488ce198c222e7d",
-  "analysis_view_sha256": "363b5a1d3a991937ed063d3f3a9b81afad66cd2af12b524e9c2f99c8d4ba86c4",
+  "raw_preprocessed_sha256": "50f8af3b38a98c0baa628d6d915bf41c913889d5bd7c2288fd77a7532b4e30d2",
+  "analysis_view_sha256": "8668d79b90f5e543a7e778a5663050aad2bddc91c3f826d52e8ad5d85a38e768",
   "summary": {
     "functions": 140,
     "functions_by_file": {
@@ -24,18 +24,18 @@
     },
     "operations_by_kind": {
       "array_access": 3653,
-      "binary_arithmetic": 4440,
+      "binary_arithmetic": 4447,
       "call": 1641,
-      "cast": 1099,
-      "compound_assignment": 444,
+      "cast": 1159,
+      "compound_assignment": 438,
       "pointer_operation": 547,
-      "unary_arithmetic": 786
+      "unary_arithmetic": 785
     },
     "binary_arithmetic_by_operator": {
       "%": 14,
       "*": 526,
-      "+": 1554,
-      "-": 1524,
+      "+": 1559,
+      "-": 1526,
       "/": 22,
       "<<": 406,
       ">>": 394
@@ -53,7 +53,7 @@
       "segmented_pointer_syntax_only": 2
     }
   },
-  "observed_utc": "2026-12-02T22:48:28.450344+00:00",
+  "observed_utc": "2026-12-02T22:58:34.585360+00:00",
   "original_inventory_sha256": "412f031a85ff81623766421d661e53dd649d00d9df97eb5c0fb2fa48a0bb2811",
   "provenance": {
     "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
@@ -65,8 +65,9 @@
       "buildlic.txt": "2751ea106870d5acba69071fc0b105b952153c2c",
       "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
     },
-    "original_input_manifest_sha256": "8863cfdd12945b5fe476fc94b85ede59101b92c56b45e265e83b6510ec5526d7",
+    "original_input_manifest_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
     "input_files": {
+      "addrmod.c": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
       "ASSERT.H": "6993a95f7827cf4fbc0a031ab46f6523f408d60653fbf7ac1810cc8b6c93cfbd",
       "BIOS.H": "948ec1962a546dc011c1b18ea9428d2fb31ad612486f41d23ee8444e09e28807",
       "BIOS98.H": "7c780f683489a4cfb110e049177a6be8124fa5a6f4884e5ccaa0d1fdd02047ba",
@@ -80,7 +81,7 @@
       "DOS.H": "b378ba1d1855ae07a2d3c82dabd34e4396a154236540ba8e555f239d5b994168",
       "DOSFUNC.H": "2ab26bf2e148f0c917774c9cfb57bb138fd21d8dc715241bf25b8614263e48d5",
       "EH.H": "230b4d5c6a4498ebef6aa3ce14531cc6d7f9a4493a4bbe1a0ad9f638dd1927d4",
-      "engine.c": "746f7c3b00ef25871173b52c1b4bf0d38bfe0c8c2e0ce50972bff546868b9cc2",
+      "engine.c": "2f08d423713bbf816ffcd9a340b6f2fda7e6cf2d83da65513a075d8e81e62ec2",
       "ENV.H": "8986233ae6a5504123abdef905f1f0fb369d8e55ea2e11f3513a3e961fd60c6b",
       "ERRNO.H": "afab3654551019aa20f9190eadafb9376533922b68831328f442a191a58af03d",
       "EXCEPT.H": "6f058b78a6aa8a7f818ef9379c4ab091b8ed849b7f99132cb8d80f771a4f772a",
@@ -111,6 +112,7 @@
       "PGCHART.H": "d66ade455bd7920a62b2025a1a6be4c68c8db0da822c689f446cdebd8e469834",
       "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115",
       "PROCESS.H": "8ca5e29bc2a0ce1cde64870344994fa6653fce48deaa5129f2c80d4879a86965",
+      "ptrmod.c": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
       "SEARCH.H": "2a22ae9791b1ad3bb7d3569ebebb9fd17bf31991213ca577a09392261116a931",
       "SETJMP.H": "ff7deb093bc4bbf08169e6f93c725e49e4287eda42a996bbe6aa018a7c33c207",
       "SHARE.H": "fcbf1e7d1c5369408336e82c6c98972011f7f8b9ce1c01e372a5d366a99b2c52",
@@ -2442,10 +2444,10 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 23,
-        "binary_arithmetic": 28,
+        "binary_arithmetic": 29,
         "call": 2,
-        "cast": 3,
-        "compound_assignment": 5,
+        "cast": 14,
+        "compound_assignment": 4,
         "pointer_operation": 1,
         "unary_arithmetic": 8
       }
@@ -2460,11 +2462,10 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 31,
-        "binary_arithmetic": 37,
-        "cast": 2,
-        "compound_assignment": 5,
+        "binary_arithmetic": 43,
+        "cast": 51,
         "pointer_operation": 2,
-        "unary_arithmetic": 4
+        "unary_arithmetic": 3
       }
     },
     {
@@ -2957,7 +2958,7 @@
   ],
   "arithmetic_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "de8239107bff69efcd4cb1ae8c2635aa2e9b53c64f333bf76f49b78aff3b95e0",
+    "compiled_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -3115,7 +3116,7 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "c447b5ee73680c02ba7401fbb9acfd4e0a942d006c9dc0440488ce198c222e7d",
+      "sha256": "50f8af3b38a98c0baa628d6d915bf41c913889d5bd7c2288fd77a7532b4e30d2",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "line_info": {
@@ -3134,14 +3135,30 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "ca02072f996a4546534b7fb52e2ee264c14974e10921d3c3fa235fb9365bcf13",
+      "object_sha256": "9c38e5cf9e27abf953c0c123b629091cb7645b44ce817244f390a62a1b96af04",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
     },
-    "observed_utc": "2026-12-02T22:46:22.840013+00:00",
+    "pointer_model": {
+      "ptrmod": {
+        "source_sha256": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
+        "object_sha256": "863f00c2dc53863ca2f6dcfe422dc7ab187c1596dce101065304622cb4a2e5fa",
+        "log_sha256": "c61f2cc704304c9560e0c57ecda342b26edddd775cd72bd227d5bcbee1274139",
+        "code_hex": "c3",
+        "contract": "Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions."
+      },
+      "addrmod": {
+        "source_sha256": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
+        "object_sha256": "88f29c3da8c2fef457bcba6d485a3c0dedffa2b661a2e652886ab0ddfa2850d8",
+        "log_sha256": "bdd51609aec2db7a34e7719acc5716b10f5578b4b18b7f879c4b3e7c4c3164ec",
+        "code_hex": "c3",
+        "contract": "Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement."
+      }
+    },
+    "observed_utc": "2026-12-02T22:55:56.652617+00:00",
     "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
-    "inputs_sha256": "8863cfdd12945b5fe476fc94b85ede59101b92c56b45e265e83b6510ec5526d7",
+    "inputs_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
     "production_replacement": false,
     "c_coverage_credit": 0,
     "semantic_changes": [
@@ -4024,6 +4041,134 @@
         "before": "frameplace+ylookup[mirthoriz]+windowx1",
         "after": "(long)((unsigned long)frameplace+(unsigned long)ylookup[mirthoriz]+(unsigned long)windowx1)",
         "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
+      },
+      {
+        "id": "color-distance-r",
+        "file": "engine.c",
+        "function": "initfastcolorlookup",
+        "before": "j*rscale",
+        "after": "(long)((unsigned long)j*(unsigned long)rscale)",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "color-distance-g",
+        "file": "engine.c",
+        "function": "initfastcolorlookup",
+        "before": "j*gscale",
+        "after": "(long)((unsigned long)j*(unsigned long)gscale)",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "color-distance-b",
+        "file": "engine.c",
+        "function": "initfastcolorlookup",
+        "before": "j*bscale",
+        "after": "(long)((unsigned long)j*(unsigned long)bscale)",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "initfastcolorlookup-reverse-cursor",
+        "file": "engine.c",
+        "function": "initfastcolorlookup",
+        "before": "pal1-=3",
+        "after": "pal1=(char *)((unsigned long)pal1-3UL)",
+        "contract": "Pinned flat32 pointer/address conversions are separately checked as complete RET identities. Cursor update is unsigned address subtraction, not C pointer arithmetic outside palette. The final before-base address value is never dereferenced by this loop. This does not justify an out-of-array typed dereference elsewhere or prove lookup indexes/links."
+      },
+      {
+        "id": "getclosestcol-reverse-cursor",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "pal1-=3",
+        "after": "pal1=(char *)((unsigned long)pal1-3UL)",
+        "contract": "Pinned flat32 pointer/address conversions are separately checked as complete RET identities. Cursor update is unsigned address subtraction, not C pointer arithmetic outside palette. The final before-base address value is never dereferenced by this loop. This does not justify an out-of-array typed dereference elsewhere or prove lookup indexes/links."
+      },
+      {
+        "id": "closest-color-row-5",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\tj = (r>>3)*FASTPALGRIDSIZ*FASTPALGRIDSIZ+(g>>3)*FASTPALGRIDSIZ+(b>>3)+FASTPALGRIDSIZ*FASTPALGRIDSIZ+FASTPALGRIDSIZ+1;\n",
+        "after": "\n\tj = (long)((unsigned long)(r>>3)*FASTPALGRIDSIZ*FASTPALGRIDSIZ+(unsigned long)(g>>3)*FASTPALGRIDSIZ+(unsigned long)(b>>3)+FASTPALGRIDSIZ*FASTPALGRIDSIZ+FASTPALGRIDSIZ+1UL);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-6",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\tmindist++;\n",
+        "after": "\n\tmindist = (long)((unsigned long)mindist+1UL);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-7",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\tr = 64-r; g = 64-g; b = 64-b;\n",
+        "after": "\n\tr = (long)(64UL-(unsigned long)r); g = (long)(64UL-(unsigned long)g); b = (long)(64UL-(unsigned long)b);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-8",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\ti = colscan[k]+j; if ((colhere[i>>3]&pow2char[i&7]) == 0) continue;\n",
+        "after": "\n\t\ti = (long)((unsigned long)colscan[k]+(unsigned long)j); if ((colhere[i>>3]&pow2char[i&7]) == 0) continue;\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-9",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\t\tpal1 = (char *)&palette[i*3];\n",
+        "after": "\n\t\t\tpal1 = (char *)&palette[(long)((unsigned long)i*3UL)];\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-10",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\t\tdist = gdist[pal1[1]+g];\n",
+        "after": "\n\t\t\tdist = gdist[(long)((unsigned long)pal1[1]+(unsigned long)g)];\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-11",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\t\t\tdist += rdist[pal1[0]+r];\n",
+        "after": "\n\t\t\t\tdist = (long)((unsigned long)dist+(unsigned long)rdist[(long)((unsigned long)pal1[0]+(unsigned long)r)]);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-12",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\t\t\t\tdist += bdist[pal1[2]+b];\n",
+        "after": "\n\t\t\t\t\tdist = (long)((unsigned long)dist+(unsigned long)bdist[(long)((unsigned long)pal1[2]+(unsigned long)b)]);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-13",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\tdist = gdist[pal1[1]+g]; if (dist >= mindist) continue;\n",
+        "after": "\n\t\tdist = gdist[(long)((unsigned long)pal1[1]+(unsigned long)g)]; if (dist >= mindist) continue;\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-14",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\tdist += rdist[pal1[0]+r]; if (dist >= mindist) continue;\n",
+        "after": "\n\t\tdist = (long)((unsigned long)dist+(unsigned long)rdist[(long)((unsigned long)pal1[0]+(unsigned long)r)]); if (dist >= mindist) continue;\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+      },
+      {
+        "id": "closest-color-row-15",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\tdist += bdist[pal1[2]+b]; if (dist >= mindist) continue;\n",
+        "after": "\n\t\tdist = (long)((unsigned long)dist+(unsigned long)bdist[(long)((unsigned long)pal1[2]+(unsigned long)b)]); if (dist >= mindist) continue;\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
       }
     ],
     "intrinsic_changes": [
@@ -4060,9 +4205,11 @@
       "clipinsideboxline",
       "getangle",
       "getceilzofslope",
+      "getclosestcol",
       "getflorzofslope",
       "getpalookup",
       "getzsofslope",
+      "initfastcolorlookup",
       "inside",
       "keepaway",
       "krand",
@@ -4072,8 +4219,8 @@
       "rintersect",
       "rotatepoint"
     ],
-    "rows": 110,
-    "new_rows": 14,
+    "rows": 126,
+    "new_rows": 16,
     "target_model": "Pinned Watcom DOS signed32 conversion, explicitly implementation-defined; width/endpoints checked at compile time and the dynamic cast compiles to RET only in a separate module.",
     "unresolved_geometry_contracts": [
       "inside: numsectors in 0..1024; accepted sectors need positive wallnum, wallptr..wallptr+wallnum inside wall[8192], and every point2 inside that array. These caller/data invariants still need integration proof.",
@@ -4081,18 +4228,18 @@
       "Native multiply/divide/square-root auxiliary contracts and division quotient domains remain unreviewed; unchanged assembly is not C credit.",
       "Other engine functions still require arithmetic and memory review before registration."
     ],
-    "reviewed_expression_rows": 110,
-    "new_expression_rows": 14,
+    "reviewed_expression_rows": 126,
+    "new_expression_rows": 16,
     "new_functions": [
-      "getpalookup",
-      "krand",
-      "preparemirror"
+      "getclosestcol",
+      "initfastcolorlookup"
     ],
     "status": "Individual arithmetic rows exact-qualified; full functions/engine remain unaccepted.",
     "new_contract_ledger": "SHARED-ENGINE-SITES.json:function_arithmetic_contracts",
-    "local_body_review": "clipinsideboxline: all32-bit inputs and stack-only accesses; clipinsidebox: arithmetic complete, wall/map index integration open."
+    "local_body_review": "clipinsideboxline: all32-bit inputs and stack-only accesses; clipinsidebox: arithmetic complete, wall/map index integration open.",
+    "pointer_model": "Separate complete RET modules prove both flat32 pointer/address conversion directions; char is unsigned8. This does not prove bounds, effective types, alignment or arbitrary machine-memory access."
   },
-  "retained_inventory": "work/engine-audit/mirror-map.json",
+  "retained_inventory": "work/engine-audit/color-map.json",
   "auxiliary_review": {
     "summary": {
       "aux_occurrences": 245,
@@ -4238,19 +4385,19 @@
       "uninittimer1mhz"
     ],
     "provenance": {
-      "line_object_sha256": "de8239107bff69efcd4cb1ae8c2635aa2e9b53c64f333bf76f49b78aff3b95e0",
-      "line_input_manifest_sha256": "8863cfdd12945b5fe476fc94b85ede59101b92c56b45e265e83b6510ec5526d7",
+      "line_object_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
+      "line_input_manifest_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
       "line_parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f"
     },
     "manual_site_ledger": "SHARED-ENGINE-SITES.json",
-    "manual_sites_sha256": "9c7f16cfc380bcea70b37cbbe386a99ef3fa933996902ca624af57e6e3fdf1c8",
-    "reviewed_authored_spans": 35,
-    "reviewed_authored_bytes_unregistered": 426,
-    "reviewed_zero_authored_function_bodies": 4
+    "manual_sites_sha256": "75de89354861509049c9b408c6da4934c666e63b209e97cd88d422a263fb4e99",
+    "reviewed_authored_spans": 37,
+    "reviewed_authored_bytes_unregistered": 548,
+    "reviewed_zero_authored_function_bodies": 5
   },
   "line_info_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "de8239107bff69efcd4cb1ae8c2635aa2e9b53c64f333bf76f49b78aff3b95e0",
+    "compiled_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -4400,8 +4547,8 @@
         }
       ]
     },
-    "observed_utc": "2026-12-02T22:46:22.840013+00:00",
-    "inputs_sha256": "8863cfdd12945b5fe476fc94b85ede59101b92c56b45e265e83b6510ec5526d7",
+    "observed_utc": "2026-12-02T22:55:56.652617+00:00",
+    "inputs_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
     "line_info": {
       "modules": [
         "C:\\engine.c"
@@ -4418,7 +4565,7 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "ca02072f996a4546534b7fb52e2ee264c14974e10921d3c3fa235fb9365bcf13",
+      "object_sha256": "9c38e5cf9e27abf953c0c123b629091cb7645b44ce817244f390a62a1b96af04",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
@@ -4426,22 +4573,38 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "c447b5ee73680c02ba7401fbb9acfd4e0a942d006c9dc0440488ce198c222e7d",
+      "sha256": "50f8af3b38a98c0baa628d6d915bf41c913889d5bd7c2288fd77a7532b4e30d2",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "production_replacement": false,
-    "c_coverage_credit": 0
+    "c_coverage_credit": 0,
+    "pointer_model": {
+      "ptrmod": {
+        "source_sha256": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
+        "object_sha256": "863f00c2dc53863ca2f6dcfe422dc7ab187c1596dce101065304622cb4a2e5fa",
+        "log_sha256": "c61f2cc704304c9560e0c57ecda342b26edddd775cd72bd227d5bcbee1274139",
+        "code_hex": "c3",
+        "contract": "Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions."
+      },
+      "addrmod": {
+        "source_sha256": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
+        "object_sha256": "88f29c3da8c2fef457bcba6d485a3c0dedffa2b661a2e652886ab0ddfa2850d8",
+        "log_sha256": "bdd51609aec2db7a34e7719acc5716b10f5578b4b18b7f879c4b3e7c4c3164ec",
+        "code_hex": "c3",
+        "contract": "Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement."
+      }
+    }
   },
   "intrinsic_reduction": {
     "ledger": "SHARED-ENGINE-INTRINSICS.json",
-    "ledger_sha256": "a76e98cdb6c0f516bb743a0cbca80445159a99f534fbb61f32f20e08a353c970",
+    "ledger_sha256": "4cb5f817a8e46a7ea331280a07207ce6cf8057675b251bd93336dfc622e36eb7",
     "site_count": 15,
     "candidate_authored_bytes_removed_per_release": 30,
     "production_c_credit": 0
   },
   "lookup_initialization_review": {
     "ledger": "SHARED-ENGINE-LOOKUPS.json",
-    "ledger_sha256": "91384784a053a4ff191eb06ce4182b78458285d500f823108afdde9792e226b3",
+    "ledger_sha256": "28dd6522101127442b1055653b3da2996b6978f4f48f1d8ecfead6ba05332b43",
     "root_inputs_checked": 4096,
     "shift_entries_initialized": 4352,
     "input_words_covered": 4294967296,
@@ -4453,5 +4616,11 @@
     "ledger": "SHARED-ENGINE-CAPACITY.json",
     "ledger_sha256": "c31a6efa0d2cc6e4113c4a1eeb2602cf39bca1bc572ca74a0e1d07ae3c1e5bb6",
     "result": "A header-count-valid513-sector corridor reaches worklist index512 and returns1 in both native releases;new cap or silently widened model is not accepted."
+  },
+  "color_lookup_review": {
+    "ledger": "SHARED-ENGINE-COLORS.json",
+    "ledger_sha256": "c3d0ec1181ec35e53a9cc66829a8918a7aa8e9f5db3ed7a2fdaeeb29778a23ec",
+    "production_credit": 0,
+    "scope": "Conditional local graph/range/cursor proof, not all native inputs or memory continuations."
   }
 }

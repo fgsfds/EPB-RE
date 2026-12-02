@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T22:48:28.450344+00:00",
+  "observed_utc": "2026-12-02T22:58:34.585360+00:00",
   "status": "qualified_research_intrinsic_substitution",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "authored_bytes_replaced_by_compiler_per_release": 30,
   "site_count": 15,
-  "compiled_object_sha256": "de8239107bff69efcd4cb1ae8c2635aa2e9b53c64f333bf76f49b78aff3b95e0",
+  "compiled_object_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
   "source_sha256": {
-    "engine.c": "746f7c3b00ef25871173b52c1b4bf0d38bfe0c8c2e0ce50972bff546868b9cc2",
+    "engine.c": "2f08d423713bbf816ffcd9a340b6f2fda7e6cf2d83da65513a075d8e81e62ec2",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
-  "transformed_preprocessor_sha256": "c447b5ee73680c02ba7401fbb9acfd4e0a942d006c9dc0440488ce198c222e7d",
-  "input_manifest_sha256": "8863cfdd12945b5fe476fc94b85ede59101b92c56b45e265e83b6510ec5526d7",
+  "transformed_preprocessor_sha256": "50f8af3b38a98c0baa628d6d915bf41c913889d5bd7c2288fd77a7532b4e30d2",
+  "input_manifest_sha256": "171bee94fefbe8d421f96512a1690ad83aec7c6db817d3e7fb3ef95a7a810a0b",
   "functions": [
     {
       "name": "nextpage",
@@ -852,9 +852,9 @@
   ],
   "profile_reaffirmation": {
     "previous_source_sha256": {
-      "engine.c": "ae9ad0005d377fa44e3702214fb68672286ee3b0033eafe20d88746549d05058",
+      "engine.c": "746f7c3b00ef25871173b52c1b4bf0d38bfe0c8c2e0ce50972bff546868b9cc2",
       "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
     },
-    "reason": "Fourteen random/palette/mirror arithmetic rows leave all seven word-output bodies and15 compiler sites unchanged. No production credit."
+    "reason": "Sixteen palette rows leave all seven word-output bodies and15 compiler sites unchanged. No production credit."
   }
 }

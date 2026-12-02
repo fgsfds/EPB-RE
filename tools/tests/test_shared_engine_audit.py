@@ -159,6 +159,32 @@ class SharedEngineAuditTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, 'identity return'):
                         qualification.verify_word_model(root)
 
+    def test_pointer_models_reject_changed_code_symbols_storage_and_fixups(self):
+        from copy import deepcopy
+        for stem, entry in (('ptrmod', 'epb_pointer_model_'),
+                            ('addrmod', 'epb_address_model_')):
+            expected = ([None, {'cls': 'CODE', 'data': bytearray(b'\xc3')},
+                         {'cls': 'BSS', 'data': bytearray()}], [(1, 0, entry)])
+            with TemporaryDirectory() as folder:
+                root = Path(folder)
+                for suffix in ('.c', '.obj', '.log'):
+                    (root / (stem + suffix)).write_bytes(b'fixture')
+                with patch.object(qualification, 'read_object', return_value=expected), \
+                     patch.object(qualification, 'read_fixups', return_value=[]):
+                    self.assertEqual(qualification.verify_identity_model(
+                        root, stem, entry, 'test')['code_hex'], 'c3')
+                for mutation in ('code', 'entry', 'extra_definition', 'storage', 'fixup'):
+                    changed = deepcopy(expected)
+                    if mutation == 'code': changed[0][1]['data'][:] = b'\x31\xc0\xc3'
+                    elif mutation == 'entry': changed[1][:] = [(1, 0, 'wrong_model_')]
+                    elif mutation == 'extra_definition': changed[1].append((2, 0, '_hidden'))
+                    elif mutation == 'storage': changed[0][2]['data'].append(0)
+                    with self.subTest(stem=stem, mutation=mutation), \
+                         patch.object(qualification, 'read_object', return_value=changed), \
+                         patch.object(qualification, 'read_fixups', return_value=[object()] if mutation == 'fixup' else []):
+                        with self.assertRaisesRegex(ValueError, 'identity return'):
+                            qualification.verify_identity_model(root, stem, entry, 'test')
+
     def test_unsigned_negation_matches_native_low_word_on_boundary_inputs(self):
         # Equality needs no conversion back to signed. Include LONG_MIN, whose
         # signed negation was undefined in the historical C expression.

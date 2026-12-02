@@ -52,11 +52,13 @@ def staged_source_inputs(root, provenance):
     seed = source_inputs(root / 'seed')
     expected = {name: path.read_bytes() for name, path in seed.items()}
     if provenance.get('semantic_changes'):
-        from shared_engine_safety import apply, WORD_MODEL_SOURCE
+        from shared_engine_safety import apply, WORD_MODEL_SOURCE, POINTER_MODEL_SOURCE, ADDRESS_MODEL_SOURCE
         expected['engine.c'], changes = apply(expected['engine.c'])
         if (changes != provenance['semantic_changes']
                 or provenance.get('safety_adapter_sha256') != rb.digest(rb.TOOLS / 'shared_engine_safety.py')
-                or (root / 'wordmod.c').read_bytes() != WORD_MODEL_SOURCE):
+                or (root / 'wordmod.c').read_bytes() != WORD_MODEL_SOURCE
+                or (root / 'ptrmod.c').read_bytes() != POINTER_MODEL_SOURCE
+                or (root / 'addrmod.c').read_bytes() != ADDRESS_MODEL_SOURCE):
             raise ValueError('Unrecognized staged engine arithmetic profile')
     if provenance.get('intrinsic_changes'):
         from shared_engine_intrinsics import apply
@@ -141,20 +143,31 @@ def compare(obj):
                                sha256=sha256(s['data']).hexdigest()) for s in sections[1:]])
 
 
-def verify_word_model(build):
-    """The constant checks and dynamic cast must both implement signed32 bits."""
-    path = build / 'wordmod.obj'
+def verify_identity_model(build, stem, entry, contract):
+    """Require the complete module to be one identity RET, with no side effects."""
+    path = build / (stem + '.obj')
     blob = path.read_bytes()
-    sections, entries = read_object(blob)
+    sections, entries = read_object(blob, include_locals=True)
     if (len(sections) < 2 or sections[1]['cls'] != 'CODE'
             or bytes(sections[1]['data']) != b'\xc3'
-            or entries != [(1, 0, 'epb_word_model_')]
+            or entries != [(1, 0, entry)]
             or read_fixups(blob)
             or any(sec and sec['data'] for sec in sections[2:])):
-        raise ValueError('Pinned signed32 dynamic cast is not a complete identity return')
-    return dict(source_sha256=rb.digest(build / 'wordmod.c'), object_sha256=rb.digest(path),
-                log_sha256=rb.digest(build / 'wordmod.log'), code_hex='c3',
-                contract='32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim.')
+        raise ValueError('Pinned ' + stem + ' dynamic cast is not a complete identity return')
+    return dict(source_sha256=rb.digest(build / (stem + '.c')), object_sha256=rb.digest(path),
+                log_sha256=rb.digest(build / (stem + '.log')), code_hex='c3', contract=contract)
+
+
+def verify_word_model(build):
+    return verify_identity_model(build, 'wordmod', 'epb_word_model_',
+        '32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim.')
+
+
+def verify_pointer_model(build):
+    return {stem: verify_identity_model(build, stem, entry, contract)
+            for stem, entry, contract in (
+                ('ptrmod', 'epb_pointer_model_', 'Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions.'),
+                ('addrmod', 'epb_address_model_', 'Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement.'))}
 
 
 def main():
@@ -186,11 +199,13 @@ def main():
         shutil.copy2(path, build / 'seed' / name)
     changes = []
     if args.defined_arithmetic:
-        from shared_engine_safety import apply, WORD_MODEL_SOURCE
+        from shared_engine_safety import apply, WORD_MODEL_SOURCE, POINTER_MODEL_SOURCE, ADDRESS_MODEL_SOURCE
         engine = build / 'engine.c'
         adapted, changes = apply(engine.read_bytes())
         engine.write_bytes(adapted)
         (build / 'wordmod.c').write_bytes(WORD_MODEL_SOURCE)
+        (build / 'ptrmod.c').write_bytes(POINTER_MODEL_SOURCE)
+        (build / 'addrmod.c').write_bytes(ADDRESS_MODEL_SOURCE)
     intrinsic_changes = []
     if args.word_output_intrinsic:
         from shared_engine_intrinsics import apply
@@ -214,7 +229,7 @@ def main():
     if args.preprocess:
         provenance['preprocess_flags'] = flags + ' /pl /zq'
     rb.write_json(build / 'inputs.json', provenance)
-    units = ([rb.Unit('wordmod', 'wordmod', flags)] if changes else []) + [rb.Unit('engine', 'engine', flags)]
+    units = ([rb.Unit(n, n, flags) for n in ('wordmod', 'ptrmod', 'addrmod')] if changes else []) + [rb.Unit('engine', 'engine', flags)]
     if args.preprocess:
         units.append(rb.Unit('engine', 'engpp', provenance['preprocess_flags'], staged='engine'))
     rb.run_compiler_batch(build, units, dosbox)
@@ -239,6 +254,7 @@ def main():
                                    authored_byte_credit=0, limitations=lines['limitations'])
     if changes:
         report['word_model'] = verify_word_model(build)
+        report['pointer_model'] = verify_pointer_model(build)
     report.update(observed_utc=datetime.now(timezone.utc).isoformat(),
                   compiler_log_sha256=rb.digest(build / 'engine.log'),
                   inputs_sha256=rb.digest(build / 'inputs.json'),

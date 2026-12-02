@@ -915,11 +915,151 @@ MISC_REWRITES = [
         "contract": "Coordinate differences, products, shifts and output sums use unsigned32 modulo arithmetic before the pinned signed32 interpretation. Existing scale helper preserves its full signed numerator/divisor and native division faults. This expression review does not prove wall/sector/output/screen memory bounds, rendering initialization or helper/API ABI integration; no returning native path is excluded."
     }
 ]
-REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES) + tuple(RAY_REWRITES) + tuple(VISIBILITY_REWRITES) + tuple(MISC_REWRITES)
+COLOR_REWRITES = [
+    {
+        "id": "color-distance-r",
+        "file": "engine.c",
+        "function": "initfastcolorlookup",
+        "before": "j*rscale",
+        "after": "(long)((unsigned long)j*(unsigned long)rscale)",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "color-distance-g",
+        "file": "engine.c",
+        "function": "initfastcolorlookup",
+        "before": "j*gscale",
+        "after": "(long)((unsigned long)j*(unsigned long)gscale)",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "color-distance-b",
+        "file": "engine.c",
+        "function": "initfastcolorlookup",
+        "before": "j*bscale",
+        "after": "(long)((unsigned long)j*(unsigned long)bscale)",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "initfastcolorlookup-reverse-cursor",
+        "file": "engine.c",
+        "function": "initfastcolorlookup",
+        "before": "pal1-=3",
+        "after": "pal1=(char *)((unsigned long)pal1-3UL)",
+        "contract": "Pinned flat32 pointer/address conversions are separately checked as complete RET identities. Cursor update is unsigned address subtraction, not C pointer arithmetic outside palette. The final before-base address value is never dereferenced by this loop. This does not justify an out-of-array typed dereference elsewhere or prove lookup indexes/links."
+    },
+    {
+        "id": "getclosestcol-reverse-cursor",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "pal1-=3",
+        "after": "pal1=(char *)((unsigned long)pal1-3UL)",
+        "contract": "Pinned flat32 pointer/address conversions are separately checked as complete RET identities. Cursor update is unsigned address subtraction, not C pointer arithmetic outside palette. The final before-base address value is never dereferenced by this loop. This does not justify an out-of-array typed dereference elsewhere or prove lookup indexes/links."
+    },
+    {
+        "id": "closest-color-row-5",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\tj = (r>>3)*FASTPALGRIDSIZ*FASTPALGRIDSIZ+(g>>3)*FASTPALGRIDSIZ+(b>>3)+FASTPALGRIDSIZ*FASTPALGRIDSIZ+FASTPALGRIDSIZ+1;\n",
+        "after": "\n\tj = (long)((unsigned long)(r>>3)*FASTPALGRIDSIZ*FASTPALGRIDSIZ+(unsigned long)(g>>3)*FASTPALGRIDSIZ+(unsigned long)(b>>3)+FASTPALGRIDSIZ*FASTPALGRIDSIZ+FASTPALGRIDSIZ+1UL);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-6",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\tmindist++;\n",
+        "after": "\n\tmindist = (long)((unsigned long)mindist+1UL);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-7",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\tr = 64-r; g = 64-g; b = 64-b;\n",
+        "after": "\n\tr = (long)(64UL-(unsigned long)r); g = (long)(64UL-(unsigned long)g); b = (long)(64UL-(unsigned long)b);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-8",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\ti = colscan[k]+j; if ((colhere[i>>3]&pow2char[i&7]) == 0) continue;\n",
+        "after": "\n\t\ti = (long)((unsigned long)colscan[k]+(unsigned long)j); if ((colhere[i>>3]&pow2char[i&7]) == 0) continue;\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-9",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\t\tpal1 = (char *)&palette[i*3];\n",
+        "after": "\n\t\t\tpal1 = (char *)&palette[(long)((unsigned long)i*3UL)];\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-10",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\t\tdist = gdist[pal1[1]+g];\n",
+        "after": "\n\t\t\tdist = gdist[(long)((unsigned long)pal1[1]+(unsigned long)g)];\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-11",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\t\t\tdist += rdist[pal1[0]+r];\n",
+        "after": "\n\t\t\t\tdist = (long)((unsigned long)dist+(unsigned long)rdist[(long)((unsigned long)pal1[0]+(unsigned long)r)]);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-12",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\t\t\t\tdist += bdist[pal1[2]+b];\n",
+        "after": "\n\t\t\t\t\tdist = (long)((unsigned long)dist+(unsigned long)bdist[(long)((unsigned long)pal1[2]+(unsigned long)b)]);\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-13",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\tdist = gdist[pal1[1]+g]; if (dist >= mindist) continue;\n",
+        "after": "\n\t\tdist = gdist[(long)((unsigned long)pal1[1]+(unsigned long)g)]; if (dist >= mindist) continue;\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-14",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\tdist += rdist[pal1[0]+r]; if (dist >= mindist) continue;\n",
+        "after": "\n\t\tdist = (long)((unsigned long)dist+(unsigned long)rdist[(long)((unsigned long)pal1[0]+(unsigned long)r)]); if (dist >= mindist) continue;\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    },
+    {
+        "id": "closest-color-row-15",
+        "file": "engine.c",
+        "function": "getclosestcol",
+        "before": "\n\t\tdist += bdist[pal1[2]+b]; if (dist >= mindist) continue;\n",
+        "after": "\n\t\tdist = (long)((unsigned long)dist+(unsigned long)bdist[(long)((unsigned long)pal1[2]+(unsigned long)b)]); if (dist >= mindist) continue;\n",
+        "contract": "Unsigned32 products/sums/differences retain native low words before the pinned signed32 interpretation. This removes arithmetic overflow without proving the separate color/grid/link/table array bounds or initializer/caller ordering. No component clamp, graph cap or recovery path is introduced."
+    }
+]
+REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES) + tuple(RAY_REWRITES) + tuple(VISIBILITY_REWRITES) + tuple(MISC_REWRITES) + tuple(COLOR_REWRITES)
 
 WORD_MODEL_SOURCE = b"""/* Research-only pinned DOS representation check; never inserted in ENGINE.C. */
 typedef char WordModelCheck[(sizeof(long)==4 && sizeof(unsigned long)==4 && sizeof(int)==4 && sizeof(short)==2 && ~0L==-1L && (long)0xffffffffUL==-1L && (long)0x80000000UL==(-2147483647L-1L))?1:-1];
 long epb_word_model(unsigned long word) { return (long)word; }
+"""
+
+
+POINTER_MODEL_SOURCE = b"""/* Pinned flat32 representation, not a bounds/effective-type exemption. */
+typedef char PointerModelCheck[(sizeof(void *)==4 && sizeof(unsigned long)==4 && sizeof(char)==1 && (char)255>0)?1:-1];
+void *epb_pointer_model(unsigned long word) { return (void *)word; }
+"""
+ADDRESS_MODEL_SOURCE = b"""/* Pinned flat32 inverse conversion; no memory is dereferenced. */
+typedef char AddressModelCheck[(sizeof(void *)==4 && sizeof(unsigned long)==4)?1:-1];
+unsigned long epb_address_model(const void *pointer) { return (unsigned long)pointer; }
 """
 
 

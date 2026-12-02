@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T22:48:28.450344+00:00",
+  "observed_utc": "2026-12-02T22:58:34.585360+00:00",
   "status": "partial_manual_site_review",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "production_authored_byte_credit": 0,
-  "reviewed_authored_bytes_unregistered": 426,
+  "reviewed_authored_bytes_unregistered": 548,
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
-  "compiled_object_sha256": "de8239107bff69efcd4cb1ae8c2635aa2e9b53c64f333bf76f49b78aff3b95e0",
+  "compiled_object_sha256": "4c4ea1810731e76589cb6982605bac8490c4f94562e566897d61129406af198c",
   "source_sha256": {
-    "engine.c": "746f7c3b00ef25871173b52c1b4bf0d38bfe0c8c2e0ce50972bff546868b9cc2",
+    "engine.c": "2f08d423713bbf816ffcd9a340b6f2fda7e6cf2d83da65513a075d8e81e62ec2",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
   "declarations": {
@@ -202,6 +202,30 @@
       "arithmetic_status": "normalized_wrapped_word_operations",
       "shared_epilogue_offset": 71471,
       "frame": "36 bytes below entry ESP: ESI/EDI/EBP12, locals16, saved EAX/EDX8. ADD ESP24 then shared POP EBP/EDI/ESI/RET24 consumes six stack arguments. All local exits use this tail; no invented C return value."
+    },
+    {
+      "name": "initfastcolorlookup",
+      "offset": 94020,
+      "bytes": 490,
+      "code_sha256": "ae0b38d26b4537de9f5067a2bfb6f217c68dd291f9dbb4d3c9fb305e5985a32d",
+      "source_body_sha256": "56dbf5e6108f10aec608adcf115fd2e9da1c6915e54388ee10302b6591f6b865",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations_and_reverse_cursor",
+      "shared_epilogue_offset": 32376,
+      "frame": "20 bytes below entry ESP: ECX/ESI/EDI/EBP16 plus saved EAX4. Shared ADD ESP4/POP4/RET restores all saves."
+    },
+    {
+      "name": "getclosestcol",
+      "offset": 94510,
+      "bytes": 478,
+      "code_sha256": "8c6243158fa5a9a9fd28aa08c52a061fe4dea5c50ffabb6b491e8b16aa5b27ea",
+      "source_body_sha256": "89d5718d0f45607ce8ab535062850335875a27989aeb9aaf0406b849af3ae75c",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations_and_reverse_cursor",
+      "shared_epilogue_offset": 17990,
+      "frame": "36 bytes below entry ESP: ECX/ESI/EDI/EBP16, locals16, saved EAX4. Both exits share ADD ESP20/POP4/RET."
     }
   ],
   "spans": [
@@ -1849,6 +1873,350 @@
         }
       ],
       "relocations": []
+    },
+    {
+      "function": "initfastcolorlookup",
+      "offset": 94132,
+      "bytes": "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa",
+      "length": 61,
+      "declaration": "pragmas.h:1428:clearbufbyte",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7022,
+        "column": 2
+      },
+      "native_line_candidates": [
+        94203
+      ],
+      "instructions": [
+        {
+          "offset": 94132,
+          "mnemonic": "cmp",
+          "operands": "ecx, 4"
+        },
+        {
+          "offset": 94135,
+          "mnemonic": "jae",
+          "operands": "0x16fc6"
+        },
+        {
+          "offset": 94137,
+          "mnemonic": "test",
+          "operands": "cl, 1"
+        },
+        {
+          "offset": 94140,
+          "mnemonic": "je",
+          "operands": "0x16fbf"
+        },
+        {
+          "offset": 94142,
+          "mnemonic": "stosb",
+          "operands": "byte ptr es:[edi], al"
+        },
+        {
+          "offset": 94143,
+          "mnemonic": "shr",
+          "operands": "ecx, 1"
+        },
+        {
+          "offset": 94145,
+          "mnemonic": "rep stosw",
+          "operands": "word ptr es:[edi], ax"
+        },
+        {
+          "offset": 94148,
+          "mnemonic": "jmp",
+          "operands": "0x16ff1"
+        },
+        {
+          "offset": 94150,
+          "mnemonic": "test",
+          "operands": "edi, 1"
+        },
+        {
+          "offset": 94156,
+          "mnemonic": "je",
+          "operands": "0x16fd0"
+        },
+        {
+          "offset": 94158,
+          "mnemonic": "stosb",
+          "operands": "byte ptr es:[edi], al"
+        },
+        {
+          "offset": 94159,
+          "mnemonic": "dec",
+          "operands": "ecx"
+        },
+        {
+          "offset": 94160,
+          "mnemonic": "test",
+          "operands": "edi, 2"
+        },
+        {
+          "offset": 94166,
+          "mnemonic": "je",
+          "operands": "0x16fdd"
+        },
+        {
+          "offset": 94168,
+          "mnemonic": "stosw",
+          "operands": "word ptr es:[edi], ax"
+        },
+        {
+          "offset": 94170,
+          "mnemonic": "sub",
+          "operands": "ecx, 2"
+        },
+        {
+          "offset": 94173,
+          "mnemonic": "mov",
+          "operands": "ebx, ecx"
+        },
+        {
+          "offset": 94175,
+          "mnemonic": "shr",
+          "operands": "ecx, 2"
+        },
+        {
+          "offset": 94178,
+          "mnemonic": "rep stosd",
+          "operands": "dword ptr es:[edi], eax"
+        },
+        {
+          "offset": 94180,
+          "mnemonic": "test",
+          "operands": "bl, 2"
+        },
+        {
+          "offset": 94183,
+          "mnemonic": "je",
+          "operands": "0x16feb"
+        },
+        {
+          "offset": 94185,
+          "mnemonic": "stosw",
+          "operands": "word ptr es:[edi], ax"
+        },
+        {
+          "offset": 94187,
+          "mnemonic": "test",
+          "operands": "bl, 1"
+        },
+        {
+          "offset": 94190,
+          "mnemonic": "je",
+          "operands": "0x16ff1"
+        },
+        {
+          "offset": 94192,
+          "mnemonic": "stosb",
+          "operands": "byte ptr es:[edi], al"
+        }
+      ],
+      "internal_branches": [
+        {
+          "from_offset": 94135,
+          "to_offset": 94150
+        },
+        {
+          "from_offset": 94140,
+          "to_offset": 94143
+        },
+        {
+          "from_offset": 94148,
+          "to_offset": 94193
+        },
+        {
+          "from_offset": 94156,
+          "to_offset": 94160
+        },
+        {
+          "from_offset": 94166,
+          "to_offset": 94173
+        },
+        {
+          "from_offset": 94183,
+          "to_offset": 94187
+        },
+        {
+          "from_offset": 94190,
+          "to_offset": 94193
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "function": "initfastcolorlookup",
+      "offset": 94210,
+      "bytes": "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa",
+      "length": 61,
+      "declaration": "pragmas.h:1428:clearbufbyte",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7023,
+        "column": 2
+      },
+      "native_line_candidates": [],
+      "instructions": [
+        {
+          "offset": 94210,
+          "mnemonic": "cmp",
+          "operands": "ecx, 4"
+        },
+        {
+          "offset": 94213,
+          "mnemonic": "jae",
+          "operands": "0x17014"
+        },
+        {
+          "offset": 94215,
+          "mnemonic": "test",
+          "operands": "cl, 1"
+        },
+        {
+          "offset": 94218,
+          "mnemonic": "je",
+          "operands": "0x1700d"
+        },
+        {
+          "offset": 94220,
+          "mnemonic": "stosb",
+          "operands": "byte ptr es:[edi], al"
+        },
+        {
+          "offset": 94221,
+          "mnemonic": "shr",
+          "operands": "ecx, 1"
+        },
+        {
+          "offset": 94223,
+          "mnemonic": "rep stosw",
+          "operands": "word ptr es:[edi], ax"
+        },
+        {
+          "offset": 94226,
+          "mnemonic": "jmp",
+          "operands": "0x1703f"
+        },
+        {
+          "offset": 94228,
+          "mnemonic": "test",
+          "operands": "edi, 1"
+        },
+        {
+          "offset": 94234,
+          "mnemonic": "je",
+          "operands": "0x1701e"
+        },
+        {
+          "offset": 94236,
+          "mnemonic": "stosb",
+          "operands": "byte ptr es:[edi], al"
+        },
+        {
+          "offset": 94237,
+          "mnemonic": "dec",
+          "operands": "ecx"
+        },
+        {
+          "offset": 94238,
+          "mnemonic": "test",
+          "operands": "edi, 2"
+        },
+        {
+          "offset": 94244,
+          "mnemonic": "je",
+          "operands": "0x1702b"
+        },
+        {
+          "offset": 94246,
+          "mnemonic": "stosw",
+          "operands": "word ptr es:[edi], ax"
+        },
+        {
+          "offset": 94248,
+          "mnemonic": "sub",
+          "operands": "ecx, 2"
+        },
+        {
+          "offset": 94251,
+          "mnemonic": "mov",
+          "operands": "ebx, ecx"
+        },
+        {
+          "offset": 94253,
+          "mnemonic": "shr",
+          "operands": "ecx, 2"
+        },
+        {
+          "offset": 94256,
+          "mnemonic": "rep stosd",
+          "operands": "dword ptr es:[edi], eax"
+        },
+        {
+          "offset": 94258,
+          "mnemonic": "test",
+          "operands": "bl, 2"
+        },
+        {
+          "offset": 94261,
+          "mnemonic": "je",
+          "operands": "0x17039"
+        },
+        {
+          "offset": 94263,
+          "mnemonic": "stosw",
+          "operands": "word ptr es:[edi], ax"
+        },
+        {
+          "offset": 94265,
+          "mnemonic": "test",
+          "operands": "bl, 1"
+        },
+        {
+          "offset": 94268,
+          "mnemonic": "je",
+          "operands": "0x1703f"
+        },
+        {
+          "offset": 94270,
+          "mnemonic": "stosb",
+          "operands": "byte ptr es:[edi], al"
+        }
+      ],
+      "internal_branches": [
+        {
+          "from_offset": 94213,
+          "to_offset": 94228
+        },
+        {
+          "from_offset": 94218,
+          "to_offset": 94221
+        },
+        {
+          "from_offset": 94226,
+          "to_offset": 94271
+        },
+        {
+          "from_offset": 94234,
+          "to_offset": 94238
+        },
+        {
+          "from_offset": 94244,
+          "to_offset": 94251
+        },
+        {
+          "from_offset": 94261,
+          "to_offset": 94265
+        },
+        {
+          "from_offset": 94268,
+          "to_offset": 94271
+        }
+      ],
+      "relocations": []
     }
   ],
   "shared_epilogue": {
@@ -1903,21 +2271,22 @@
     },
     "clearbufbyte": {
       "inputs": "EDI=initialized wrapped screen address, ECX=unsigned byte-count word, EAX=0xffffffff.",
-      "operation": "All61 bytes retained, including both length/alignment paths and 7 branches to internal boundaries/span end. STOS consumes ES:EDI and original DF; EDI/ECX and the long-path EBX remainder change, EAX/EDX/ESI/EBP/ESP stay unchanged. No stack or fixups in this span. Rendering ES/DF and storage validity remain open; negative C count words are not capped or silently reinterpreted as a smaller request."
+      "operation": "All61 bytes retained, including both length/alignment paths and 7 branches to internal boundaries/span end. STOS consumes ES:EDI and original DF; EDI/ECX and the long-path EBX remainder change, EAX/EDX/ESI/EBP/ESP stay unchanged. No stack or fixups in this span. Rendering ES/DF and storage validity remain open; negative C count words are not capped or silently reinterpreted as a smaller request.",
+      "palette_inputs": "Two additional sites initialize EDI=colhere/colhead, ECX125/1000 and EAX0; same61-byte instruction body, no relocations within either span. Native flat ES/DF0 integration remains required."
     }
   },
   "limitations": [
-    "Thirty-five authored spans in ten functions total426 bytes; four additional bodies have zero authored sites. Other bodies/sites and returning native memory-overflow representation remain unreviewed.",
+    "Thirty-seven authored spans in eleven functions total548 bytes; five additional bodies have zero authored sites. Other bodies/sites and returning native memory-overflow representation remain unreviewed.",
     "This is not the production inline_assembly schema and cannot grant C or authored-byte attribution.",
     "Complete original sections, globals, BSS and both linked placements are separately qualified.",
     "Native line candidates include surrounding C setup and are not used as authored boundaries."
   ],
   "profile_reaffirmation": {
     "previous_source_sha256": {
-      "engine.c": "ae9ad0005d377fa44e3702214fb68672286ee3b0033eafe20d88746549d05058",
+      "engine.c": "746f7c3b00ef25871173b52c1b4bf0d38bfe0c8c2e0ce50972bff546868b9cc2",
       "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
     },
-    "reason": "Fourteen new rows in krand/getpalookup/preparemirror leave all eleven prior bodies,31 spans/353 bytes and shared tails unchanged. Three scale spans and clearbufbyte add73 authored bytes; no production credit."
+    "reason": "Sixteen new palette rows preserve all fourteen prior bodies,35 spans/426 bytes and shared tails. Two clearbufbyte spans add122 authored bytes; no production credit."
   },
   "shared_epilogues": [
     {
@@ -1952,7 +2321,8 @@
       "offset": 17990,
       "bytes": "83c4145d5f5e59c3",
       "functions": [
-        "keepaway"
+        "keepaway",
+        "getclosestcol"
       ]
     },
     {
@@ -1975,6 +2345,13 @@
       "functions": [
         "preparemirror"
       ]
+    },
+    {
+      "offset": 32376,
+      "bytes": "83c4045d5f5e59c3",
+      "functions": [
+        "initfastcolorlookup"
+      ]
     }
   ],
   "function_arithmetic_contracts": {
@@ -1989,12 +2366,14 @@
     "cansee": "Nine rows normalize all ray/wall coordinate differences, three determinants and three interpolated sums. Signed bot>0 and0<=t<bot tests bound divscale24 to0..2^24-1; signed32 products in mulscale24 fit signed64 before bit extraction. Coincident x/y returns sect1==sect2 before any sector/worklist access, including otherwise invalid sector numbers; no new sector-index precondition is added there. On traversal paths, valid sector/wall links and writable local slope outputs are separate memory requirements. Deduplication bounds worklist length by reachable sectors, not by512: a native513-sector witness returns1 after overwriting colnext[0] low16. Complete registration requires a faithful raw-memory access representation ; a new cap/widened array cannot silently replace this continuation.",
     "krand": "Unsigned32 multiplication by27584621 and increment model all2^32 input seed words; signed32 cast stores the same representation. The logical16-bit shift returns0..65535. Five decoded native instructions, no authored helper, two randomseed fixups, no frame; EAX result, other GP and ESP preserved. Global seed object is owned; no game-seed selection restriction. Full engine remains unregistered.",
     "getpalookup": "Signed SAR8 follows the pinned native implementation. Sum wraps unsigned32 and is interpreted signed32 before max0/min(numpalookups-1); both repeated macro evaluations are pure under the original single-threaded/no-signal contract. Short count minus1 always fits signed32, including nonpositive counts: original possibly negative return is retained. No table access or authored helper. Eight-byte EBX/ECX save frame restored on both RET paths; EAX result. No new initialization or positive-count precondition.",
-    "preparemirror": "All coordinate/projection/angle/horizon/address/count arithmetic normalized modulo32, retaining signed comparisons and SAR. j==0 returns before outputs; nonzero negative j and possible scale IDIV overflow still reach native helpers. Stores remain tposx,tposy,tang then mirror globals; long output aliases retain their order. Three scale spans and one61-byte clearbufbyte span remain authored. Valid wall/point2/sector/output objects, ES/DF rendering context, ylookup/screen extent, public return/caller use and broader initialization remain open integration gates. No worklist capacity assumption or new bounds guard."
+    "preparemirror": "All coordinate/projection/angle/horizon/address/count arithmetic normalized modulo32, retaining signed comparisons and SAR. j==0 returns before outputs; nonzero negative j and possible scale IDIV overflow still reach native helpers. Stores remain tposx,tposy,tang then mirror globals; long output aliases retain their order. Three scale spans and one61-byte clearbufbyte span remain authored. Valid wall/point2/sector/output objects, ES/DF rendering context, ylookup/screen extent, public return/caller use and broader initialization remain open integration gates. No worklist capacity assumption or new bounds guard.",
+    "initfastcolorlookup": "Three distance-table products wrap unsigned32 for all scale words. i64..0 gives j=(64-i)^2 before each store,0..4096; final unused update j4225, so recurrence itself is representable. Both symmetric indexes cover0..128. The reverse palette cursor forms its final before-base value by checked flat32 address subtraction, never by out-of-bounds C pointer arithmetic. All256 reads use offsets765,762,...0 and three-byte records. Declared char is unsigned8 under the pinned model. For palette components0..63 the bucket index is73..584, within colhead[1000]/colhere[125]; range/initialization and ES/DF are caller integration gates, not newly enforced restrictions. colnext links point to a previously visited higher index or -1. Full memory/API return/caller acceptance remains open.",
+    "getclosestcol": "Signed SAR3, grid/index arithmetic, mindist increment, component complements and four accumulated distance additions retain low32 words with explicit unsigned operations. Fixed k26..-1 and fallback i255..-1 do not overflow; fallback final pointer update uses integer address subtraction without dereference. Under separately stated6-bit palette/query and unchanged initialized lookup graph, bucket/neighbor/table indexes and finite chains are locally bounded. That conditional proof does not exclude the known cansee mutation or establish all native public inputs. No chain cap, scale restriction or new component clamp. No authored helpers; EAX result with ECX/ESI/EDI/EBP restored through shared tail. Whole-engine memory/initialization/return integration remains open."
   },
-  "reviewed_zero_authored_function_bodies": 4,
+  "reviewed_zero_authored_function_bodies": 5,
   "lookup_review": {
     "ledger": "SHARED-ENGINE-LOOKUPS.json",
-    "sha256": "91384784a053a4ff191eb06ce4182b78458285d500f823108afdde9792e226b3",
+    "sha256": "28dd6522101127442b1055653b3da2996b6978f4f48f1d8ecfead6ba05332b43",
     "reviewer": "tools/review_engine_lookups.py",
     "scope": "Pinned local initializer and lookup bounds only"
   },
@@ -2004,5 +2383,26 @@
     "sha256": "c31a6efa0d2cc6e4113c4a1eeb2602cf39bca1bc572ca74a0e1d07ae3c1e5bb6",
     "driver": "tools/probe_visibility_capacity.py",
     "result": "Both original placements:513 sectors/2052 walls,write index512 value512 into colnext[0] low16,normal return1;512-sector controls stay in bounds."
+  },
+  "pointer_model": {
+    "ptrmod": {
+      "source_sha256": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
+      "object_sha256": "863f00c2dc53863ca2f6dcfe422dc7ab187c1596dce101065304622cb4a2e5fa",
+      "log_sha256": "c61f2cc704304c9560e0c57ecda342b26edddd775cd72bd227d5bcbee1274139",
+      "code_hex": "c3",
+      "contract": "Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions."
+    },
+    "addrmod": {
+      "source_sha256": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
+      "object_sha256": "88f29c3da8c2fef457bcba6d485a3c0dedffa2b661a2e652886ab0ddfa2850d8",
+      "log_sha256": "bdd51609aec2db7a34e7719acc5716b10f5578b4b18b7f879c4b3e7c4c3164ec",
+      "code_hex": "c3",
+      "contract": "Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement."
+    }
+  },
+  "color_review": {
+    "ledger": "SHARED-ENGINE-COLORS.json",
+    "sha256": "c3d0ec1181ec35e53a9cc66829a8918a7aa8e9f5db3ed7a2fdaeeb29778a23ec",
+    "production_credit": 0
   }
 }
