@@ -589,7 +589,145 @@ CLIPPING_REWRITES = [
         "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
     }
 ]
-REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES)
+RAY_REWRITES = [
+    {
+        "id": "keepaway-x-difference",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "dx = clipit[w].x2-x1;",
+        "after": "dx = (long)((unsigned long)clipit[w].x2-(unsigned long)x1);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "keepaway-y-difference",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "dy = clipit[w].y2-y1;",
+        "after": "dy = (long)((unsigned long)clipit[w].y2-(unsigned long)y1);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "keepaway-normal-negation",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "ox = ksgn(-dy);",
+        "after": "ox = ksgn((long)(0UL-(unsigned long)dy));",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "keepaway-side-test",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "if (dx*(*y-y1) > (*x-x1)*dy)",
+        "after": "if ((long)((unsigned long)dx*(unsigned long)((long)((unsigned long)*y-(unsigned long)y1))) > (long)((unsigned long)((long)((unsigned long)*x-(unsigned long)x1))*(unsigned long)dy))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "keepaway-point-update",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "if (first == 0) *x += ox; else *y += oy;",
+        "after": "if (first == 0) *x = (long)((unsigned long)*x+(unsigned long)ox); else *y = (long)((unsigned long)*y+(unsigned long)oy);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-x-edge",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "x21 = x2-x1;",
+        "after": "x21 = (long)((unsigned long)x2-(unsigned long)x1);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-y-edge",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "y21 = y2-y1;",
+        "after": "y21 = (long)((unsigned long)y2-(unsigned long)y1);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-numerator",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "topu = x21*(y3-y1) - (x3-x1)*y21;",
+        "after": "topu = (long)((unsigned long)x21*(unsigned long)((long)((unsigned long)y3-(unsigned long)y1))-(unsigned long)((long)((unsigned long)x3-(unsigned long)x1))*(unsigned long)y21);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-endpoint-side",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "if (x21*(*y4-y1) > (*x4-x1)*y21)",
+        "after": "if ((long)((unsigned long)x21*(unsigned long)((long)((unsigned long)*y4-(unsigned long)y1))) > (long)((unsigned long)((long)((unsigned long)*x4-(unsigned long)x1))*(unsigned long)y21))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-ray-differences",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "x43 = *x4-x3; y43 = *y4-y3;",
+        "after": "x43 = (long)((unsigned long)*x4-(unsigned long)x3); y43 = (long)((unsigned long)*y4-(unsigned long)y3);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-edge-side-1",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "if (x43*(y1-y3) > (x1-x3)*y43)",
+        "after": "if ((long)((unsigned long)x43*(unsigned long)((long)((unsigned long)y1-(unsigned long)y3))) > (long)((unsigned long)((long)((unsigned long)x1-(unsigned long)x3))*(unsigned long)y43))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-edge-side-2",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "if (x43*(y2-y3) <= (x2-x3)*y43)",
+        "after": "if ((long)((unsigned long)x43*(unsigned long)((long)((unsigned long)y2-(unsigned long)y3))) <= (long)((unsigned long)((long)((unsigned long)x2-(unsigned long)x3))*(unsigned long)y43))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-denominator",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "bot = x43*y21 - x21*y43;",
+        "after": "bot = (long)((unsigned long)x43*(unsigned long)y21-(unsigned long)x21*(unsigned long)y43);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-x-result",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "nintx = x3 + scale(x43,topu,bot);",
+        "after": "nintx = (long)((unsigned long)x3+(unsigned long)scale(x43,topu,bot));",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-y-result",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "ninty = y3 + scale(y43,topu,bot);",
+        "after": "ninty = (long)((unsigned long)y3+(unsigned long)scale(y43,topu,bot));",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-retry-side",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "while (x21*(ninty-y1) <= (nintx-x1)*y21)",
+        "after": "while ((long)((unsigned long)x21*(unsigned long)((long)((unsigned long)ninty-(unsigned long)y1))) <= (long)((unsigned long)((long)((unsigned long)nintx-(unsigned long)x1))*(unsigned long)y21))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    },
+    {
+        "id": "raytrace-distance-test",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "if (klabs(x3-nintx)+klabs(y3-ninty) < klabs(x3-*x4)+klabs(y3-*y4))",
+        "after": "if ((long)((unsigned long)klabs((long)((unsigned long)x3-(unsigned long)nintx))+(unsigned long)klabs((long)((unsigned long)y3-(unsigned long)ninty))) < (long)((unsigned long)klabs((long)((unsigned long)x3-(unsigned long)*x4))+(unsigned long)klabs((long)((unsigned long)y3-(unsigned long)*y4))))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+    }
+]
+REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES) + tuple(RAY_REWRITES)
 
 WORD_MODEL_SOURCE = b"""/* Research-only pinned DOS representation check; never inserted in ENGINE.C. */
 typedef char WordModelCheck[(sizeof(long)==4 && sizeof(unsigned long)==4 && sizeof(int)==4 && sizeof(short)==2 && ~0L==-1L && (long)0xffffffffUL==-1L && (long)0x80000000UL==(-2147483647L-1L))?1:-1];

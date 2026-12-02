@@ -153,3 +153,11 @@ python tools/review_engine_lookups.py --build work/shared-engine/compile-2026120
 ```
 
 Full regression acceptance passes 81 tests and both fixed production executable identities. The local review is not a general square-root emulator or proof that every engine caller obeys initialization order.
+
+## Keepaway and ray-trace arithmetic/fault review (2026-12-02)
+
+The recipe now has 87 scoped arithmetic rows in fourteen functions. Seventeen new rows define coordinate differences, determinants, point updates and signed Manhattan-distance comparisons without C overflow. The first complete profile reproduces every section, all 473 definitions, fixups, storage and both placements. Current retained profile: work/shared-engine/compile-20261202T215502916790Z.
+
+Ten new manual spans add60 authored bytes: two ksgn, six klabs and two scale operations. All 27 spans/325 bytes have complete source/declaration/code/frame pins; two further complete clipping bodies have no authored instructions. klabs(INT_MIN) remains negative; ksgn returns the original -1/0/+1 word. Hardware IDIV overflow, possible keepaway nontermination, original retry limit and output aliases/store order remain unchanged. clipit[512] and its unchecked addclipline count require a separate producer/map or faithful-memory proof; no guard or narrowed native domain is invented.
+
+The lookup initializer review and fifteen compiler word-output sites are reaffirmed unchanged for this profile. Running review_engine_lookups.py against this current profile verifies the same initialized-table hashes and all-word bounds. Older retained arithmetic profiles require their matching recipe revision; the current qualifier rebuilds the latest staged profile from the original six Git blobs. Full regression acceptance passes81 tests and both production identities. The engine remains unregistered with zero production credit pending the remaining whole-section review gates.

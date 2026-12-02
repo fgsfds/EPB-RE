@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T21:15:40.085624+00:00",
+  "observed_utc": "2026-12-02T21:58:21.755280+00:00",
   "status": "qualified_research_intrinsic_substitution",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "authored_bytes_replaced_by_compiler_per_release": 30,
   "site_count": 15,
-  "compiled_object_sha256": "7b57251e1b674795e1e6fef8c3d96ffa298e14cab3513388ab001a70ef9a5283",
+  "compiled_object_sha256": "eae0ab2cf7df9fceff265a79ca2cadc3297f82d899ec0cb806eead5f299e0a4d",
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
   "source_sha256": {
-    "engine.c": "312d3a904372fc104f022dea5e65f137d19ddd801004d6ed405264c44633ba45",
+    "engine.c": "38901da663b605c707ef03fa116f473c67e3a06c3871c4ca81e6512f121a4d11",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
-  "transformed_preprocessor_sha256": "4da5d6cb6d3e243670c71cf17ceb47ed6704dc6210c91f26b9f397e0d13b75a6",
-  "input_manifest_sha256": "6a5555a743632cdd45d9cd677758c0edf698c7bc9d296a2c27bfb9755e314935",
+  "transformed_preprocessor_sha256": "75a8dbd7744cd80a4e6df7c61da207f5980b85ffb91edfa5f23847106729af4e",
+  "input_manifest_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
   "functions": [
     {
       "name": "nextpage",
@@ -852,9 +852,9 @@
   ],
   "profile_reaffirmation": {
     "previous_source_sha256": {
-      "engine.c": "4bc3040eeb4fb552d41e124a6e14da3662d32c77daee6fa80fa615fc5b974aae",
+      "engine.c": "312d3a904372fc104f022dea5e65f137d19ddd801004d6ed405264c44633ba45",
       "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
     },
-    "reason": "The18 clipping arithmetic rows change none of the seven source bodies containing15 reviewed compiler word-output calls. Bodies/header, complete CODE and bindings rechecked unchanged;no production credit."
+    "reason": "The17 keepaway/raytrace rows leave all seven bodies containing15 compiler word-output calls unchanged. Bodies/header and complete CODE/bindings rechecked;no production credit."
   }
 }

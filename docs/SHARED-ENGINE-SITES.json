@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T21:40:20.365030+00:00",
+  "observed_utc": "2026-12-02T21:58:21.755280+00:00",
   "status": "partial_manual_site_review",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "production_authored_byte_credit": 0,
-  "reviewed_authored_bytes_unregistered": 265,
+  "reviewed_authored_bytes_unregistered": 325,
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
-  "compiled_object_sha256": "7b57251e1b674795e1e6fef8c3d96ffa298e14cab3513388ab001a70ef9a5283",
+  "compiled_object_sha256": "eae0ab2cf7df9fceff265a79ca2cadc3297f82d899ec0cb806eead5f299e0a4d",
   "source_sha256": {
-    "engine.c": "312d3a904372fc104f022dea5e65f137d19ddd801004d6ed405264c44633ba45",
+    "engine.c": "38901da663b605c707ef03fa116f473c67e3a06c3871c4ca81e6512f121a4d11",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
   "declarations": {
@@ -21,7 +21,9 @@
     "pragmas.h:1241:divscale16": "36761ac41ed0e990a0c28e56da0266731ad0525c7d2995bc77a7fc7dda5788c9",
     "pragmas.h:116:mulscale16": "1eb294fbe9cd3ead5c8b172c37a0b1824ec885f6bd3d09ca0c4a2179ab2b0187",
     "pragmas.h:386:dmulscale14": "7ebdd86229c5b6fdc6803b282ee3697d5a76a93877a256d3ce55a432e2925fd6",
-    "engine.c:351:msqrtasm": "9492bdbd5729131ce375c8957e8b2029b27061691078a98b42d12c82286338f0"
+    "engine.c:351:msqrtasm": "9492bdbd5729131ce375c8957e8b2029b27061691078a98b42d12c82286338f0",
+    "pragmas.h:1689:ksgn": "57b5502934fde91c93ff81cc0f9da9bfbb041123ac496476bb71f46566788d68",
+    "pragmas.h:1682:klabs": "5ed1d04032ed2f0c939213f754a8e57d26ccb79a6a35fbf14603ca23a1720276"
   },
   "functions": [
     {
@@ -129,6 +131,30 @@
       "local_body_review": "All counters, shifts, array writes and the native primitive result range proved for the4096 actual initializer inputs; loadtables direct call ignores the implicit return. Other API/caller ordering remains open.",
       "shared_epilogue_offset": 29474,
       "frame": "24 bytes below entry ESP: saved EBX/ECX/EDX/ESI/EDI and four-byte local. Local ADD ESP,4 then shared POP EDI/ESI/EDX/ECX/EBX/RET at0x7322 restores both loop exit and caller stack."
+    },
+    {
+      "name": "keepaway",
+      "offset": 71477,
+      "bytes": 163,
+      "code_sha256": "95f133533b21d1e75c83411002d741ab4a7b1aacaaf3c57d49497c8473980cfa",
+      "source_body_sha256": "253b5290f487f3f64979f1040a3cc5288620a88ec6be8561fe1ebfb32934ff73",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations",
+      "shared_epilogue_offset": 17990,
+      "frame": "36 bytes below entry ESP: saved ECX/ESI/EDI/EBP plus20 locals; the successful side test jumps to shared ADD ESP,20/pop-four/RET."
+    },
+    {
+      "name": "raytrace",
+      "offset": 71640,
+      "bytes": 510,
+      "code_sha256": "c2c1499fb32a499ddbcb0d920d9d65ead1ce588efd355455310b676499df4707",
+      "source_body_sha256": "0334e512f71827372ca7954fe4fc60913a3b462bb8976d07e455888c0902a7fa",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations",
+      "shared_epilogue_offset": 72143,
+      "frame": "60 bytes below entry ESP: saved ESI/EDI/EBP plus32 locals and four saved register arguments. ADD ESP,48/pop-three/RET restores every returning path."
     }
   ],
   "spans": [
@@ -1024,6 +1050,376 @@
         }
       ],
       "relocations": []
+    },
+    {
+      "function": "keepaway",
+      "offset": 71537,
+      "bytes": "01db19c039d81400",
+      "length": 8,
+      "declaration": "pragmas.h:1689:ksgn",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5319,
+        "column": 7
+      },
+      "native_line_candidates": [
+        71562
+      ],
+      "instructions": [
+        {
+          "offset": 71537,
+          "mnemonic": "add",
+          "operands": "ebx, ebx"
+        },
+        {
+          "offset": 71539,
+          "mnemonic": "sbb",
+          "operands": "eax, eax"
+        },
+        {
+          "offset": 71541,
+          "mnemonic": "cmp",
+          "operands": "eax, ebx"
+        },
+        {
+          "offset": 71543,
+          "mnemonic": "adc",
+          "operands": "al, 0"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "keepaway",
+      "offset": 71551,
+      "bytes": "01db19c039d81400",
+      "length": 8,
+      "declaration": "pragmas.h:1689:ksgn",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5319,
+        "column": 49
+      },
+      "native_line_candidates": [
+        71562
+      ],
+      "instructions": [
+        {
+          "offset": 71551,
+          "mnemonic": "add",
+          "operands": "ebx, ebx"
+        },
+        {
+          "offset": 71553,
+          "mnemonic": "sbb",
+          "operands": "eax, eax"
+        },
+        {
+          "offset": 71555,
+          "mnemonic": "cmp",
+          "operands": "eax, ebx"
+        },
+        {
+          "offset": 71557,
+          "mnemonic": "adc",
+          "operands": "al, 0"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "keepaway",
+      "offset": 71564,
+      "bytes": "85c07902f7d8",
+      "length": 6,
+      "declaration": "pragmas.h:1682:klabs",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5320,
+        "column": 11
+      },
+      "native_line_candidates": [
+        71587
+      ],
+      "instructions": [
+        {
+          "offset": 71564,
+          "mnemonic": "test",
+          "operands": "eax, eax"
+        },
+        {
+          "offset": 71566,
+          "mnemonic": "jns",
+          "operands": "0x11792"
+        },
+        {
+          "offset": 71568,
+          "mnemonic": "neg",
+          "operands": "eax"
+        }
+      ],
+      "internal_branches": [
+        {
+          "offset": 71566,
+          "target": 71570
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "function": "keepaway",
+      "offset": 71576,
+      "bytes": "85c07902f7d8",
+      "length": 6,
+      "declaration": "pragmas.h:1682:klabs",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5320,
+        "column": 24
+      },
+      "native_line_candidates": [
+        71587
+      ],
+      "instructions": [
+        {
+          "offset": 71576,
+          "mnemonic": "test",
+          "operands": "eax, eax"
+        },
+        {
+          "offset": 71578,
+          "mnemonic": "jns",
+          "operands": "0x1179e"
+        },
+        {
+          "offset": 71580,
+          "mnemonic": "neg",
+          "operands": "eax"
+        }
+      ],
+      "internal_branches": [
+        {
+          "offset": 71578,
+          "target": 71582
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "function": "raytrace",
+      "offset": 71972,
+      "bytes": "f7eaf7f9",
+      "length": 4,
+      "declaration": "pragmas.h:14:scale",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5351,
+        "column": 52
+      },
+      "native_line_candidates": [
+        71988
+      ],
+      "instructions": [
+        {
+          "offset": 71972,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 71974,
+          "mnemonic": "idiv",
+          "operands": "ecx"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "raytrace",
+      "offset": 71990,
+      "bytes": "f7eaf7f9",
+      "length": 4,
+      "declaration": "pragmas.h:14:scale",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5352,
+        "column": 52
+      },
+      "native_line_candidates": [
+        72026
+      ],
+      "instructions": [
+        {
+          "offset": 71990,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 71992,
+          "mnemonic": "idiv",
+          "operands": "ecx"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "raytrace",
+      "offset": 72039,
+      "bytes": "85c07902f7d8",
+      "length": 6,
+      "declaration": "pragmas.h:1682:klabs",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5356,
+        "column": 29
+      },
+      "native_line_candidates": [
+        72107
+      ],
+      "instructions": [
+        {
+          "offset": 72039,
+          "mnemonic": "test",
+          "operands": "eax, eax"
+        },
+        {
+          "offset": 72041,
+          "mnemonic": "jns",
+          "operands": "0x1196d"
+        },
+        {
+          "offset": 72043,
+          "mnemonic": "neg",
+          "operands": "eax"
+        }
+      ],
+      "internal_branches": [
+        {
+          "offset": 72041,
+          "target": 72045
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "function": "raytrace",
+      "offset": 72053,
+      "bytes": "85c07902f7d8",
+      "length": 6,
+      "declaration": "pragmas.h:1682:klabs",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5356,
+        "column": 98
+      },
+      "native_line_candidates": [
+        72107
+      ],
+      "instructions": [
+        {
+          "offset": 72053,
+          "mnemonic": "test",
+          "operands": "eax, eax"
+        },
+        {
+          "offset": 72055,
+          "mnemonic": "jns",
+          "operands": "0x1197b"
+        },
+        {
+          "offset": 72057,
+          "mnemonic": "neg",
+          "operands": "eax"
+        }
+      ],
+      "internal_branches": [
+        {
+          "offset": 72055,
+          "target": 72059
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "function": "raytrace",
+      "offset": 72075,
+      "bytes": "85c07902f7d8",
+      "length": 6,
+      "declaration": "pragmas.h:1682:klabs",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5356,
+        "column": 177
+      },
+      "native_line_candidates": [
+        72107
+      ],
+      "instructions": [
+        {
+          "offset": 72075,
+          "mnemonic": "test",
+          "operands": "eax, eax"
+        },
+        {
+          "offset": 72077,
+          "mnemonic": "jns",
+          "operands": "0x11991"
+        },
+        {
+          "offset": 72079,
+          "mnemonic": "neg",
+          "operands": "eax"
+        }
+      ],
+      "internal_branches": [
+        {
+          "offset": 72077,
+          "target": 72081
+        }
+      ],
+      "relocations": []
+    },
+    {
+      "function": "raytrace",
+      "offset": 72091,
+      "bytes": "85c07902f7d8",
+      "length": 6,
+      "declaration": "pragmas.h:1682:klabs",
+      "source_call": {
+        "file": "engine.c",
+        "line": 5356,
+        "column": 244
+      },
+      "native_line_candidates": [
+        72107
+      ],
+      "instructions": [
+        {
+          "offset": 72091,
+          "mnemonic": "test",
+          "operands": "eax, eax"
+        },
+        {
+          "offset": 72093,
+          "mnemonic": "jns",
+          "operands": "0x119a1"
+        },
+        {
+          "offset": 72095,
+          "mnemonic": "neg",
+          "operands": "eax"
+        }
+      ],
+      "internal_branches": [
+        {
+          "offset": 72093,
+          "target": 72097
+        }
+      ],
+      "relocations": []
     }
   ],
   "shared_epilogue": {
@@ -1043,7 +1439,8 @@
     },
     "scale": {
       "inputs": "EAX is sign-extended heinum, EDX the initialized determinant result, ECX the nonzero shifted square-root result.",
-      "operation": "Signed IMUL followed by IDIV; normal-path EAX quotient/EDX remainder are initialized. Original nonzero-divisor and representable-quotient domain is retained; geometry/caller proof of the quotient bound remains open."
+      "operation": "Signed IMUL followed by IDIV; normal-path EAX quotient/EDX remainder are initialized. Original nonzero-divisor and representable-quotient domain is retained; geometry/caller proof of the quotient bound remains open.",
+      "machine_fault_contract": "No C division is evaluated. The native IMUL/IDIV boundary preserves hardware division faults. Raytrace filters zero bot but does not clamp quotient overflow. A mathematical quotient bound would be required before replacing this boundary with ordinary C; it is not assumed here."
     },
     "divscale24": {
       "operation": "EDX:EAX is the exact signed64 numerator topt*2^24, formed by MOV/SAR8/SHL24; IDIV EBX truncates toward zero. EAX/EDX modified; EBX/ECX/ESI/EDI/EBP/ESP preserved.",
@@ -1065,21 +1462,28 @@
       "operation": "Exactly pinned35 bytes: MOV seeds, signed CMP/JL, wrapped SUB/LEA and logical shifts, unsigned CMP carry into SBB EAX,-1, final SHR. Fifteen iterations per input; independent math.isqrt agrees for every initializer input.",
       "result": "EAX362..32765 on this input set, doubled in C to724..65530; other possible msqrtasm inputs are not qualified here.",
       "clobbers": "EAX/EBX/ECX and flags genuinely change; EDX i, ESI k, EDI j, EBP and ESP remain unchanged; no memory/fixups in the primitive."
+    },
+    "ksgn": {
+      "inputs": "Initialized signed32 EBX; keepaway passes wrapped -dy or dx.",
+      "operation": "ADD EBX,EBX sets carry from the input sign; SBB EAX,EAX initializes the complete result. CMP unsigned EAX,EBX and ADC AL,0 yield exactly -1/0/+1 for negative/zero/positive input words, including INT_MIN. EAX/EBX/flags change; other GP and ESP remain unchanged."
+    },
+    "klabs": {
+      "inputs": "Initialized signed32 EAX.",
+      "operation": "TEST/JNS/NEG returns the native low word. INT_MIN remains INT_MIN (negative), not a mathematical nonnegative magnitude. EAX/flags change; other GP and ESP are unchanged. Every six-byte branch targets its exact span end."
     }
   },
   "limitations": [
-    "Seventeen authored spans in six functions total265 bytes; two further clipping bodies have zero authored sites. Other engine bodies/sites remain unreviewed.",
+    "Twenty-seven authored spans in eight functions total325 bytes; two additional clipping bodies have zero authored sites. Other engine bodies/sites remain unreviewed.",
     "This is not the production inline_assembly schema and cannot grant C or authored-byte attribution.",
     "Complete original sections, globals, BSS and both linked placements are separately qualified.",
     "Native line candidates include surrounding C setup and are not used as authored boundaries."
   ],
   "profile_reaffirmation": {
-    "observed_utc": "2026-12-02T21:15:40.085624+00:00",
     "previous_source_sha256": {
-      "engine.c": "4bc3040eeb4fb552d41e124a6e14da3662d32c77daee6fa80fa615fc5b974aae",
+      "engine.c": "312d3a904372fc104f022dea5e65f137d19ddd801004d6ed405264c44633ba45",
       "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
     },
-    "reason": "Eighteen new rows touch only the two clipping bodies. All five prior reviewed function source bodies, declarations,16 spans/230 bytes, shared tails and complete CODE were explicitly rechecked unchanged. Two additional complete bodies have zero authored sites. No production credit."
+    "reason": "Seventeen new rows touch only keepaway/raytrace. All eight prior reviewed source bodies,17 spans/265 bytes, declarations and shared tails were checked unchanged. Ten new emitted spans add60 bytes; no production credit."
   },
   "shared_epilogues": [
     {
@@ -1109,6 +1513,20 @@
       "functions": [
         "initksqrt"
       ]
+    },
+    {
+      "offset": 17990,
+      "bytes": "83c4145d5f5e59c3",
+      "functions": [
+        "keepaway"
+      ]
+    },
+    {
+      "offset": 72143,
+      "bytes": "83c4305d5f5ec3",
+      "functions": [
+        "raytrace"
+      ]
     }
   ],
   "function_arithmetic_contracts": {
@@ -1117,13 +1535,16 @@
     "rotatepoint": "Short angle promotions with additions2048/2560 fit signed32; mask2047 bounds both indices within sintable[2048]. Signed16 coefficient promotion is defined. Wrapped x/y differences, NEG and two result sums normalized. x2/y2 may alias; no restrict introduced. Table initialization, caller output-storage and ignored/void return ABI remain integration review requirements.",
     "clipinsideboxline": "Every input is a defined signed32 word. All translation differences/sums, edge differences, distance doubling, front-test and branch products are unsigned32 modulo operations before target signed32 interpretation. Each product is separately converted before signed comparison. Every branch returns0,1 or2; final boolean<<1 is defined. No division, external pointer/array access, calls or authored declarations occur. All native memory operands are frame/argument ESP-relative, frame/restoration and RET12 match. This closes local arithmetic/ABI/memory-body review for arbitrary input words under the pinned model, without full-engine production acceptance.",
     "clipinsidebox": "Same complete modulo-word arithmetic and signed comparisons as the line routine. The packed32-byte wall record has x0,y4,point2 8; MAXWALLS8192 and the original wall array extent262144 belong to the independently owned BSS. Both wallnum and loaded point2 must index0..8191 for these C object accesses. The routine reads wall data and writes only its own frame. No new wall/distance guard, narrowing or recovery was added. Caller/map invariants remain an open integration gate.",
-    "initksqrt": "i iterates0..4095 then exits at4096; j is1,4,16,64,256,1024,4096 and k0..6. All signed shifts/additions remain nonnegative and below signed32 limits. The4096 msqrt inputs are exhaustively checked against independent exact isqrt; result<=32765 makes signed doubling<=65530. Root stores cover4096 unsigned-short entries; low shift stores cover0..4095 and high stores4096..4351, with nonnegative count fields. loadtables initialization precedes file I/O and does not depend on file success; other caller/return-use integration remains open."
+    "initksqrt": "i iterates0..4095 then exits at4096; j is1,4,16,64,256,1024,4096 and k0..6. All signed shifts/additions remain nonnegative and below signed32 limits. The4096 msqrt inputs are exhaustively checked against independent exact isqrt; result<=32765 makes signed doubling<=65530. Root stores cover4096 unsigned-short entries; low shift stores cover0..4095 and high stores4096..4351, with nonnegative count fields. loadtables initialization precedes file I/O and does not depend on file success; other caller/return-use integration remains open.",
+    "keepaway": "All coordinate differences, wrapped -dy, side products and pointed-to additions normalized. first is0/1 and XOR1 stays0/1; ksgn increments are-1/0/+1. Two writable long pointers may alias; no restrict qualifier or cap is added. Degenerate geometry may loop indefinitely, as before. w must index clipit[512]; producer/map proof and return-value-use integration remain open.",
+    "raytrace": "clipnum is signed16, so initial clipnum-1 fits signed32, including negative values; valid positive lists need clipnum<=512. cnt walks256..-1, returning before a257th pair of scale calls. Positive topu is decremented at most256 times and remains >=-255, so its original decrement is defined. bot==0 is filtered; IDIV quotient overflow remains the original machine fault. Wrapped abs arguments and both Manhattan sums are reinterpreted signed before comparison, preserving INT_MIN behavior. Two writable long outputs may alias; fallback stores x3 then y3 and successful stores retain order. addclipline has no local capacity guard; the producer bound remains an explicit integration gate. If clipnum<=0, it returns -1 without accessing clipit or either output pointer; no non-null precondition is added to that path."
   },
   "reviewed_zero_authored_function_bodies": 2,
   "lookup_review": {
     "ledger": "SHARED-ENGINE-LOOKUPS.json",
-    "sha256": "a96f2ea59b77b4310d3c921c8d82c5fde0c4aee782118b000a2bc2a309355a97",
+    "sha256": "f5e33f5109d603b6158b57e64259ed962300a64d88e741bc727df7ebfe1d7fdf",
     "reviewer": "tools/review_engine_lookups.py",
     "scope": "Pinned local initializer and lookup bounds only"
-  }
+  },
+  "document_reference_hash_convention": "Referenced JSON document SHA-256 values normalize CRLF to LF, matching committed Git text. Source/object/compiler-input hashes retain their recorded byte conventions."
 }

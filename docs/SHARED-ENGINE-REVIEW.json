@@ -14,8 +14,8 @@
     "Pragmas include unused declarations; counts are not emitted assembly bytes.",
     "The adapted view is analysis-only and must never be compiled."
   ],
-  "raw_preprocessed_sha256": "4da5d6cb6d3e243670c71cf17ceb47ed6704dc6210c91f26b9f397e0d13b75a6",
-  "analysis_view_sha256": "c76fc422a3038f5b53dbcf492360bad80f62faa4099a153f86b070c1f7d6520b",
+  "raw_preprocessed_sha256": "75a8dbd7744cd80a4e6df7c61da207f5980b85ffb91edfa5f23847106729af4e",
+  "analysis_view_sha256": "34ae3368277acdefe013c2b4f93c49c3b73f52e8d9efac4e960b4af38beb93bc",
   "summary": {
     "functions": 140,
     "functions_by_file": {
@@ -24,18 +24,18 @@
     },
     "operations_by_kind": {
       "array_access": 3653,
-      "binary_arithmetic": 4435,
+      "binary_arithmetic": 4438,
       "call": 1641,
-      "cast": 858,
-      "compound_assignment": 446,
-      "pointer_operation": 545,
-      "unary_arithmetic": 789
+      "cast": 984,
+      "compound_assignment": 444,
+      "pointer_operation": 547,
+      "unary_arithmetic": 788
     },
     "binary_arithmetic_by_operator": {
       "%": 14,
       "*": 526,
-      "+": 1551,
-      "-": 1522,
+      "+": 1553,
+      "-": 1523,
       "/": 22,
       "<<": 406,
       ">>": 394
@@ -53,8 +53,8 @@
       "segmented_pointer_syntax_only": 2
     }
   },
-  "observed_utc": "2026-12-02T21:15:40.085624+00:00",
-  "original_inventory_sha256": "ceec3d4dd1d00c6bdf7787c2b91e9e396cf00c974983a108c35a549fa27a5c65",
+  "observed_utc": "2026-12-02T21:58:21.755280+00:00",
+  "original_inventory_sha256": "baba939de69794e0627a7e1d7b5b1feebb70877cd46f185b35f05338b6a7f446",
   "provenance": {
     "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
     "source_blobs": {
@@ -65,7 +65,7 @@
       "buildlic.txt": "2751ea106870d5acba69071fc0b105b952153c2c",
       "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
     },
-    "original_input_manifest_sha256": "6a5555a743632cdd45d9cd677758c0edf698c7bc9d296a2c27bfb9755e314935",
+    "original_input_manifest_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
     "auditor_sha256": "6cd66cd642d95fd93192fd64b9a19e716bcea02898c7b46ba92e6ac035f14b25",
     "source_configuration": "staged_profile",
     "compilation_flags": "/4r /s /or /bt=dos /i=. /d1"
@@ -1342,11 +1342,11 @@
       "review_status": "unreviewed",
       "operations": {
         "array_access": 4,
-        "binary_arithmetic": 6,
+        "binary_arithmetic": 9,
         "call": 4,
-        "compound_assignment": 3,
-        "pointer_operation": 4,
-        "unary_arithmetic": 1
+        "cast": 26,
+        "compound_assignment": 1,
+        "pointer_operation": 6
       }
     },
     {
@@ -1361,6 +1361,7 @@
         "array_access": 4,
         "binary_arithmetic": 37,
         "call": 6,
+        "cast": 100,
         "pointer_operation": 10,
         "unary_arithmetic": 4
       }
@@ -2271,7 +2272,7 @@
   ],
   "arithmetic_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "7b57251e1b674795e1e6fef8c3d96ffa298e14cab3513388ab001a70ef9a5283",
+    "compiled_sha256": "eae0ab2cf7df9fceff265a79ca2cadc3297f82d899ec0cb806eead5f299e0a4d",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -2429,7 +2430,7 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "4da5d6cb6d3e243670c71cf17ceb47ed6704dc6210c91f26b9f397e0d13b75a6",
+      "sha256": "75a8dbd7744cd80a4e6df7c61da207f5980b85ffb91edfa5f23847106729af4e",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "line_info": {
@@ -2448,14 +2449,14 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "8c2457a3b6182770ac8c621723aacd8449c1a1bf7d26f82767086e3f004cb22f",
+      "object_sha256": "a15e24be05fa9308b52e1e119297c596d854d08ae9f792e8f281704bfd9c3474",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
     },
-    "observed_utc": "2026-12-02T21:11:20.921857+00:00",
+    "observed_utc": "2026-12-02T21:55:13.943487+00:00",
     "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
-    "inputs_sha256": "6a5555a743632cdd45d9cd677758c0edf698c7bc9d296a2c27bfb9755e314935",
+    "inputs_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
     "production_replacement": false,
     "c_coverage_credit": 0,
     "semantic_changes": [
@@ -3018,6 +3019,142 @@
         "before": "if (y2 > 0) y2 *= (r-x1); else y2 *= (0-x1);",
         "after": "if (y2 > 0) y2 = (long)((unsigned long)y2*((unsigned long)r-(unsigned long)x1)); else y2 = (long)((unsigned long)y2*(0UL-(unsigned long)x1));",
         "contract": "All low-word sums, differences, distance doubling and products are evaluated in unsigned32 before the pinned signed32 interpretation. Each front-test product is reinterpreted separately before the signed comparison. Final boolean left shift has operand0 or1 and is defined. Wall indexes remain a separate memory/caller contract; no input guard or distance restriction is added."
+      },
+      {
+        "id": "keepaway-x-difference",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "dx = clipit[w].x2-x1;",
+        "after": "dx = (long)((unsigned long)clipit[w].x2-(unsigned long)x1);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "keepaway-y-difference",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "dy = clipit[w].y2-y1;",
+        "after": "dy = (long)((unsigned long)clipit[w].y2-(unsigned long)y1);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "keepaway-normal-negation",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "ox = ksgn(-dy);",
+        "after": "ox = ksgn((long)(0UL-(unsigned long)dy));",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "keepaway-side-test",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "if (dx*(*y-y1) > (*x-x1)*dy)",
+        "after": "if ((long)((unsigned long)dx*(unsigned long)((long)((unsigned long)*y-(unsigned long)y1))) > (long)((unsigned long)((long)((unsigned long)*x-(unsigned long)x1))*(unsigned long)dy))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "keepaway-point-update",
+        "file": "engine.c",
+        "function": "keepaway",
+        "before": "if (first == 0) *x += ox; else *y += oy;",
+        "after": "if (first == 0) *x = (long)((unsigned long)*x+(unsigned long)ox); else *y = (long)((unsigned long)*y+(unsigned long)oy);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-x-edge",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "x21 = x2-x1;",
+        "after": "x21 = (long)((unsigned long)x2-(unsigned long)x1);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-y-edge",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "y21 = y2-y1;",
+        "after": "y21 = (long)((unsigned long)y2-(unsigned long)y1);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-numerator",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "topu = x21*(y3-y1) - (x3-x1)*y21;",
+        "after": "topu = (long)((unsigned long)x21*(unsigned long)((long)((unsigned long)y3-(unsigned long)y1))-(unsigned long)((long)((unsigned long)x3-(unsigned long)x1))*(unsigned long)y21);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-endpoint-side",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "if (x21*(*y4-y1) > (*x4-x1)*y21)",
+        "after": "if ((long)((unsigned long)x21*(unsigned long)((long)((unsigned long)*y4-(unsigned long)y1))) > (long)((unsigned long)((long)((unsigned long)*x4-(unsigned long)x1))*(unsigned long)y21))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-ray-differences",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "x43 = *x4-x3; y43 = *y4-y3;",
+        "after": "x43 = (long)((unsigned long)*x4-(unsigned long)x3); y43 = (long)((unsigned long)*y4-(unsigned long)y3);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-edge-side-1",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "if (x43*(y1-y3) > (x1-x3)*y43)",
+        "after": "if ((long)((unsigned long)x43*(unsigned long)((long)((unsigned long)y1-(unsigned long)y3))) > (long)((unsigned long)((long)((unsigned long)x1-(unsigned long)x3))*(unsigned long)y43))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-edge-side-2",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "if (x43*(y2-y3) <= (x2-x3)*y43)",
+        "after": "if ((long)((unsigned long)x43*(unsigned long)((long)((unsigned long)y2-(unsigned long)y3))) <= (long)((unsigned long)((long)((unsigned long)x2-(unsigned long)x3))*(unsigned long)y43))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-denominator",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "bot = x43*y21 - x21*y43;",
+        "after": "bot = (long)((unsigned long)x43*(unsigned long)y21-(unsigned long)x21*(unsigned long)y43);",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-x-result",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "nintx = x3 + scale(x43,topu,bot);",
+        "after": "nintx = (long)((unsigned long)x3+(unsigned long)scale(x43,topu,bot));",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-y-result",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "ninty = y3 + scale(y43,topu,bot);",
+        "after": "ninty = (long)((unsigned long)y3+(unsigned long)scale(y43,topu,bot));",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-retry-side",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "while (x21*(ninty-y1) <= (nintx-x1)*y21)",
+        "after": "while ((long)((unsigned long)x21*(unsigned long)((long)((unsigned long)ninty-(unsigned long)y1))) <= (long)((unsigned long)((long)((unsigned long)nintx-(unsigned long)x1))*(unsigned long)y21))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "raytrace-distance-test",
+        "file": "engine.c",
+        "function": "raytrace",
+        "before": "if (klabs(x3-nintx)+klabs(y3-ninty) < klabs(x3-*x4)+klabs(y3-*y4))",
+        "after": "if ((long)((unsigned long)klabs((long)((unsigned long)x3-(unsigned long)nintx))+(unsigned long)klabs((long)((unsigned long)y3-(unsigned long)ninty))) < (long)((unsigned long)klabs((long)((unsigned long)x3-(unsigned long)*x4))+(unsigned long)klabs((long)((unsigned long)y3-(unsigned long)*y4))))",
+        "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
       }
     ],
     "intrinsic_changes": [
@@ -3056,12 +3193,14 @@
       "getflorzofslope",
       "getzsofslope",
       "inside",
+      "keepaway",
       "lintersect",
+      "raytrace",
       "rintersect",
       "rotatepoint"
     ],
-    "rows": 70,
-    "new_rows": 18,
+    "rows": 87,
+    "new_rows": 17,
     "target_model": "Pinned Watcom DOS signed32 conversion, explicitly implementation-defined; width/endpoints checked at compile time and the dynamic cast compiles to RET only in a separate module.",
     "unresolved_geometry_contracts": [
       "inside: numsectors in 0..1024; accepted sectors need positive wallnum, wallptr..wallptr+wallnum inside wall[8192], and every point2 inside that array. These caller/data invariants still need integration proof.",
@@ -3069,17 +3208,17 @@
       "Native multiply/divide/square-root auxiliary contracts and division quotient domains remain unreviewed; unchanged assembly is not C credit.",
       "Other engine functions still require arithmetic and memory review before registration."
     ],
-    "reviewed_expression_rows": 70,
-    "new_expression_rows": 18,
+    "reviewed_expression_rows": 87,
+    "new_expression_rows": 17,
     "new_functions": [
-      "clipinsidebox",
-      "clipinsideboxline"
+      "keepaway",
+      "raytrace"
     ],
     "status": "Individual arithmetic rows exact-qualified; full functions/engine remain unaccepted.",
     "new_contract_ledger": "SHARED-ENGINE-SITES.json:function_arithmetic_contracts",
     "local_body_review": "clipinsideboxline: all32-bit inputs and stack-only accesses; clipinsidebox: arithmetic complete, wall/map index integration open."
   },
-  "retained_inventory": "work/engine-audit/clipping-map.json",
+  "retained_inventory": "work/engine-audit/ray-map.json",
   "auxiliary_review": {
     "summary": {
       "aux_occurrences": 245,
@@ -3225,19 +3364,19 @@
       "uninittimer1mhz"
     ],
     "provenance": {
-      "line_object_sha256": "7b57251e1b674795e1e6fef8c3d96ffa298e14cab3513388ab001a70ef9a5283",
-      "line_input_manifest_sha256": "6a5555a743632cdd45d9cd677758c0edf698c7bc9d296a2c27bfb9755e314935",
+      "line_object_sha256": "eae0ab2cf7df9fceff265a79ca2cadc3297f82d899ec0cb806eead5f299e0a4d",
+      "line_input_manifest_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
       "line_parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f"
     },
     "manual_site_ledger": "SHARED-ENGINE-SITES.json",
-    "manual_sites_sha256": "5c23a59e7ed35d61f2a3717724bd659c2d979a97352178adb007bf4a558f37ea",
-    "reviewed_authored_spans": 17,
-    "reviewed_authored_bytes_unregistered": 265,
+    "manual_sites_sha256": "df6e8cf7521f86d4662c5686e2dba2707e1ae97aa39f7ccb1c6146c2c3ce68ed",
+    "reviewed_authored_spans": 27,
+    "reviewed_authored_bytes_unregistered": 325,
     "reviewed_zero_authored_function_bodies": 2
   },
   "line_info_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "7b57251e1b674795e1e6fef8c3d96ffa298e14cab3513388ab001a70ef9a5283",
+    "compiled_sha256": "eae0ab2cf7df9fceff265a79ca2cadc3297f82d899ec0cb806eead5f299e0a4d",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -3387,8 +3526,8 @@
         }
       ]
     },
-    "observed_utc": "2026-12-02T21:11:20.921857+00:00",
-    "inputs_sha256": "6a5555a743632cdd45d9cd677758c0edf698c7bc9d296a2c27bfb9755e314935",
+    "observed_utc": "2026-12-02T21:55:13.943487+00:00",
+    "inputs_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
     "line_info": {
       "modules": [
         "C:\\engine.c"
@@ -3405,7 +3544,7 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "8c2457a3b6182770ac8c621723aacd8449c1a1bf7d26f82767086e3f004cb22f",
+      "object_sha256": "a15e24be05fa9308b52e1e119297c596d854d08ae9f792e8f281704bfd9c3474",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
@@ -3413,7 +3552,7 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "4da5d6cb6d3e243670c71cf17ceb47ed6704dc6210c91f26b9f397e0d13b75a6",
+      "sha256": "75a8dbd7744cd80a4e6df7c61da207f5980b85ffb91edfa5f23847106729af4e",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "production_replacement": false,
@@ -3421,18 +3560,19 @@
   },
   "intrinsic_reduction": {
     "ledger": "SHARED-ENGINE-INTRINSICS.json",
-    "ledger_sha256": "c4c3fd5a7bb91279491d7139820bdbb6eda4aef4fa51ed52e25a332554f2720e",
+    "ledger_sha256": "fe09f49ec6987562c0fe33155c724a1f22ba1c45054c93b2aa0d20430b2f0b7a",
     "site_count": 15,
     "candidate_authored_bytes_removed_per_release": 30,
     "production_c_credit": 0
   },
   "lookup_initialization_review": {
     "ledger": "SHARED-ENGINE-LOOKUPS.json",
-    "ledger_sha256": "a96f2ea59b77b4310d3c921c8d82c5fde0c4aee782118b000a2bc2a309355a97",
+    "ledger_sha256": "f5e33f5109d603b6158b57e64259ed962300a64d88e741bc727df7ebfe1d7fdf",
     "root_inputs_checked": 4096,
     "shift_entries_initialized": 4352,
     "input_words_covered": 4294967296,
     "production_credit": 0,
     "remaining_gate": "Public API/caller ordering before loadtables; broader engine semantics and emitted-site inventory."
-  }
+  },
+  "document_reference_hash_convention": "Referenced JSON document SHA-256 values normalize CRLF to LF, matching committed Git text. Source/object/compiler-input hashes retain their recorded byte conventions."
 }
