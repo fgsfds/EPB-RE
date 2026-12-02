@@ -6743,5 +6743,92 @@
         }
       }
     }
+  },
+  {
+    "name": "access",
+    "source": "runtime/access",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "7c9f1c920596911f02c947d5b801870c2a94f6b44473dd9fd3f531698168b270",
+          "section": 1
+        },
+        "address": 674523,
+        "section": 1,
+        "bindings": {
+          "_dosret0_": [
+            1,
+            613290
+          ],
+          "access_": [
+            1,
+            608987
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            59
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/access.c": "1e96b10ba874c96b52cb1276abaf202ffbcbb14b766cb452e177b588d7445b8c"
+          },
+          "declarations": {
+            "src/runtime/access.c:access_status": "54f105ae6cb3f83d04f34f68b2dc3c8325fe474320f25abd65a45fe90054406e"
+          },
+          "code_sha256": "e249ccf5353221c4a0f7808e58c7e90ae909bd84b4268fa1e878ad9ec7c0b491",
+          "ranges": [
+            {
+              "offset": 10,
+              "bytes": "cd21720ff6c302740af6c1017405b000b406f919c96689c189c8",
+              "declaration": "src/runtime/access.c:access_status"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "7c9f1c920596911f02c947d5b801870c2a94f6b44473dd9fd3f531698168b270",
+          "section": 1
+        },
+        "address": 663451,
+        "section": 1,
+        "bindings": {
+          "_dosret0_": [
+            1,
+            602218
+          ],
+          "access_": [
+            1,
+            597915
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            59
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/access.c": "1e96b10ba874c96b52cb1276abaf202ffbcbb14b766cb452e177b588d7445b8c"
+          },
+          "declarations": {
+            "src/runtime/access.c:access_status": "54f105ae6cb3f83d04f34f68b2dc3c8325fe474320f25abd65a45fe90054406e"
+          },
+          "code_sha256": "e249ccf5353221c4a0f7808e58c7e90ae909bd84b4268fa1e878ad9ec7c0b491",
+          "ranges": [
+            {
+              "offset": 10,
+              "bytes": "cd21720ff6c302740af6c1017405b000b406f919c96689c189c8",
+              "declaration": "src/runtime/access.c:access_status"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
