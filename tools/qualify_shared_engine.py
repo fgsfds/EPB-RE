@@ -79,6 +79,8 @@ def main():
     parser.add_argument('--sources', type=Path, required=True)
     parser.add_argument('--headers', type=Path, required=True)
     parser.add_argument('--build', type=Path)
+    parser.add_argument('--defined-arithmetic', action='store_true',
+                        help='Apply reviewed research rewrites before full object comparison')
     args = parser.parse_args()
     source = source_inputs(args.sources.resolve())
     headers = args.headers.resolve()
@@ -93,6 +95,12 @@ def main():
     shutil.copytree(headers, build, dirs_exist_ok=True)
     for name, path in source.items():
         shutil.copy2(path, build / name)
+    changes = []
+    if args.defined_arithmetic:
+        from shared_engine_safety import apply
+        engine = build / 'engine.c'
+        adapted, changes = apply(engine.read_bytes())
+        engine.write_bytes(adapted)
     compiler = rb.TOOLS / 'inputs/watcom/binw'
     dosbox = rb.TOOLS / 'inputs/dosbox-staging/dosbox.exe'
     identity = rb.tool_identity(compiler, dosbox, '105')
@@ -101,7 +109,10 @@ def main():
     files = {p.relative_to(build).as_posix(): rb.digest(p)
              for p in build.rglob('*') if p.is_file()}
     provenance = dict(revision=REVISION, source_blobs=SOURCE_BLOBS, tools=identity,
-                      flags=FLAGS, files=files, driver_sha256=rb.digest(__file__))
+                      flags=FLAGS, files=files, driver_sha256=rb.digest(__file__),
+                      semantic_changes=changes)
+    if changes:
+        provenance['safety_adapter_sha256'] = rb.digest(rb.TOOLS / 'shared_engine_safety.py')
     rb.write_json(build / 'inputs.json', provenance)
     rb.run_compiler_batch(build, [rb.Unit('engine', 'engine', FLAGS)], dosbox)
     log = (build / 'engine.log').read_text(errors='replace')
@@ -113,7 +124,8 @@ def main():
     report.update(observed_utc=datetime.now(timezone.utc).isoformat(),
                   compiler_log_sha256=rb.digest(build / 'engine.log'),
                   inputs_sha256=rb.digest(build / 'inputs.json'),
-                  production_replacement=False, c_coverage_credit=0)
+                  production_replacement=False, c_coverage_credit=0,
+                  semantic_changes=changes, semantic_review_complete=False)
     rb.write_json(build / 'comparison.json', report)
     print(json.dumps(dict(build=str(build), **report), indent=2))
 

@@ -1,0 +1,2377 @@
+{
+  "schema": 1,
+  "production_replacement": false,
+  "c_coverage_credit": 0,
+  "review_status": "unreviewed",
+  "parser": {
+    "name": "pycparser",
+    "version": "3.12"
+  },
+  "limitations": [
+    "Syntax inventory only: no signedness, bounds, path, range or ABI proof.",
+    "Only the active native preprocessing configuration is inventoried.",
+    "Operations may overlap or be valid; counts are not defect counts.",
+    "Pragmas include unused declarations; counts are not emitted assembly bytes.",
+    "The adapted view is analysis-only and must never be compiled."
+  ],
+  "raw_preprocessed_sha256": "87bd9c52250b111862eb288e8318886521cd3a9184bb7337c73f10a02323d22b",
+  "analysis_view_sha256": "a19261d520d235bae514af25d5139c3633cc4380303a3022b64b9649b39f6925",
+  "summary": {
+    "functions": 140,
+    "functions_by_file": {
+      "engine.c": 126,
+      "ves2.h": 14
+    },
+    "operations_by_kind": {
+      "array_access": 3653,
+      "binary_arithmetic": 4404,
+      "call": 1641,
+      "cast": 445,
+      "compound_assignment": 472,
+      "pointer_operation": 545,
+      "unary_arithmetic": 794
+    },
+    "binary_arithmetic_by_operator": {
+      "%": 14,
+      "*": 510,
+      "+": 1547,
+      "-": 1511,
+      "/": 22,
+      "<<": 406,
+      ">>": 394
+    },
+    "pragmas_by_kind": {
+      "aux": 245,
+      "intrinsic": 2,
+      "pack": 18
+    },
+    "adapters_by_kind": {
+      "analysis_only_segment_typedef": 1,
+      "implicit_int_declaration": 1,
+      "removed_based_void": 8,
+      "removed_qualifier": 115,
+      "segmented_pointer_syntax_only": 2
+    }
+  },
+  "observed_utc": "2026-12-02T16:03:47+00:00",
+  "original_inventory_sha256": "47c104bd0a7066f23915e55d5b4b3493b1b434d16b6e86953535cfd7b8468280",
+  "provenance": {
+    "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
+    "source_blobs": {
+      "engine.c": "3034afa28fb51f3d54b390dd34ce644f6fe5aaba",
+      "build.h": "9446962e445e9d9c868e5238b38d42dd4f515e03",
+      "pragmas.h": "54d03efba615a4197b4a47e3ab979244a081f6a3",
+      "ves2.h": "4a3ddf06a96c95391cb831c5b4c666e21dccabed",
+      "buildlic.txt": "2751ea106870d5acba69071fc0b105b952153c2c",
+      "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
+    },
+    "original_input_manifest_sha256": "9d72c428be10c7820601e4aab6ce47530668aad578cc3098bbc6c39abde2a216",
+    "auditor_sha256": "0c5aa1fc1a5c1545508b139a6d120cc733bdfa3997b272c01a2a10828a0ad092"
+  },
+  "functions": [
+    {
+      "name": "DPMI_int86",
+      "location": {
+        "file": "ves2.h",
+        "line": 184,
+        "column": 6
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 5,
+        "cast": 1,
+        "pointer_operation": 6
+      }
+    },
+    {
+      "name": "DPMI_int86x",
+      "location": {
+        "file": "ves2.h",
+        "line": 207,
+        "column": 6
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 5,
+        "cast": 1,
+        "pointer_operation": 6
+      }
+    },
+    {
+      "name": "ExitVBEBuf",
+      "location": {
+        "file": "ves2.h",
+        "line": 234,
+        "column": 13
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 3,
+        "pointer_operation": 2
+      }
+    },
+    {
+      "name": "VBE_callESDI",
+      "location": {
+        "file": "ves2.h",
+        "line": 241,
+        "column": 6
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 2,
+        "call": 9,
+        "cast": 4,
+        "pointer_operation": 3
+      }
+    },
+    {
+      "name": "VBE_getModeInfo",
+      "location": {
+        "file": "ves2.h",
+        "line": 262,
+        "column": 6
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 1,
+        "pointer_operation": 1
+      }
+    },
+    {
+      "name": "GetPtrToLFB",
+      "location": {
+        "file": "ves2.h",
+        "line": 274,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 14,
+        "call": 23,
+        "cast": 1,
+        "pointer_operation": 10
+      }
+    },
+    {
+      "name": "getvalidvesamodes",
+      "location": {
+        "file": "ves2.h",
+        "line": 304,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 32,
+        "binary_arithmetic": 2,
+        "call": 4,
+        "cast": 1,
+        "pointer_operation": 11,
+        "unary_arithmetic": 12
+      }
+    },
+    {
+      "name": "setvesa",
+      "location": {
+        "file": "ves2.h",
+        "line": 366,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 10,
+        "binary_arithmetic": 11,
+        "call": 6,
+        "cast": 9,
+        "compound_assignment": 2,
+        "pointer_operation": 7,
+        "unary_arithmetic": 4
+      }
+    },
+    {
+      "name": "setdacbits",
+      "location": {
+        "file": "ves2.h",
+        "line": 474,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 1,
+        "call": 1,
+        "cast": 2,
+        "pointer_operation": 2
+      }
+    },
+    {
+      "name": "setactivepage",
+      "location": {
+        "file": "ves2.h",
+        "line": 496,
+        "column": 6
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 1,
+        "binary_arithmetic": 2,
+        "call": 2,
+        "cast": 1,
+        "pointer_operation": 2
+      }
+    },
+    {
+      "name": "setvisualpage",
+      "location": {
+        "file": "ves2.h",
+        "line": 510,
+        "column": 6
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 31,
+        "binary_arithmetic": 61,
+        "call": 28,
+        "cast": 6,
+        "compound_assignment": 3,
+        "pointer_operation": 8,
+        "unary_arithmetic": 10
+      }
+    },
+    {
+      "name": "uninitvesa",
+      "location": {
+        "file": "ves2.h",
+        "line": 659,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {}
+    },
+    {
+      "name": "VBE_setPalette",
+      "location": {
+        "file": "ves2.h",
+        "line": 676,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 6,
+        "binary_arithmetic": 8,
+        "call": 3,
+        "compound_assignment": 2,
+        "pointer_operation": 1,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "VBE_getPalette",
+      "location": {
+        "file": "ves2.h",
+        "line": 712,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "binary_arithmetic": 1,
+        "call": 5,
+        "compound_assignment": 1,
+        "pointer_operation": 1,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "kmalloc",
+      "location": {
+        "file": "engine.c",
+        "line": 38,
+        "column": 7
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 1
+      }
+    },
+    {
+      "name": "kfree",
+      "location": {
+        "file": "engine.c",
+        "line": 45,
+        "column": 6
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 1
+      }
+    },
+    {
+      "name": "loadvoxel",
+      "location": {
+        "file": "engine.c",
+        "line": 53,
+        "column": 6
+      },
+      "review_status": "unreviewed",
+      "operations": {}
+    },
+    {
+      "name": "drawrooms",
+      "location": {
+        "file": "engine.c",
+        "line": 416,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 38,
+        "binary_arithmetic": 50,
+        "call": 26,
+        "cast": 9,
+        "compound_assignment": 5,
+        "pointer_operation": 7,
+        "unary_arithmetic": 9
+      }
+    },
+    {
+      "name": "scansector",
+      "location": {
+        "file": "engine.c",
+        "line": 552,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 60,
+        "binary_arithmetic": 45,
+        "call": 11,
+        "cast": 1,
+        "compound_assignment": 2,
+        "pointer_operation": 4,
+        "unary_arithmetic": 18
+      }
+    },
+    {
+      "name": "wallfront",
+      "location": {
+        "file": "engine.c",
+        "line": 687,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 6,
+        "binary_arithmetic": 16,
+        "call": 6,
+        "pointer_operation": 4,
+        "unary_arithmetic": 9
+      }
+    },
+    {
+      "name": "spritewallfront",
+      "location": {
+        "file": "engine.c",
+        "line": 721,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 2,
+        "binary_arithmetic": 4,
+        "call": 1,
+        "pointer_operation": 2,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "bunchfront",
+      "location": {
+        "file": "engine.c",
+        "line": 731,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 12,
+        "binary_arithmetic": 2,
+        "call": 2,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "drawalls",
+      "location": {
+        "file": "engine.c",
+        "line": 749,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 196,
+        "binary_arithmetic": 54,
+        "call": 32,
+        "cast": 51,
+        "compound_assignment": 10,
+        "pointer_operation": 19,
+        "unary_arithmetic": 33
+      }
+    },
+    {
+      "name": "prepwall",
+      "location": {
+        "file": "engine.c",
+        "line": 1102,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 50,
+        "binary_arithmetic": 62,
+        "call": 15,
+        "compound_assignment": 10,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "ceilscan",
+      "location": {
+        "file": "engine.c",
+        "line": 1179,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 44,
+        "binary_arithmetic": 57,
+        "call": 38,
+        "cast": 10,
+        "compound_assignment": 19,
+        "pointer_operation": 1,
+        "unary_arithmetic": 32
+      }
+    },
+    {
+      "name": "florscan",
+      "location": {
+        "file": "engine.c",
+        "line": 1345,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 56,
+        "binary_arithmetic": 63,
+        "call": 38,
+        "cast": 10,
+        "compound_assignment": 19,
+        "pointer_operation": 1,
+        "unary_arithmetic": 32
+      }
+    },
+    {
+      "name": "wallscan",
+      "location": {
+        "file": "engine.c",
+        "line": 1511,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 246,
+        "binary_arithmetic": 114,
+        "call": 31,
+        "cast": 7,
+        "compound_assignment": 14,
+        "unary_arithmetic": 5
+      }
+    },
+    {
+      "name": "maskwallscan",
+      "location": {
+        "file": "engine.c",
+        "line": 1633,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 246,
+        "binary_arithmetic": 120,
+        "call": 31,
+        "cast": 7,
+        "compound_assignment": 15,
+        "unary_arithmetic": 7
+      }
+    },
+    {
+      "name": "transmaskwallscan",
+      "location": {
+        "file": "engine.c",
+        "line": 1759,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 5,
+        "binary_arithmetic": 2,
+        "call": 7,
+        "compound_assignment": 1,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "loadboard",
+      "location": {
+        "file": "engine.c",
+        "line": 1778,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 10,
+        "binary_arithmetic": 10,
+        "call": 21,
+        "cast": 6,
+        "pointer_operation": 12,
+        "unary_arithmetic": 4
+      }
+    },
+    {
+      "name": "saveboard",
+      "location": {
+        "file": "engine.c",
+        "line": 1822,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 7,
+        "binary_arithmetic": 2,
+        "call": 14,
+        "pointer_operation": 7,
+        "unary_arithmetic": 7
+      }
+    },
+    {
+      "name": "loadtables",
+      "location": {
+        "file": "engine.c",
+        "line": 1869,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "binary_arithmetic": 4,
+        "call": 9,
+        "unary_arithmetic": 4
+      }
+    },
+    {
+      "name": "loadpalette",
+      "location": {
+        "file": "engine.c",
+        "line": 1893,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 11,
+        "binary_arithmetic": 24,
+        "call": 17,
+        "cast": 6,
+        "pointer_operation": 5,
+        "unary_arithmetic": 6
+      }
+    },
+    {
+      "name": "setgamemode",
+      "location": {
+        "file": "engine.c",
+        "line": 1944,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 2,
+        "binary_arithmetic": 18,
+        "call": 17,
+        "cast": 10,
+        "compound_assignment": 1,
+        "pointer_operation": 3,
+        "unary_arithmetic": 5
+      }
+    },
+    {
+      "name": "hline",
+      "location": {
+        "file": "engine.c",
+        "line": 2024,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "binary_arithmetic": 12,
+        "call": 3,
+        "cast": 2
+      }
+    },
+    {
+      "name": "slowhline",
+      "location": {
+        "file": "engine.c",
+        "line": 2037,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 4,
+        "binary_arithmetic": 35,
+        "call": 4,
+        "cast": 3,
+        "compound_assignment": 1
+      }
+    },
+    {
+      "name": "transmaskvline",
+      "location": {
+        "file": "engine.c",
+        "line": 2058,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 17,
+        "binary_arithmetic": 22,
+        "call": 3,
+        "cast": 2,
+        "compound_assignment": 2,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "transmaskvline2",
+      "location": {
+        "file": "engine.c",
+        "line": 2086,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 105,
+        "binary_arithmetic": 62,
+        "call": 14,
+        "cast": 4,
+        "compound_assignment": 3
+      }
+    },
+    {
+      "name": "initengine",
+      "location": {
+        "file": "engine.c",
+        "line": 2155,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 11,
+        "binary_arithmetic": 9,
+        "call": 6,
+        "cast": 8,
+        "pointer_operation": 4,
+        "unary_arithmetic": 8
+      }
+    },
+    {
+      "name": "uninitengine",
+      "location": {
+        "file": "engine.c",
+        "line": 2204,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "call": 6,
+        "cast": 1,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "nextpage",
+      "location": {
+        "file": "engine.c",
+        "line": 2223,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "binary_arithmetic": 17,
+        "call": 13,
+        "compound_assignment": 1,
+        "pointer_operation": 3,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "loadtile",
+      "location": {
+        "file": "engine.c",
+        "line": 2326,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 14,
+        "binary_arithmetic": 11,
+        "call": 9,
+        "cast": 3,
+        "pointer_operation": 2,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "allocatepermanenttile",
+      "location": {
+        "file": "engine.c",
+        "line": 2368,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 11,
+        "binary_arithmetic": 2,
+        "call": 1,
+        "cast": 4,
+        "compound_assignment": 1,
+        "pointer_operation": 2,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "loadpics",
+      "location": {
+        "file": "engine.c",
+        "line": 2392,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 20,
+        "binary_arithmetic": 31,
+        "call": 13,
+        "cast": 8,
+        "compound_assignment": 4,
+        "pointer_operation": 8,
+        "unary_arithmetic": 12
+      }
+    },
+    {
+      "name": "qloadkvx",
+      "location": {
+        "file": "engine.c",
+        "line": 2473,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 8,
+        "binary_arithmetic": 2,
+        "call": 6,
+        "cast": 1,
+        "compound_assignment": 1,
+        "pointer_operation": 3,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "clipinsidebox",
+      "location": {
+        "file": "engine.c",
+        "line": 2499,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 2,
+        "binary_arithmetic": 22,
+        "compound_assignment": 10,
+        "pointer_operation": 2
+      }
+    },
+    {
+      "name": "clipinsideboxline",
+      "location": {
+        "file": "engine.c",
+        "line": 2525,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 18,
+        "compound_assignment": 14
+      }
+    },
+    {
+      "name": "readpixel16",
+      "location": {
+        "file": "engine.c",
+        "line": 2551,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 1,
+        "binary_arithmetic": 9,
+        "call": 9,
+        "compound_assignment": 6
+      }
+    },
+    {
+      "name": "screencapture",
+      "location": {
+        "file": "engine.c",
+        "line": 2572,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 46,
+        "binary_arithmetic": 45,
+        "call": 28,
+        "cast": 1,
+        "compound_assignment": 3,
+        "pointer_operation": 13,
+        "unary_arithmetic": 28
+      }
+    },
+    {
+      "name": "inside",
+      "location": {
+        "file": "engine.c",
+        "line": 2698,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 5,
+        "binary_arithmetic": 8,
+        "compound_assignment": 2,
+        "pointer_operation": 1,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "getangle",
+      "location": {
+        "file": "engine.c",
+        "line": 2722,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 2,
+        "binary_arithmetic": 16,
+        "call": 4,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "ksqrt",
+      "location": {
+        "file": "engine.c",
+        "line": 2734,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 1
+      }
+    },
+    {
+      "name": "krecip",
+      "location": {
+        "file": "engine.c",
+        "line": 2739,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 1
+      }
+    },
+    {
+      "name": "initksqrt",
+      "location": {
+        "file": "engine.c",
+        "line": 2744,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "binary_arithmetic": 14,
+        "call": 1,
+        "cast": 1,
+        "compound_assignment": 1,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "copytilepiece",
+      "location": {
+        "file": "engine.c",
+        "line": 2758,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 8,
+        "binary_arithmetic": 8,
+        "call": 2,
+        "cast": 2,
+        "pointer_operation": 3,
+        "unary_arithmetic": 4
+      }
+    },
+    {
+      "name": "drawmasks",
+      "location": {
+        "file": "engine.c",
+        "line": 2795,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 76,
+        "binary_arithmetic": 34,
+        "call": 23,
+        "cast": 5,
+        "compound_assignment": 6,
+        "pointer_operation": 21,
+        "unary_arithmetic": 21
+      }
+    },
+    {
+      "name": "drawmaskwall",
+      "location": {
+        "file": "engine.c",
+        "line": 2937,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 62,
+        "binary_arithmetic": 23,
+        "call": 13,
+        "cast": 17,
+        "compound_assignment": 2,
+        "pointer_operation": 4,
+        "unary_arithmetic": 8
+      }
+    },
+    {
+      "name": "drawsprite",
+      "location": {
+        "file": "engine.c",
+        "line": 3029,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 452,
+        "binary_arithmetic": 492,
+        "call": 142,
+        "cast": 52,
+        "compound_assignment": 33,
+        "pointer_operation": 9,
+        "unary_arithmetic": 67
+      }
+    },
+    {
+      "name": "drawvox",
+      "location": {
+        "file": "engine.c",
+        "line": 3909,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 51,
+        "binary_arithmetic": 112,
+        "call": 42,
+        "cast": 11,
+        "compound_assignment": 15,
+        "pointer_operation": 3,
+        "unary_arithmetic": 16
+      }
+    },
+    {
+      "name": "ceilspritescan",
+      "location": {
+        "file": "engine.c",
+        "line": 4117,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 6,
+        "binary_arithmetic": 10,
+        "call": 6,
+        "unary_arithmetic": 8
+      }
+    },
+    {
+      "name": "ceilspritehline",
+      "location": {
+        "file": "engine.c",
+        "line": 4151,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 5,
+        "binary_arithmetic": 19,
+        "call": 10,
+        "cast": 2,
+        "compound_assignment": 1
+      }
+    },
+    {
+      "name": "setsprite",
+      "location": {
+        "file": "engine.c",
+        "line": 4178,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 5,
+        "call": 2,
+        "pointer_operation": 1,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "animateoffs",
+      "location": {
+        "file": "engine.c",
+        "line": 4196,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 8,
+        "binary_arithmetic": 10,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "initspritelists",
+      "location": {
+        "file": "engine.c",
+        "line": 4223,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 14,
+        "binary_arithmetic": 6,
+        "unary_arithmetic": 10
+      }
+    },
+    {
+      "name": "insertsprite",
+      "location": {
+        "file": "engine.c",
+        "line": 4253,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 2
+      }
+    },
+    {
+      "name": "insertspritesect",
+      "location": {
+        "file": "engine.c",
+        "line": 4259,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 15,
+        "unary_arithmetic": 4
+      }
+    },
+    {
+      "name": "insertspritestat",
+      "location": {
+        "file": "engine.c",
+        "line": 4283,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 15,
+        "unary_arithmetic": 4
+      }
+    },
+    {
+      "name": "deletesprite",
+      "location": {
+        "file": "engine.c",
+        "line": 4307,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 2
+      }
+    },
+    {
+      "name": "deletespritesect",
+      "location": {
+        "file": "engine.c",
+        "line": 4313,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 22,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "deletespritestat",
+      "location": {
+        "file": "engine.c",
+        "line": 4333,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 22,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "changespritesect",
+      "location": {
+        "file": "engine.c",
+        "line": 4353,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 2,
+        "call": 2,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "changespritestat",
+      "location": {
+        "file": "engine.c",
+        "line": 4363,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 2,
+        "call": 2,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "nextsectorneighborz",
+      "location": {
+        "file": "engine.c",
+        "line": 4373,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 5,
+        "pointer_operation": 1,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "cansee",
+      "location": {
+        "file": "engine.c",
+        "line": 4437,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 8,
+        "binary_arithmetic": 21,
+        "call": 6,
+        "cast": 2,
+        "pointer_operation": 7,
+        "unary_arithmetic": 6
+      }
+    },
+    {
+      "name": "hitscan",
+      "location": {
+        "file": "engine.c",
+        "line": 4483,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 31,
+        "binary_arithmetic": 170,
+        "call": 74,
+        "cast": 13,
+        "compound_assignment": 20,
+        "pointer_operation": 75,
+        "unary_arithmetic": 29
+      }
+    },
+    {
+      "name": "neartag",
+      "location": {
+        "file": "engine.c",
+        "line": 4752,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 23,
+        "binary_arithmetic": 55,
+        "call": 14,
+        "cast": 2,
+        "compound_assignment": 9,
+        "pointer_operation": 15,
+        "unary_arithmetic": 8
+      }
+    },
+    {
+      "name": "lintersect",
+      "location": {
+        "file": "engine.c",
+        "line": 4870,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 27,
+        "call": 4,
+        "pointer_operation": 3
+      }
+    },
+    {
+      "name": "rintersect",
+      "location": {
+        "file": "engine.c",
+        "line": 4898,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 24,
+        "call": 4,
+        "pointer_operation": 3
+      }
+    },
+    {
+      "name": "dragpoint",
+      "location": {
+        "file": "engine.c",
+        "line": 4925,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 11,
+        "call": 2,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "lastwall",
+      "location": {
+        "file": "engine.c",
+        "line": 4967,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 2,
+        "binary_arithmetic": 2,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "clipmove",
+      "location": {
+        "file": "engine.c",
+        "line": 4993,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 185,
+        "binary_arithmetic": 249,
+        "call": 38,
+        "cast": 32,
+        "compound_assignment": 6,
+        "pointer_operation": 82,
+        "unary_arithmetic": 37
+      }
+    },
+    {
+      "name": "keepaway",
+      "location": {
+        "file": "engine.c",
+        "line": 5312,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 4,
+        "binary_arithmetic": 6,
+        "call": 4,
+        "compound_assignment": 3,
+        "pointer_operation": 4,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "raytrace",
+      "location": {
+        "file": "engine.c",
+        "line": 5329,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 4,
+        "binary_arithmetic": 37,
+        "call": 6,
+        "pointer_operation": 10,
+        "unary_arithmetic": 4
+      }
+    },
+    {
+      "name": "pushmove",
+      "location": {
+        "file": "engine.c",
+        "line": 5362,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 15,
+        "binary_arithmetic": 35,
+        "call": 11,
+        "compound_assignment": 2,
+        "pointer_operation": 19,
+        "unary_arithmetic": 8
+      }
+    },
+    {
+      "name": "updatesector",
+      "location": {
+        "file": "engine.c",
+        "line": 5495,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "binary_arithmetic": 1,
+        "call": 3,
+        "cast": 2,
+        "pointer_operation": 9,
+        "unary_arithmetic": 4
+      }
+    },
+    {
+      "name": "rotatepoint",
+      "location": {
+        "file": "engine.c",
+        "line": 5530,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 2,
+        "binary_arithmetic": 4,
+        "call": 2,
+        "compound_assignment": 2,
+        "pointer_operation": 2,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "initmouse",
+      "location": {
+        "file": "engine.c",
+        "line": 5542,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 1
+      }
+    },
+    {
+      "name": "getmousevalues",
+      "location": {
+        "file": "engine.c",
+        "line": 5547,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 2,
+        "pointer_operation": 3
+      }
+    },
+    {
+      "name": "printscreeninterrupt",
+      "location": {
+        "file": "engine.c",
+        "line": 5554,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 1
+      }
+    },
+    {
+      "name": "drawline256",
+      "location": {
+        "file": "engine.c",
+        "line": 5559,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 9,
+        "binary_arithmetic": 28,
+        "call": 16,
+        "compound_assignment": 11,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "drawline16",
+      "location": {
+        "file": "engine.c",
+        "line": 5633,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 47,
+        "call": 30,
+        "cast": 1,
+        "compound_assignment": 16,
+        "unary_arithmetic": 7
+      }
+    },
+    {
+      "name": "qsetmode640350",
+      "location": {
+        "file": "engine.c",
+        "line": 5733,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 4,
+        "call": 5
+      }
+    },
+    {
+      "name": "qsetmode640480",
+      "location": {
+        "file": "engine.c",
+        "line": 5752,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 12,
+        "call": 13
+      }
+    },
+    {
+      "name": "clear2dscreen",
+      "location": {
+        "file": "engine.c",
+        "line": 5780,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 6,
+        "call": 3
+      }
+    },
+    {
+      "name": "draw2dgrid",
+      "location": {
+        "file": "engine.c",
+        "line": 5791,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 1,
+        "binary_arithmetic": 35,
+        "call": 13,
+        "compound_assignment": 3,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "draw2dscreen",
+      "location": {
+        "file": "engine.c",
+        "line": 5858,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 27,
+        "binary_arithmetic": 192,
+        "call": 68,
+        "cast": 2,
+        "compound_assignment": 8,
+        "pointer_operation": 1,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "printext16",
+      "location": {
+        "file": "engine.c",
+        "line": 6037,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 6,
+        "binary_arithmetic": 33,
+        "call": 39,
+        "cast": 4,
+        "compound_assignment": 3,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "printext256",
+      "location": {
+        "file": "engine.c",
+        "line": 6128,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 9,
+        "binary_arithmetic": 8,
+        "cast": 3,
+        "compound_assignment": 2,
+        "pointer_operation": 1,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "krand",
+      "location": {
+        "file": "engine.c",
+        "line": 6157,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 3,
+        "cast": 1
+      }
+    },
+    {
+      "name": "getzrange",
+      "location": {
+        "file": "engine.c",
+        "line": 6163,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 30,
+        "binary_arithmetic": 108,
+        "call": 17,
+        "cast": 14,
+        "compound_assignment": 28,
+        "pointer_operation": 25,
+        "unary_arithmetic": 14
+      }
+    },
+    {
+      "name": "setview",
+      "location": {
+        "file": "engine.c",
+        "line": 6357,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 6,
+        "binary_arithmetic": 24,
+        "call": 6,
+        "cast": 2,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "setaspect",
+      "location": {
+        "file": "engine.c",
+        "line": 6388,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "call": 4
+      }
+    },
+    {
+      "name": "dosetaspect",
+      "location": {
+        "file": "engine.c",
+        "line": 6399,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 9,
+        "binary_arithmetic": 18,
+        "call": 8,
+        "cast": 4,
+        "compound_assignment": 1,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "flushperms",
+      "location": {
+        "file": "engine.c",
+        "line": 6435,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {}
+    },
+    {
+      "name": "rotatesprite",
+      "location": {
+        "file": "engine.c",
+        "line": 6440,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 14,
+        "binary_arithmetic": 24,
+        "call": 2,
+        "cast": 1,
+        "compound_assignment": 1,
+        "pointer_operation": 3
+      }
+    },
+    {
+      "name": "dorotatesprite",
+      "location": {
+        "file": "engine.c",
+        "line": 6510,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 343,
+        "binary_arithmetic": 432,
+        "call": 90,
+        "cast": 8,
+        "compound_assignment": 30,
+        "pointer_operation": 2,
+        "unary_arithmetic": 16
+      }
+    },
+    {
+      "name": "clippoly4",
+      "location": {
+        "file": "engine.c",
+        "line": 6901,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 30,
+        "binary_arithmetic": 20,
+        "call": 4,
+        "unary_arithmetic": 6
+      }
+    },
+    {
+      "name": "makepalookup",
+      "location": {
+        "file": "engine.c",
+        "line": 6952,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 20,
+        "binary_arithmetic": 27,
+        "call": 11,
+        "cast": 14,
+        "compound_assignment": 2,
+        "pointer_operation": 6,
+        "unary_arithmetic": 7
+      }
+    },
+    {
+      "name": "initfastcolorlookup",
+      "location": {
+        "file": "engine.c",
+        "line": 7007,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 23,
+        "binary_arithmetic": 28,
+        "call": 2,
+        "cast": 3,
+        "compound_assignment": 5,
+        "pointer_operation": 1,
+        "unary_arithmetic": 8
+      }
+    },
+    {
+      "name": "getclosestcol",
+      "location": {
+        "file": "engine.c",
+        "line": 7042,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 31,
+        "binary_arithmetic": 37,
+        "cast": 2,
+        "compound_assignment": 5,
+        "pointer_operation": 2,
+        "unary_arithmetic": 4
+      }
+    },
+    {
+      "name": "setbrightness",
+      "location": {
+        "file": "engine.c",
+        "line": 7089,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 21,
+        "binary_arithmetic": 8,
+        "call": 1,
+        "cast": 4,
+        "unary_arithmetic": 11
+      }
+    },
+    {
+      "name": "drawmapview",
+      "location": {
+        "file": "engine.c",
+        "line": 7122,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 84,
+        "binary_arithmetic": 184,
+        "call": 70,
+        "cast": 24,
+        "compound_assignment": 20,
+        "pointer_operation": 6,
+        "unary_arithmetic": 43
+      }
+    },
+    {
+      "name": "clippoly",
+      "location": {
+        "file": "engine.c",
+        "line": 7378,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 200,
+        "binary_arithmetic": 98,
+        "call": 40,
+        "compound_assignment": 12,
+        "unary_arithmetic": 28
+      }
+    },
+    {
+      "name": "fillpolygon",
+      "location": {
+        "file": "engine.c",
+        "line": 7582,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 23,
+        "binary_arithmetic": 54,
+        "call": 10,
+        "compound_assignment": 11,
+        "pointer_operation": 2,
+        "unary_arithmetic": 11
+      }
+    },
+    {
+      "name": "clearview",
+      "location": {
+        "file": "engine.c",
+        "line": 7682,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 4,
+        "binary_arithmetic": 9,
+        "call": 5,
+        "cast": 1,
+        "compound_assignment": 4,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "clearallviews",
+      "location": {
+        "file": "engine.c",
+        "line": 7709,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 5,
+        "call": 6,
+        "compound_assignment": 2,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "plotpixel",
+      "location": {
+        "file": "engine.c",
+        "line": 7735,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 1,
+        "binary_arithmetic": 2,
+        "call": 1,
+        "cast": 1
+      }
+    },
+    {
+      "name": "getpixel",
+      "location": {
+        "file": "engine.c",
+        "line": 7740,
+        "column": 6
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 1,
+        "binary_arithmetic": 2,
+        "call": 1
+      }
+    },
+    {
+      "name": "setviewtotile",
+      "location": {
+        "file": "engine.c",
+        "line": 7752,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 18,
+        "binary_arithmetic": 8,
+        "call": 5,
+        "compound_assignment": 1,
+        "pointer_operation": 4,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "setviewback",
+      "location": {
+        "file": "engine.c",
+        "line": 7772,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 18,
+        "binary_arithmetic": 8,
+        "call": 4,
+        "compound_assignment": 1,
+        "pointer_operation": 4,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "squarerotatetile",
+      "location": {
+        "file": "engine.c",
+        "line": 7793,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "binary_arithmetic": 7,
+        "call": 2,
+        "cast": 1,
+        "compound_assignment": 3,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "preparemirror",
+      "location": {
+        "file": "engine.c",
+        "line": 7816,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 11,
+        "binary_arithmetic": 30,
+        "call": 5,
+        "pointer_operation": 3,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "completemirror",
+      "location": {
+        "file": "engine.c",
+        "line": 7840,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 13,
+        "binary_arithmetic": 17,
+        "call": 3,
+        "cast": 2,
+        "compound_assignment": 4,
+        "pointer_operation": 4,
+        "unary_arithmetic": 5
+      }
+    },
+    {
+      "name": "sectorofwall",
+      "location": {
+        "file": "engine.c",
+        "line": 7875,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 6,
+        "binary_arithmetic": 2,
+        "compound_assignment": 3,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "getceilzofslope",
+      "location": {
+        "file": "engine.c",
+        "line": 7893,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 9,
+        "binary_arithmetic": 9,
+        "call": 3,
+        "pointer_operation": 1,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "getflorzofslope",
+      "location": {
+        "file": "engine.c",
+        "line": 7906,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 9,
+        "binary_arithmetic": 9,
+        "call": 3,
+        "pointer_operation": 1,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "getzsofslope",
+      "location": {
+        "file": "engine.c",
+        "line": 7919,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "binary_arithmetic": 10,
+        "call": 4,
+        "pointer_operation": 9,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "alignceilslope",
+      "location": {
+        "file": "engine.c",
+        "line": 7938,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 9,
+        "binary_arithmetic": 12,
+        "call": 2,
+        "compound_assignment": 2,
+        "pointer_operation": 1
+      }
+    },
+    {
+      "name": "alignflorslope",
+      "location": {
+        "file": "engine.c",
+        "line": 7955,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 9,
+        "binary_arithmetic": 12,
+        "call": 2,
+        "compound_assignment": 2,
+        "pointer_operation": 1
+      }
+    },
+    {
+      "name": "owallmost",
+      "location": {
+        "file": "engine.c",
+        "line": 7972,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 53,
+        "binary_arithmetic": 52,
+        "call": 21,
+        "compound_assignment": 1,
+        "pointer_operation": 7
+      }
+    },
+    {
+      "name": "wallmost",
+      "location": {
+        "file": "engine.c",
+        "line": 8045,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 85,
+        "binary_arithmetic": 120,
+        "call": 44,
+        "cast": 1,
+        "pointer_operation": 7,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "grouscan",
+      "location": {
+        "file": "engine.c",
+        "line": 8194,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 36,
+        "binary_arithmetic": 75,
+        "call": 50,
+        "cast": 15,
+        "compound_assignment": 21,
+        "pointer_operation": 7,
+        "unary_arithmetic": 31
+      }
+    },
+    {
+      "name": "getpalookup",
+      "location": {
+        "file": "engine.c",
+        "line": 8352,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 10
+      }
+    },
+    {
+      "name": "parascan",
+      "location": {
+        "file": "engine.c",
+        "line": 8357,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 56,
+        "binary_arithmetic": 39,
+        "call": 15,
+        "cast": 14,
+        "compound_assignment": 1,
+        "pointer_operation": 2,
+        "unary_arithmetic": 9
+      }
+    },
+    {
+      "name": "stereohandler",
+      "location": {
+        "file": "engine.c",
+        "line": 8495,
+        "column": 15
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 3,
+        "call": 8,
+        "cast": 1,
+        "compound_assignment": 1,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "initstereo",
+      "location": {
+        "file": "engine.c",
+        "line": 8515,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "binary_arithmetic": 11,
+        "call": 22,
+        "compound_assignment": 4,
+        "unary_arithmetic": 1
+      }
+    },
+    {
+      "name": "uninitstereo",
+      "location": {
+        "file": "engine.c",
+        "line": 8560,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 1,
+        "binary_arithmetic": 6,
+        "call": 15,
+        "cast": 1,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "stereonextpage",
+      "location": {
+        "file": "engine.c",
+        "line": 8592,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 4,
+        "binary_arithmetic": 24,
+        "call": 7,
+        "compound_assignment": 2,
+        "unary_arithmetic": 2
+      }
+    },
+    {
+      "name": "loopnumofsector",
+      "location": {
+        "file": "engine.c",
+        "line": 8611,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 3,
+        "binary_arithmetic": 1,
+        "unary_arithmetic": 3
+      }
+    },
+    {
+      "name": "setfirstwall",
+      "location": {
+        "file": "engine.c",
+        "line": 8626,
+        "column": 1
+      },
+      "review_status": "unreviewed",
+      "operations": {
+        "array_access": 22,
+        "binary_arithmetic": 27,
+        "call": 6,
+        "compound_assignment": 10,
+        "pointer_operation": 8,
+        "unary_arithmetic": 7
+      }
+    }
+  ],
+  "arithmetic_qualification": {
+    "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
+    "compiled_sha256": "d05cec0ea3a043b24204cefec2cb70cc5c8c9351560bf6e82f41a93ea6935b4a",
+    "publics": 355,
+    "externals": 480,
+    "omf_fixups": 6367,
+    "targets": {
+      "retail-1.0": [
+        {
+          "section": 1,
+          "address": 379918,
+          "bytes": 119771,
+          "le_sites": 5788,
+          "payload_sha256": "d3ea514bcb9cf3d96f3f1f017ec7cca4cf90fda839e2c4b9ee022a82097cf782"
+        },
+        {
+          "section": 2,
+          "address": 802124,
+          "bytes": 340,
+          "le_sites": 0,
+          "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+        },
+        {
+          "section": 4,
+          "address": 827920,
+          "bytes": 464,
+          "le_sites": 0,
+          "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+        }
+      ],
+      "update": [
+        {
+          "section": 1,
+          "address": 368846,
+          "bytes": 119771,
+          "le_sites": 5788,
+          "payload_sha256": "416594bacbf2a94fb35b82ac8d71214d6fda3c41acebb2896b8cf8521abc8fc6"
+        },
+        {
+          "section": 2,
+          "address": 802160,
+          "bytes": 340,
+          "le_sites": 0,
+          "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+        },
+        {
+          "section": 4,
+          "address": 828072,
+          "bytes": 464,
+          "le_sites": 0,
+          "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "name": "_TEXT",
+        "cls": "CODE",
+        "bytes": 119771,
+        "sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b"
+      },
+      {
+        "name": "CONST",
+        "cls": "DATA",
+        "bytes": 340,
+        "sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+      },
+      {
+        "name": "CONST2",
+        "cls": "DATA",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "_DATA",
+        "cls": "DATA",
+        "bytes": 464,
+        "sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+      },
+      {
+        "name": "_BSS",
+        "cls": "BSS",
+        "bytes": 1175469,
+        "sha256": "ae10fa273f51f7be6c9570bcf9f31507864da43894fe3fa61a712f9fb1bf73ce"
+      }
+    ],
+    "observed_utc": "2026-12-02T15:58:42.937120+00:00",
+    "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
+    "inputs_sha256": "d2ce1d10d52a59e4005fac8a509f0b1de20c84c6471d91403fc4930bb6cdae80",
+    "production_replacement": false,
+    "c_coverage_credit": 0,
+    "semantic_changes": [
+      {
+        "id": "getangle-unsigned-negation",
+        "file": "engine.c",
+        "before": "if (xvect == -yvect)",
+        "after": "if ((unsigned long)xvect == 0UL-(unsigned long)yvect)",
+        "contract": "Pinned DOS compiler has 32-bit long and unsigned long. Conversion of either signed input to unsigned is defined modulo 2^32. Unsigned subtraction computes the native NEG low word even for LONG_MIN. Equality consumes the unsigned representations with no signed cast. Other source arithmetic and all ABI declarations remain unreviewed."
+      },
+      {
+        "id": "inside-unsigned-determinant",
+        "file": "engine.c",
+        "before": "cnt ^= (x1*y2-x2*y1)^y2;",
+        "after": "cnt ^= ((unsigned long)x1*(unsigned long)y2-(unsigned long)x2*(unsigned long)y1)^(unsigned long)y2;",
+        "contract": "All four signed coordinate differences have already been evaluated. Convert each operand to unsigned before either product. Products and their subtraction wrap modulo 2^32; XOR uses the unsigned y2 word and the result is consumed directly by unsigned cnt. This removes signed product/subtraction overflow with no conversion back to signed. The earlier coordinate subtractions, wall indexes and loop bounds remain unreviewed; this is not a whole-function safety claim."
+      }
+    ],
+    "semantic_review_complete": false
+  },
+  "remaining_gates": [
+    "Review remaining arithmetic, pointer and bounds contracts.",
+    "Normalize and manually map every emitted authored assembly site.",
+    "Prove and support exact original BSS ownership before registration.",
+    "Register complete sections and pass both production images."
+  ]
+}

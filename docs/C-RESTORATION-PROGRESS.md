@@ -1,5 +1,17 @@
 # C restoration progress
 
+## Shared engine research checkpoint (2026-12-02T16:04:09+00:00)
+
+Two defined arithmetic rewrites now reproduce the complete engine: unsigned negation in `getangle` and an unsigned wrapping determinant in `inside`. All five sections, 355 publics, 480 external entries, 6,367 OMF fixups and both placements' 5,788 LE sites compare equal. These are reviewed expressions within an unreviewed module; there is no new production registration or C-byte credit. The [research inventory and qualification](SHARED-ENGINE-REVIEW.json) record the evidence, and [source references](BUILD-SOURCE-REFERENCES.md) describe reproduction.
+
+The native preprocessed source parses into 140 functions (126 engine, 14 VESA helpers), with 4,404 binary arithmetic expressions including 800 shifts. The inventory records every syntax adapter, all 245 aux declarations, 18 packing pragmas, calls and memory operations. Counts identify review work, not defects or emitted assembly bytes. Emitted inline sites and the engine's 1,175,469-byte BSS ownership remain separate acceptance gates. Full regression validation passes 54 tests, both whole executable hashes and LE serialization; doctor confirms fresh identities. No gameplay smoke ran, and each EPB compiler process terminated before the next session.
+
+Accepted assembly including authored inline remains **96.669693% retail / 96.556494% update** of source-owned instructions. Opaque historical CODE remains 49.297676% / 50.140132% of all code and receives no C credit. Total restored C remains 21,861 bytes across both releases.
+
+This zero-credit research interval took 1881 active seconds after excluding the verified 51,880-second pause. The last three intervals now cover 316 restored C bytes in 4890 active seconds, anchored at 2026-12-02T00:17:59+00:00. Linear extrapolation is approximately **226.0 continuous active days** remaining, versus 143.5 at the last accepted conversion. This interval alone has no finite estimate because it adds zero registered C bytes. The [history](C-RESTORATION-HISTORY.json) retains raw goal accounting used to infer the pause boundary and explicitly distinguishes this research checkpoint from accepted conversions. Weekly usage is 21%, within the current <1% / >95% pause thresholds.
+
+## Last production conversion (2026-12-02T01:08:08+00:00)
+
 Observed 2026-12-02T01:08:08+00:00. There are 111 registered compiler units: 110 active placements in retail and 111 in update, restoring 190/191 complete routine entries respectively. This batch restores the complete 102-byte GUS digital-pause section: 91 C instruction bytes and 11 explicitly authored bytes per release. Totals are 10,932/10,929 C bytes. Ninety-seven units contain no authored instructions; retail has thirteen audited mixed units and update fourteen.
 
 | Release | Source assembly including inline | Restored C | Assembly / source-owned instructions | Known assembly / code plus opaque | Opaque historical CODE |
