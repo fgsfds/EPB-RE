@@ -2068,11 +2068,59 @@
       "eta_window_excluded_pause_seconds": 51880,
       "eta_window_c_bytes_both_releases": 316,
       "evidence": "SHARED-ENGINE-REVIEW.json; two defined arithmetic sites preserve the complete engine; no production registration."
+    },
+    {
+      "observed_utc": "2026-12-02T16:18:20+00:00",
+      "kind": "research_checkpoint",
+      "c_bytes_both_releases": 21861,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 10932,
+          "opaque_code": 319164,
+          "authored_inline_assembly": 150,
+          "c_from_omf": 8749,
+          "source_owned_instruction_bytes": 328258,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.669693,
+          "assembly_percent_of_code_and_opaque": 49.013781,
+          "opaque_percent": 49.297676
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 10929,
+          "opaque_code": 319164,
+          "authored_inline_assembly": 152,
+          "c_from_omf": 8776,
+          "source_owned_instruction_bytes": 317380,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.556494,
+          "assembly_percent_of_code_and_opaque": 48.142941,
+          "opaque_percent": 50.140132
+        }
+      },
+      "validation_input_snapshot_sha256": "4caf681380c3ca0bd4ff7a039d1f394f978f9e0e39173e8aca084599884615d6",
+      "previous_batch_seconds": 851.0,
+      "new_c_bytes_both_releases": 0,
+      "new_c_from_omf_both_releases": 0,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 0,
+      "latest_interval_whole_code_projection_active_days": null,
+      "latest_interval_projection_reason": "Zero newly registered C bytes; no finite latest-interval slope.",
+      "rolling_whole_code_projection_active_days": 306.6,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-02T00:50:00+00:00",
+      "eta_window_seconds": 3820.0,
+      "eta_window_excluded_pause_seconds": 51880.0,
+      "eta_window_c_bytes_both_releases": 182,
+      "evidence": "SHARED-ENGINE-REVIEW.json; exact original engine BSS ownership passes the production validator; no engine registration or new C credit."
     }
   ],
   "first_batch_seconds": 475.0,
   "naive_whole_code_projection_active_days": 82.1,
-  "eta_limit": "Use up to three completed intervals, including zero-credit research checkpoints. Subtract documented goal pause overlap from wall-clock intervals. Research, integration, exact verification and publication overhead count as active time. Latest zero-throughput intervals have no finite estimate; rolling linear estimates are uncertain and hardware/ABI assembly may be irreducible.",
+  "eta_limit": "Use three recent completed intervals, including zero-credit research checkpoints. If that window has zero C gain, expand backward through the most recent positive conversion interval. Subtract documented goal pause overlap. Research, integration, exact verification and publication overhead count as active time. Latest zero-throughput intervals have no finite estimate; rolling linear estimates are uncertain and hardware/ABI assembly may be irreducible.",
   "pauses": [
     {
       "start_utc": "2026-12-02T01:10:00+00:00",

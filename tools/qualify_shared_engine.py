@@ -43,21 +43,59 @@ def source_inputs(root):
     return selected
 
 
+def ownership(row, original, compiled, objects):
+    """Exercise the production DATA/BSS gate against complete private layouts."""
+    from c_restoration import validate_data_sections
+    bindings = dict(row['bindings'])
+    owned = []
+    for section in (2, 4, 5):
+        native = original[0][section]
+        symbol = '@segment:' + native['name']
+        bases = {tuple(bindings[symbol])} if symbol in bindings else set()
+        definitions = [(offset, name) for seg, offset, name in original[1] if seg == section]
+        for offset, name in definitions:
+            if name in row['bindings']:
+                obj, address = row['bindings'][name]
+                bases.add((obj, address - offset))
+        if len(bases) != 1:
+            raise ValueError('Ambiguous original engine storage base: ' + native['name'])
+        base = next(iter(bases))
+        bindings[symbol] = list(base)
+        owned.append(dict(section=section, name=native['name'], cls=native['cls'],
+                          bytes=len(native['data']), object=base[0], object_offset=base[1],
+                          definitions=len(definitions),
+                          bound_native_definitions=sum(name in row['bindings'] for _, name in definitions)))
+    placement = dict(omf={'sha256': ORIGINAL, 'section': 1}, section=1, bindings=bindings,
+                     data_sections=[dict(section=2, omf_section=2), dict(section=4, omf_section=4)],
+                     bss_sections=[dict(section=5, omf_section=5)])
+    validate_data_sections(placement, row, compiled, original, objects)
+    # Include every local definition and the newly proved segment bindings in
+    # linkage too. Exact bytes/LE tuples must still equal the original section.
+    if link_section(dict(row, bindings=bindings), compiled, objects) != link_section(row, original, objects):
+        raise ValueError('Owned engine storage changes bound CODE/LE identity')
+    return owned
+
+
 def compare(obj):
     manifest = json.loads((INPUTS / 'omf/layout.json').read_text())
     versions = json.loads((INPUTS / 'versions.json').read_text())
-    original = load_module(INPUTS / 'omf' / manifest['inputs'][ORIGINAL]['file'], ORIGINAL)
+    original_path = INPUTS / 'omf' / manifest['inputs'][ORIGINAL]['file']
+    original = load_module(original_path, ORIGINAL)
+    original_full = load_module(original_path, ORIGINAL, include_locals=True)
     data = obj.read_bytes()
     sections, publics = read_object(data)
     compiled = sections, publics, read_externals(data), read_fixups(data)
+    compiled_full = sections, read_object(data, include_locals=True)[1], compiled[2], compiled[3]
     for label, old, new in zip(('sections', 'publics', 'externals', 'fixups'), original, compiled):
         if old != new:
             raise ValueError('Fresh engine differs in ' + label)
-    targets = {}
+    targets, owned_storage = {}, {}
     for target, version in versions.items():
         rows = [r for r in manifest['targets'][target] if r['sha256'] == ORIGINAL]
         if len(rows) != 3 or sum(r['section'] == 1 for r in rows) != 1:
             raise ValueError('Unexpected engine placements: ' + target)
+        code_row = next(row for row in rows if row['section'] == 1)
+        owned_storage[target] = ownership(code_row, original_full, compiled_full, version['objects'])
         targets[target] = []
         for row in rows:
             old = link_section(row, original, version['objects'])
@@ -69,7 +107,9 @@ def compare(obj):
                                         payload_sha256=sha256(new[0]).hexdigest()))
     return dict(original_sha256=ORIGINAL, compiled_sha256=rb.digest(obj),
                 publics=len(publics), externals=len(compiled[2]),
-                omf_fixups=len(compiled[3]), targets=targets,
+                omf_fixups=len(compiled[3]), targets=targets, owned_storage=owned_storage,
+                ownership_verifier_sha256={name: rb.digest(rb.TOOLS / name) for name in
+                    ('c_restoration.py', 'link_omf.py', 'omf_sections.py')},
                 sections=[dict(name=s['name'], cls=s['cls'], bytes=len(s['data']),
                                sha256=sha256(s['data']).hexdigest()) for s in sections[1:]])
 

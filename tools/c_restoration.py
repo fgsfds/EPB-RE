@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 from link_omf import INPUTS, link_section, load_module, omf_key
+from le import PAGE
 from omf_sections import read_object
 from omf_fixups import read_externals, read_fixups
 from restoration_build import MANIFEST, assert_fresh, load_units
@@ -34,18 +35,19 @@ def registrations():
                 key = (target, 'omf', identity['sha256'], identity['section'], placement['address'])
             else:
                 key = (target, 'runtime', placement['source'], placement.get('address'))
-            data_sections = placement.get('data_sections', [])
-            if 'data_sections' in placement:
-                if ('omf' not in placement or not isinstance(data_sections, list)
-                        or not data_sections):
-                    raise ValueError('Pinned DATA sections require a historical placement')
-                compiled_ids, original_ids = set(), set()
-                for item in data_sections:
+            compiled_ids, original_ids = set(), set()
+            for field, label in (('data_sections', 'DATA'), ('bss_sections', 'BSS')):
+                if field not in placement:
+                    continue
+                mappings = placement[field]
+                if ('omf' not in placement or not isinstance(mappings, list) or not mappings):
+                    raise ValueError(f'Pinned {label} sections require a historical placement')
+                for item in mappings:
                     if (not isinstance(item, dict) or set(item) != {'section', 'omf_section'}
                             or any(type(item.get(k)) is not int or item[k] < 1
                                    for k in ('section', 'omf_section'))
                             or item['section'] in compiled_ids or item['omf_section'] in original_ids):
-                        raise ValueError('Invalid/duplicate pinned DATA section')
+                        raise ValueError(f'Invalid/duplicate pinned {label} section')
                     compiled_ids.add(item['section'])
                     original_ids.add(item['omf_section'])
             if target not in ('retail-1.0', 'update') or key in seen:
@@ -54,10 +56,90 @@ def registrations():
     return rows
 
 
-def validate_data_sections(placement, original, module, original_module):
-    """Retained native DATA must represent the compiled C data exactly."""
-    sections, entries, externals, operands = module
+def validate_bss_sections(placement, original, module, original_module, objects):
+    """Prove retained zero storage and every owned definition before CODE binding.
+
+    Original and compiled entry tables must include private LPUBDEF definitions.
+    This maps existing virtual storage; it never adds or writes executable bytes.
+    """
+    sections, entries, _, operands = module
     validated = set()
+    for item in placement.get('bss_sections', []):
+        if 'omf' not in placement or original_module is None or objects is None:
+            raise ValueError('Compiled BSS needs its pinned original module and LE objects')
+        compiled_id, native_id = item['section'], item['omf_section']
+        native_sections, native_entries, _, native_operands = original_module
+        if (not 0 < compiled_id < len(sections) or not 0 < native_id < len(native_sections)
+                or not sections[compiled_id] or not native_sections[native_id]):
+            raise ValueError('Missing compiled/original BSS section')
+        compiled, native = sections[compiled_id], native_sections[native_id]
+        if (compiled['cls'] != 'BSS' or native['cls'] != 'BSS'
+                or compiled['name'] != native['name']):
+            raise ValueError('Compiled BSS class/name differs')
+        size = len(native['data'])
+        if (not size or len(compiled['data']) != size
+                or any(compiled['data']) or any(native['data'])):
+            raise ValueError('Compiled BSS extent/zero storage differs')
+        if (any(f.segment == compiled_id for f in operands)
+                or any(f.segment == native_id for f in native_operands)):
+            raise ValueError('Relocated BSS is unsupported')
+        # Segment names select direct fixup bindings; duplicate names would make
+        # even an explicit section-index mapping ambiguous.
+        for table in (sections, native_sections):
+            if sum(bool(sec) and sec['name'] == native['name'] for sec in table) != 1:
+                raise ValueError('Ambiguous BSS segment name')
+        compiled_definitions = sorted((offset, name) for seg, offset, name in entries if seg == compiled_id)
+        native_definitions = sorted((offset, name) for seg, offset, name in native_entries if seg == native_id)
+        if compiled_definitions != native_definitions:
+            raise ValueError('Compiled BSS definitions differ from the pinned original')
+        for table, own in ((entries, compiled_definitions), (native_entries, native_definitions)):
+            for offset, name in own:
+                if (not 0 <= offset <= size
+                        or sum(n == name for _, _, n in table) != 1):
+                    raise ValueError('Invalid/ambiguous BSS definition')
+
+        symbol = '@segment:' + native['name']
+        bindings = original.get('bindings', {})
+        bases = set()
+        def binding(value):
+            if (not isinstance(value, (list, tuple)) or len(value) != 2
+                    or any(type(v) is not int for v in value)
+                    or not 1 <= value[0] <= len(objects) or not 0 <= value[1] <= 0xffffffff):
+                raise ValueError('Invalid BSS binding')
+            return tuple(value)
+        if symbol in bindings:
+            bases.add(binding(bindings[symbol]))
+        for offset, name in native_definitions:
+            if name not in bindings:
+                continue
+            obj, address = binding(bindings[name])
+            if address < offset:
+                raise ValueError('BSS binding precedes its original definition')
+            bases.add((obj, address - offset))
+        if len(bases) != 1:
+            raise ValueError('Missing/inconsistent pinned BSS base proof')
+        expected = next(iter(bases))
+        if binding(placement['bindings'].get(symbol)) != expected:
+            raise ValueError('Compiled BSS base binding differs')
+        obj, base = expected
+        if base + size > objects[obj - 1][0]:
+            raise ValueError('BSS extent exceeds its LE virtual object')
+        if base < objects[obj - 1][4] * PAGE:
+            raise ValueError('BSS overlaps file-backed LE pages')
+        for offset, name in compiled_definitions:
+            if name in placement['bindings']:
+                if binding(placement['bindings'][name]) != (obj, base + offset):
+                    raise ValueError('Compiled BSS symbol binding differs')
+            elif name in bindings:
+                raise ValueError('Missing compiled BSS symbol binding')
+        validated.add(compiled_id)
+    return validated
+
+
+def validate_data_sections(placement, original, module, original_module, objects=None):
+    """Retained native DATA and explicitly mapped BSS must match compiled storage."""
+    sections, entries, externals, operands = module
+    validated = validate_bss_sections(placement, original, module, original_module, objects)
     for item in placement.get('data_sections', []):
         if 'omf' not in placement or original_module is None:
             raise ValueError('Compiled literal DATA needs its pinned original module')
@@ -128,7 +210,7 @@ def bind_payload(row, placement, original, objects, build, original_module=None)
             or not sections[placement['section']]
             or sections[placement['section']]['cls'] != 'CODE'):
         raise ValueError('Compiled historical replacement must be CODE')
-    validate_data_sections(placement, original, module, original_module)
+    validate_data_sections(placement, original, module, original_module, objects)
     validate_inline_audit(row, placement, module, original['size'])
     linked_row = dict(original, section=placement['section'],
                       bindings=placement['bindings'], object=original.get('object', 1))
@@ -177,7 +259,8 @@ def omf_original(placement, manifest, target):
     original = select_omf_section(placement, manifest['targets'][target])
     digest = original['sha256']
     entry = manifest['inputs'][digest]
-    module = load_module(INPUTS / 'omf' / entry['file'], digest)
+    module = load_module(INPUTS / 'omf' / entry['file'], digest,
+                         include_locals=bool(placement.get('bss_sections')))
     if original['object'] not in (1, 2) or module[0][original['section']]['cls'] != 'CODE':
         raise ValueError('Historical C replacement requires a complete CODE section')
     instruction_count(placement, original['size'])

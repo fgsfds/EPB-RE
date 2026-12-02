@@ -53,7 +53,7 @@
       "segmented_pointer_syntax_only": 2
     }
   },
-  "observed_utc": "2026-12-02T16:03:47+00:00",
+  "observed_utc": "2026-12-02T16:18:20+00:00",
   "original_inventory_sha256": "47c104bd0a7066f23915e55d5b4b3493b1b434d16b6e86953535cfd7b8468280",
   "provenance": {
     "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
@@ -2261,7 +2261,7 @@
   ],
   "arithmetic_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "d05cec0ea3a043b24204cefec2cb70cc5c8c9351560bf6e82f41a93ea6935b4a",
+    "compiled_sha256": "ce20c2e720b251225bd199bfcaef9ad16d5b63a2df3b3da0c36dc51cd7fd710d",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -2313,6 +2313,77 @@
         }
       ]
     },
+    "owned_storage": {
+      "retail-1.0": [
+        {
+          "section": 2,
+          "name": "CONST",
+          "cls": "DATA",
+          "bytes": 340,
+          "object": 3,
+          "object_offset": 15692,
+          "definitions": 0,
+          "bound_native_definitions": 0
+        },
+        {
+          "section": 4,
+          "name": "_DATA",
+          "cls": "DATA",
+          "bytes": 464,
+          "object": 3,
+          "object_offset": 41488,
+          "definitions": 48,
+          "bound_native_definitions": 48
+        },
+        {
+          "section": 5,
+          "name": "_BSS",
+          "cls": "BSS",
+          "bytes": 1175469,
+          "object": 3,
+          "object_offset": 1209828,
+          "definitions": 285,
+          "bound_native_definitions": 273
+        }
+      ],
+      "update": [
+        {
+          "section": 2,
+          "name": "CONST",
+          "cls": "DATA",
+          "bytes": 340,
+          "object": 3,
+          "object_offset": 15728,
+          "definitions": 0,
+          "bound_native_definitions": 0
+        },
+        {
+          "section": 4,
+          "name": "_DATA",
+          "cls": "DATA",
+          "bytes": 464,
+          "object": 3,
+          "object_offset": 41640,
+          "definitions": 48,
+          "bound_native_definitions": 48
+        },
+        {
+          "section": 5,
+          "name": "_BSS",
+          "cls": "BSS",
+          "bytes": 1175469,
+          "object": 3,
+          "object_offset": 1805556,
+          "definitions": 285,
+          "bound_native_definitions": 273
+        }
+      ]
+    },
+    "ownership_verifier_sha256": {
+      "c_restoration.py": "2b7c372ac9e7f57519d284f39f01da0fc70ed947d25ec69176842933444f8a82",
+      "link_omf.py": "20ef8573dbd33c269526bd8d8ae6f39086ae921a51f2279949a9ce1fdc692ad3",
+      "omf_sections.py": "27007378af96b18b2fe1b59799fb11726f1650aa0b52055bbbc372b2d357ff56"
+    },
     "sections": [
       {
         "name": "_TEXT",
@@ -2345,9 +2416,9 @@
         "sha256": "ae10fa273f51f7be6c9570bcf9f31507864da43894fe3fa61a712f9fb1bf73ce"
       }
     ],
-    "observed_utc": "2026-12-02T15:58:42.937120+00:00",
+    "observed_utc": "2026-12-02T16:15:52.625655+00:00",
     "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
-    "inputs_sha256": "d2ce1d10d52a59e4005fac8a509f0b1de20c84c6471d91403fc4930bb6cdae80",
+    "inputs_sha256": "ccfc0e3d08ccd0fd43756cdc364aead7ba498e1c3f2eacdf442fac269e54e5d5",
     "production_replacement": false,
     "c_coverage_credit": 0,
     "semantic_changes": [
@@ -2371,7 +2442,7 @@
   "remaining_gates": [
     "Review remaining arithmetic, pointer and bounds contracts.",
     "Normalize and manually map every emitted authored assembly site.",
-    "Prove and support exact original BSS ownership before registration.",
     "Register complete sections and pass both production images."
-  ]
+  ],
+  "passed_ownership_gate": "Exact 285-entry BSS definition inventory, including 97 private definitions; 273 bound native definitions agree on each target base. Extent is 1,175,469 zero bytes wholly outside file-backed pages and inside the original virtual object. This establishes storage placement, not source-level object bounds."
 }

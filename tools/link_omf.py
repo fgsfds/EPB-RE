@@ -12,11 +12,11 @@ INPUTS = Path(__file__).resolve().parent / "inputs"
 STARTUP_HASH = "9ca09fa62ddd3ecaa4975e24bd529020f970ed84312692061c95edc9afec4ffb"
 
 
-def load_module(path, digest):
+def load_module(path, digest, *, include_locals=False):
     blob = path.read_bytes()
     if hashlib.sha256(blob).hexdigest() != digest:
         raise ValueError(f"Unexpected OMF input {path.name}")
-    sections, publics = read_object(blob)
+    sections, publics = read_object(blob, include_locals=include_locals)
     return sections, publics, read_externals(blob), read_fixups(blob)
 
 

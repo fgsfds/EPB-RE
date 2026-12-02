@@ -1,5 +1,13 @@
 # C restoration progress
 
+## Engine BSS ownership checkpoint (2026-12-02T16:18:20+00:00)
+
+The complete shared engine now passes the production BSS ownership validator in both releases. Its 1,175,469-byte zero extent, all 285 public/private definitions and 273 independent bound-symbol base proofs match; each extent lies inside the original LE virtual object and wholly beyond file-backed pages. Both initialized DATA sections and every CODE byte/LE site still compare equal. [The evidence](SHARED-ENGINE-REVIEW.json) pins the current validator hashes. This removes the BSS framework gap; engine arithmetic/pointer/bounds review and authored-site mapping remain open, with no new registration or C credit.
+
+Full verification passes **63 tests**, both original executable sizes/SHA-256 values, LE serialization and doctor. Compiler sessions ran serially and windowlessly, and all EPB DOSBox processes terminated. Gameplay smoke was skipped. A distinct GUS multiply lifetime candidate emits 106 rather than 102 bytes with an extra ESI save/copy and is stopped without credit.
+
+Assembly including inline remains **96.669693% retail / 96.556494% update** of source-owned instructions; opaque CODE remains **49.297676% / 50.140132%** of all code. Restored C remains 21,861 bytes across both releases. This interval adds zero C bytes in 851 active seconds. The latest three completed intervals give 182 C bytes in 3820 active seconds, excluding 51880 verified pause seconds. Linear extrapolation is approximately **306.6 continuous active days** remaining (previously 226.0); the latest interval alone has no finite estimate. These are uncertain measured slopes, not a promise that all hardware instructions can become C. Weekly usage was 22% at the start, within the <1% / >95% thresholds.
+
 ## Shared engine research checkpoint (2026-12-02T16:04:09+00:00)
 
 Two defined arithmetic rewrites now reproduce the complete engine: unsigned negation in `getangle` and an unsigned wrapping determinant in `inside`. All five sections, 355 publics, 480 external entries, 6,367 OMF fixups and both placements' 5,788 LE sites compare equal. These are reviewed expressions within an unreviewed module; there is no new production registration or C-byte credit. The [research inventory and qualification](SHARED-ENGINE-REVIEW.json) record the evidence, and [source references](BUILD-SOURCE-REFERENCES.md) describe reproduction.
