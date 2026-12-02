@@ -6830,5 +6830,136 @@
         }
       }
     }
+  },
+  {
+    "name": "gusrec",
+    "source": "audio/gusrec",
+    "flags": "/5r /s /of+ /ot /ol /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "a72a241f9dbf454d8a0e2717f73edfef81865e26d4706d5953c28cb67f13955f",
+          "section": 1
+        },
+        "address": 529232,
+        "section": 1,
+        "bindings": {
+          "gf1_enter1_": [
+            1,
+            491551
+          ],
+          "_gf1_register_select": [
+            3,
+            68398
+          ],
+          "outp_": [
+            1,
+            606751
+          ],
+          "_gf1_data_high": [
+            3,
+            68402
+          ],
+          "gf1_leave_": [
+            1,
+            491590
+          ],
+          "gf1_set_record_rate_": [
+            1,
+            463696
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            84
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/audio/gusrec.c": "830d1bec3e770aa9f55abe5587e8aec71df76a5bbc027ac15dd7c488efd714e7"
+          },
+          "declarations": {
+            "src/audio/gusrec.c:record_begin": "7124fbb36cf7e7c565e73a55a9ee764c63e1743debdb55f5c1680e221e23e6a2",
+            "src/audio/gusrec.c:flags_end": "2ed24fd3c3d54a1e064304181c36d75dd73adc4c76c46bd1d546405bdb1812aa"
+          },
+          "code_sha256": "c46e88c5870b877a56c885eac0971cfaaa63ebab7bf551278c41ed77b1456c6a",
+          "ranges": [
+            {
+              "offset": 27,
+              "bytes": "669cfae80000000031c0ba48000000",
+              "declaration": "src/audio/gusrec.c:record_begin"
+            },
+            {
+              "offset": 75,
+              "bytes": "669d",
+              "declaration": "src/audio/gusrec.c:flags_end"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "a72a241f9dbf454d8a0e2717f73edfef81865e26d4706d5953c28cb67f13955f",
+          "section": 1
+        },
+        "address": 518160,
+        "section": 1,
+        "bindings": {
+          "gf1_enter1_": [
+            1,
+            480479
+          ],
+          "_gf1_register_select": [
+            3,
+            68558
+          ],
+          "outp_": [
+            1,
+            595679
+          ],
+          "_gf1_data_high": [
+            3,
+            68562
+          ],
+          "gf1_leave_": [
+            1,
+            480518
+          ],
+          "gf1_set_record_rate_": [
+            1,
+            452624
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            84
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/audio/gusrec.c": "830d1bec3e770aa9f55abe5587e8aec71df76a5bbc027ac15dd7c488efd714e7"
+          },
+          "declarations": {
+            "src/audio/gusrec.c:record_begin": "7124fbb36cf7e7c565e73a55a9ee764c63e1743debdb55f5c1680e221e23e6a2",
+            "src/audio/gusrec.c:flags_end": "2ed24fd3c3d54a1e064304181c36d75dd73adc4c76c46bd1d546405bdb1812aa"
+          },
+          "code_sha256": "c46e88c5870b877a56c885eac0971cfaaa63ebab7bf551278c41ed77b1456c6a",
+          "ranges": [
+            {
+              "offset": 27,
+              "bytes": "669cfae80000000031c0ba48000000",
+              "declaration": "src/audio/gusrec.c:record_begin"
+            },
+            {
+              "offset": 75,
+              "bytes": "669d",
+              "declaration": "src/audio/gusrec.c:flags_end"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
