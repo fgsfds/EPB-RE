@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T21:15:40.085624+00:00",
+  "observed_utc": "2026-12-02T21:40:20.365030+00:00",
   "status": "partial_manual_site_review",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "production_authored_byte_credit": 0,
-  "reviewed_authored_bytes_unregistered": 230,
+  "reviewed_authored_bytes_unregistered": 265,
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
   "compiled_object_sha256": "7b57251e1b674795e1e6fef8c3d96ffa298e14cab3513388ab001a70ef9a5283",
   "source_sha256": {
@@ -20,7 +20,8 @@
     "pragmas.h:164:mulscale24": "5273a91f29fce829875fc63f18879e81ad31c43dbf147b154aa7541935f4067d",
     "pragmas.h:1241:divscale16": "36761ac41ed0e990a0c28e56da0266731ad0525c7d2995bc77a7fc7dda5788c9",
     "pragmas.h:116:mulscale16": "1eb294fbe9cd3ead5c8b172c37a0b1824ec885f6bd3d09ca0c4a2179ab2b0187",
-    "pragmas.h:386:dmulscale14": "7ebdd86229c5b6fdc6803b282ee3697d5a76a93877a256d3ce55a432e2925fd6"
+    "pragmas.h:386:dmulscale14": "7ebdd86229c5b6fdc6803b282ee3697d5a76a93877a256d3ce55a432e2925fd6",
+    "engine.c:351:msqrtasm": "9492bdbd5729131ce375c8957e8b2029b27061691078a98b42d12c82286338f0"
   },
   "functions": [
     {
@@ -114,6 +115,20 @@
       "decoded_bytes": 225,
       "native_fixup_count": 0,
       "review_scope": "Exact function body only; not a production section acceptance or C-byte credit."
+    },
+    {
+      "name": "initksqrt",
+      "offset": 35807,
+      "bytes": 174,
+      "code_sha256": "1de8d28f3a213f5db5352bf6209bb1a018a1f67988cac87ede4ebcb4b6594a5b",
+      "source_body_sha256": "50286db1be8dafc420e08ea87afa4229e7b0cb5a8d9cecda87d021f354da599e",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "authored_site_count": 1,
+      "authored_bytes": 35,
+      "semantic_acceptance": false,
+      "local_body_review": "All counters, shifts, array writes and the native primitive result range proved for the4096 actual initializer inputs; loadtables direct call ignores the implicit return. Other API/caller ordering remains open.",
+      "shared_epilogue_offset": 29474,
+      "frame": "24 bytes below entry ESP: saved EBX/ECX/EDX/ESI/EDI and four-byte local. Local ADD ESP,4 then shared POP EDI/ESI/EDX/ECX/EBX/RET at0x7322 restores both loop exit and caller stack."
     }
   ],
   "spans": [
@@ -916,6 +931,99 @@
       ],
       "internal_branches": [],
       "relocations": []
+    },
+    {
+      "function": "initksqrt",
+      "offset": 35848,
+      "bytes": "b800000040bb0000002039c17c0529c18d049829d8d1e8c1eb0275ee39c183d8ffd1e8",
+      "length": 35,
+      "declaration": "engine.c:351:msqrtasm",
+      "source_call": {
+        "file": "engine.c",
+        "line": 2752,
+        "column": 34
+      },
+      "native_line_candidates": [
+        35897
+      ],
+      "instructions": [
+        {
+          "offset": 35848,
+          "mnemonic": "mov",
+          "operands": "eax, 0x40000000"
+        },
+        {
+          "offset": 35853,
+          "mnemonic": "mov",
+          "operands": "ebx, 0x20000000"
+        },
+        {
+          "offset": 35858,
+          "mnemonic": "cmp",
+          "operands": "ecx, eax"
+        },
+        {
+          "offset": 35860,
+          "mnemonic": "jl",
+          "operands": "0x8c1b"
+        },
+        {
+          "offset": 35862,
+          "mnemonic": "sub",
+          "operands": "ecx, eax"
+        },
+        {
+          "offset": 35864,
+          "mnemonic": "lea",
+          "operands": "eax, [eax + ebx*4]"
+        },
+        {
+          "offset": 35867,
+          "mnemonic": "sub",
+          "operands": "eax, ebx"
+        },
+        {
+          "offset": 35869,
+          "mnemonic": "shr",
+          "operands": "eax, 1"
+        },
+        {
+          "offset": 35871,
+          "mnemonic": "shr",
+          "operands": "ebx, 2"
+        },
+        {
+          "offset": 35874,
+          "mnemonic": "jne",
+          "operands": "0x8c12"
+        },
+        {
+          "offset": 35876,
+          "mnemonic": "cmp",
+          "operands": "ecx, eax"
+        },
+        {
+          "offset": 35878,
+          "mnemonic": "sbb",
+          "operands": "eax, -1"
+        },
+        {
+          "offset": 35881,
+          "mnemonic": "shr",
+          "operands": "eax, 1"
+        }
+      ],
+      "internal_branches": [
+        {
+          "offset": 35860,
+          "target": 35867
+        },
+        {
+          "offset": 35874,
+          "target": 35858
+        }
+      ],
+      "relocations": []
     }
   ],
   "shared_epilogue": {
@@ -927,7 +1035,7 @@
       "inputs": "Full initialized EAX word; shlookup must have the values established by initksqrt.",
       "bounds_proof": "For low-24-bit inputs, EBX=input>>12 is 0..4095. For high inputs EBX=input>>24 is 1..255 and the second lookup adds 4096 entries. With k=0 for index 0 and floor(log4(index))+1 otherwise, low table CL=2*k, CH=10-k; high table CL=2*(k+6), CH=10-(k+6). First shifted EAX is at most 4095 on both paths, so sqrtable[4096] stays in bounds and EAX high 16 bits are zero. MOV AX therefore initializes the full result, then final SHR returns 0..65535. All hardware counts are 0..20 (first) and 0..10 (last).",
       "clobbers": "EAX/EBX/ECX exactly as declared; EDX/ESI/EDI/EBP and ESP unchanged. Three complete table fixups lie inside each 47-byte span; both branch targets remain inside the span.",
-      "caller_status": "Engine initialization ordering and lookup-table state still require integration proof. This conditional helper contract is not whole-engine acceptance."
+      "caller_status": "Pinned loadtables calls the fully reviewed initksqrt before attempting tables.dat and then sets tablesloaded=1. The independent local reviewer proves all4352 shift entries,4096 roots and complete unsigned32 lookup-index bounds. Public API/caller ordering before loadtables remains an integration gate; no universal initialization claim."
     },
     "dmulscale3": {
       "inputs": "Initialized EAX=dx, EDX=wrapped(day-wall.y), ESI=wrapped(-dy), EDI=wrapped(dax-wall.x).",
@@ -951,10 +1059,16 @@
     "dmulscale14": {
       "operation": "Two signed32 products added by ADD/ADC modulo64, then SHRD returns bits14..45. EAX/EDX/EBX/ESI modified; ECX/EDI/EBP/ESP preserved.",
       "caller_bound": "rotatepoint EDX=dacos and EDI=dasin come from signed16 sintable entries; both magnitudes <=32768 without relying on ideal trigonometry. Other inputs signed32, so absolute sum <=2^47, well inside signed64. Wrapped NEG of y is defined before helper entry."
+    },
+    "msqrtasm": {
+      "inputs": "ECX=(i<<18)+131072, i0..4095:4096 positive values131072..1073610752.",
+      "operation": "Exactly pinned35 bytes: MOV seeds, signed CMP/JL, wrapped SUB/LEA and logical shifts, unsigned CMP carry into SBB EAX,-1, final SHR. Fifteen iterations per input; independent math.isqrt agrees for every initializer input.",
+      "result": "EAX362..32765 on this input set, doubled in C to724..65530; other possible msqrtasm inputs are not qualified here.",
+      "clobbers": "EAX/EBX/ECX and flags genuinely change; EDX i, ESI k, EDI j, EBP and ESP remain unchanged; no memory/fixups in the primitive."
     }
   },
   "limitations": [
-    "Sixteen authored spans in five functions total230 bytes; two further complete clipping bodies have zero authored sites. Other engine bodies/sites remain unreviewed.",
+    "Seventeen authored spans in six functions total265 bytes; two further clipping bodies have zero authored sites. Other engine bodies/sites remain unreviewed.",
     "This is not the production inline_assembly schema and cannot grant C or authored-byte attribution.",
     "Complete original sections, globals, BSS and both linked placements are separately qualified.",
     "Native line candidates include surrounding C setup and are not used as authored boundaries."
@@ -988,6 +1102,13 @@
       "functions": [
         "rotatepoint"
       ]
+    },
+    {
+      "offset": 29474,
+      "bytes": "5f5e5a595bc3",
+      "functions": [
+        "initksqrt"
+      ]
     }
   ],
   "function_arithmetic_contracts": {
@@ -995,7 +1116,14 @@
     "rintersect": "All coordinate differences/determinants/result additions normalized. Signed filtering preserved; zero bot returns0 and an overflowing IDIV still faults. Three output pointers require writable four-byte storage on successful return and may alias. Caller/integration/API-return review remains open.",
     "rotatepoint": "Short angle promotions with additions2048/2560 fit signed32; mask2047 bounds both indices within sintable[2048]. Signed16 coefficient promotion is defined. Wrapped x/y differences, NEG and two result sums normalized. x2/y2 may alias; no restrict introduced. Table initialization, caller output-storage and ignored/void return ABI remain integration review requirements.",
     "clipinsideboxline": "Every input is a defined signed32 word. All translation differences/sums, edge differences, distance doubling, front-test and branch products are unsigned32 modulo operations before target signed32 interpretation. Each product is separately converted before signed comparison. Every branch returns0,1 or2; final boolean<<1 is defined. No division, external pointer/array access, calls or authored declarations occur. All native memory operands are frame/argument ESP-relative, frame/restoration and RET12 match. This closes local arithmetic/ABI/memory-body review for arbitrary input words under the pinned model, without full-engine production acceptance.",
-    "clipinsidebox": "Same complete modulo-word arithmetic and signed comparisons as the line routine. The packed32-byte wall record has x0,y4,point2 8; MAXWALLS8192 and the original wall array extent262144 belong to the independently owned BSS. Both wallnum and loaded point2 must index0..8191 for these C object accesses. The routine reads wall data and writes only its own frame. No new wall/distance guard, narrowing or recovery was added. Caller/map invariants remain an open integration gate."
+    "clipinsidebox": "Same complete modulo-word arithmetic and signed comparisons as the line routine. The packed32-byte wall record has x0,y4,point2 8; MAXWALLS8192 and the original wall array extent262144 belong to the independently owned BSS. Both wallnum and loaded point2 must index0..8191 for these C object accesses. The routine reads wall data and writes only its own frame. No new wall/distance guard, narrowing or recovery was added. Caller/map invariants remain an open integration gate.",
+    "initksqrt": "i iterates0..4095 then exits at4096; j is1,4,16,64,256,1024,4096 and k0..6. All signed shifts/additions remain nonnegative and below signed32 limits. The4096 msqrt inputs are exhaustively checked against independent exact isqrt; result<=32765 makes signed doubling<=65530. Root stores cover4096 unsigned-short entries; low shift stores cover0..4095 and high stores4096..4351, with nonnegative count fields. loadtables initialization precedes file I/O and does not depend on file success; other caller/return-use integration remains open."
   },
-  "reviewed_zero_authored_function_bodies": 2
+  "reviewed_zero_authored_function_bodies": 2,
+  "lookup_review": {
+    "ledger": "SHARED-ENGINE-LOOKUPS.json",
+    "sha256": "a96f2ea59b77b4310d3c921c8d82c5fde0c4aee782118b000a2bc2a309355a97",
+    "reviewer": "tools/review_engine_lookups.py",
+    "scope": "Pinned local initializer and lookup bounds only"
+  }
 }

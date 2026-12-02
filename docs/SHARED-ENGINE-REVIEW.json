@@ -3230,9 +3230,9 @@
       "line_parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f"
     },
     "manual_site_ledger": "SHARED-ENGINE-SITES.json",
-    "manual_sites_sha256": "d5d77bd925ea12e412f8ea802227c5120869b5385807803809783d9458a3669b",
-    "reviewed_authored_spans": 16,
-    "reviewed_authored_bytes_unregistered": 230,
+    "manual_sites_sha256": "5c23a59e7ed35d61f2a3717724bd659c2d979a97352178adb007bf4a558f37ea",
+    "reviewed_authored_spans": 17,
+    "reviewed_authored_bytes_unregistered": 265,
     "reviewed_zero_authored_function_bodies": 2
   },
   "line_info_qualification": {
@@ -3425,5 +3425,14 @@
     "site_count": 15,
     "candidate_authored_bytes_removed_per_release": 30,
     "production_c_credit": 0
+  },
+  "lookup_initialization_review": {
+    "ledger": "SHARED-ENGINE-LOOKUPS.json",
+    "ledger_sha256": "a96f2ea59b77b4310d3c921c8d82c5fde0c4aee782118b000a2bc2a309355a97",
+    "root_inputs_checked": 4096,
+    "shift_entries_initialized": 4352,
+    "input_words_covered": 4294967296,
+    "production_credit": 0,
+    "remaining_gate": "Public API/caller ordering before loadtables; broader engine semantics and emitted-site inventory."
   }
 }

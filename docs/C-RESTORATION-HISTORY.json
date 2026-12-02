@@ -2762,6 +2762,55 @@
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 154,
       "evidence": "Shared engine:18 new clipping rows,70 total in12 functions. Complete235/225-byte bodies have zero authored sites; line routine locally reviewed for all32-bit inputs and stack-only accesses; wall routine index integration open. All5 sections/473 definitions/480 externals/6367 fixups/storage/placements exact.77 tests and both production hashes pass;zero C credit."
+    },
+    {
+      "observed_utc": "2026-12-02T21:45:28+00:00",
+      "kind": "research_checkpoint",
+      "c_bytes_both_releases": 22797,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11400,
+          "opaque_code": 318612,
+          "authored_inline_assembly": 234,
+          "c_from_omf": 9217,
+          "source_owned_instruction_bytes": 328810,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.532952,
+          "assembly_percent_of_code_and_opaque": 49.026755,
+          "opaque_percent": 49.212415
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11397,
+          "opaque_code": 318612,
+          "authored_inline_assembly": 236,
+          "c_from_omf": 9244,
+          "source_owned_instruction_bytes": 317932,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.415271,
+          "assembly_percent_of_code_and_opaque": 48.156137,
+          "opaque_percent": 50.053413
+        }
+      },
+      "validation_input_snapshot_sha256": "0030a7effaf13fb14d0d213729d187b46814cec3bff0c39b221e6f02cbae406d",
+      "previous_batch_seconds": 1682.0,
+      "new_c_bytes_both_releases": 0,
+      "new_c_from_omf_both_releases": 0,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 0,
+      "opaque_code_bytes_replaced_both_releases": 0,
+      "latest_interval_whole_code_projection_active_days": null,
+      "latest_interval_projection_reason": "Lookup initialization/bounds proof and rejected C-root research;no new registered C bytes.",
+      "rolling_whole_code_projection_active_days": 359.2,
+      "eta_window_intervals": 4,
+      "eta_anchor_utc": "2026-12-02T20:42:18+00:00",
+      "eta_window_seconds": 3790.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 154,
+      "evidence": "Source/byte-pinned local lookup review checks4096 native root inputs against math.isqrt, all4352 shift entries, and4351 intervals covering all2^32 lookup inputs. One additional35-byte authored span brings manual inventory to17 spans/265 bytes. Three C-loop variants fail and are retained;70-row exact profile restored.81 tests,both production hashes and fresh complete engine comparison pass;zero credit."
     }
   ],
   "first_batch_seconds": 475.0,
