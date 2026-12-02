@@ -2265,6 +2265,54 @@
       "eta_window_c_bytes_both_releases": 182,
       "eta_window_expansion_reason": "Expanded past zero-credit research intervals through the latest positive production conversion.",
       "evidence": "SHARED-ENGINE-INTRINSICS.json; 15 word-output calls are compiler-generated with complete engine equivalence; the engine remains unregistered."
+    },
+    {
+      "observed_utc": "2026-12-02T18:41:17+00:00",
+      "kind": "production_conversion",
+      "c_bytes_both_releases": 22099,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11051,
+          "opaque_code": 319045,
+          "authored_inline_assembly": 150,
+          "c_from_omf": 8868,
+          "source_owned_instruction_bytes": 328377,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.634661,
+          "assembly_percent_of_code_and_opaque": 49.013781,
+          "opaque_percent": 49.279295
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11048,
+          "opaque_code": 319045,
+          "authored_inline_assembly": 152,
+          "c_from_omf": 8895,
+          "source_owned_instruction_bytes": 317499,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.520304,
+          "assembly_percent_of_code_and_opaque": 48.142941,
+          "opaque_percent": 50.121437
+        }
+      },
+      "validation_input_snapshot_sha256": "7833f52cc9ef7464d0458ce6ee3ff401a0630203b63a6a6b8f77db39d22f174a",
+      "previous_batch_seconds": 1069.0,
+      "new_c_bytes_both_releases": 238,
+      "new_c_from_omf_both_releases": 238,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 0,
+      "opaque_code_bytes_replaced_both_releases": 238,
+      "latest_interval_whole_code_projection_active_days": 65.6,
+      "rolling_whole_code_projection_active_days": 445.8,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-02T16:40:12+00:00",
+      "eta_window_seconds": 7265.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 238,
+      "evidence": "rtifile: complete 119-byte production CODE section per release, 11 OMF fixups, 8 LE sites, no authored instructions; 75 tests and both fixed executable identities pass."
     }
   ],
   "first_batch_seconds": 475.0,

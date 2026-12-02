@@ -1,5 +1,22 @@
 # C restoration progress
 
+## Stream initialization production conversion (2026-12-02T18:41:17+00:00)
+
+The complete 119-byte CRT stream initializer now comes from `src/runtime/rtifile.c` in the production build: **119 C instruction bytes per release, no authored assembly**. The pinned object is `initfile-e9708d9ffebf.obj`; both complete payloads, all 11 OMF fixups and eight LE sites per release qualify. Full acceptance passes 75 tests and both original executable sizes/SHA-256 values; doctor confirms current identities. Compiler sessions were serialized, windowless and terminated; gameplay smoke was skipped.
+
+There are now 112 registered compiler units: 111 retail / 112 update placements, with 191/192 complete routine entries. Ninety-eight units contain no authored instructions; mixed-unit counts remain 13/14. Historical sections are 76/77 with 148/149 entries, plus 43 native-source entries per image. Credited C is **22,099 bytes** across both releases. The original 48-byte error message remains original DATA and receives no C credit.
+
+| Release | Assembly including inline | Restored C | Assembly / source-owned instructions | Known assembly / all code | Opaque CODE / all code |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| retail-1.0 | 317,326 bytes | 11,051 bytes | 96.634661% | 49.013781% | 49.279295% |
+| update | 306,451 bytes | 11,048 bytes | 96.520304% | 48.142941% | 50.121437% |
+
+Standalone assembly remains 317,176/306,299 bytes; authored inline remains 150/152. Opaque CODE falls to 319,045 bytes per release. The source-owned instruction denominator grows to 328,377/317,499. Including opaque code, all still-unconverted instruction bytes are 98.293076% / 98.264378% of all code. Shared-engine research remains unregistered.
+
+The original iob object is exactly 520 bytes: twenty 26-byte records, with initial flags 1,2,2,3,2 followed by a zero sentinel. The masked record-2 flag publication and link initialization retain their native order. Register-only AH/DL/ECX declarations consume initialized values and contain no instructions. The actual fatal helper may return after a handled debugger trap; its native NULL-store continuation is outside valid-storage operation. The C retains the ordinary call and continuation without a false noreturn declaration or invented recovery. [The audit](OMF-C-RESTORATION.md) states these bounds and contracts.
+
+This accepted interval adds 238 C bytes in 1069 active seconds, including previous publication, stopped absolute-value/detector trials, exact integration and verification. The latest three intervals include the zero-credit research: 238 C bytes in 7265 active seconds, anchored at 2026-12-02T16:40:12+00:00, with 0 pause seconds excluded. The recorded linear estimate is **445.8 continuous active days** remaining (previously 909.2); the latest interval alone gives 65.6 days. These estimates remain highly uncertain and include opaque CODE. Weekly usage was 30% at the start, within the <1% / >95% thresholds.
+
 ## Engine word-output checkpoint (2026-12-02T18:23:28+00:00)
 
 Fifteen engine `koutpw` calls now use the pinned C `outpw` intrinsic in the qualified research profile. The authored body is removed, both arguments evaluate once, and 30 existing instruction bytes per release are compiler-generated. The complete 119,771-byte engine, every definition/fixup, owned DATA/BSS and both bound placements remain exact. [The new ledger](SHARED-ENGINE-INTRINSICS.json) distinguishes those sites from word outputs still authored in other VGA helpers. The engine remains unregistered; caller semantic review and the full site audit are still open, so these 30 bytes receive no production C credit.
@@ -46,7 +63,7 @@ Accepted assembly including authored inline remains **96.669693% retail / 96.556
 
 This zero-credit research interval took 1881 active seconds after excluding the verified 51,880-second pause. The last three intervals now cover 316 restored C bytes in 4890 active seconds, anchored at 2026-12-02T00:17:59+00:00. Linear extrapolation is approximately **226.0 continuous active days** remaining, versus 143.5 at the last accepted conversion. This interval alone has no finite estimate because it adds zero registered C bytes. The [history](C-RESTORATION-HISTORY.json) retains raw goal accounting used to infer the pause boundary and explicitly distinguishes this research checkpoint from accepted conversions. Weekly usage is 21%, within the current <1% / >95% pause thresholds.
 
-## Last production conversion (2026-12-02T01:08:08+00:00)
+## Previous production conversion (2026-12-02T01:08:08+00:00)
 
 Observed 2026-12-02T01:08:08+00:00. There are 111 registered compiler units: 110 active placements in retail and 111 in update, restoring 190/191 complete routine entries respectively. This batch restores the complete 102-byte GUS digital-pause section: 91 C instruction bytes and 11 explicitly authored bytes per release. Totals are 10,932/10,929 C bytes. Ninety-seven units contain no authored instructions; retail has thirteen audited mixed units and update fourteen.
 

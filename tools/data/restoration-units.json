@@ -7112,5 +7112,164 @@
         }
       }
     }
+  },
+  {
+    "name": "rtifile",
+    "source": "runtime/rtifile",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "e9708d9ffebfa6c36b7a0b4583b3950fc3768031d30961a2efc2c6a58f62a3be",
+          "section": 1
+        },
+        "address": 691576,
+        "section": 1,
+        "bindings": {
+          "___iob": [
+            3,
+            82032
+          ],
+          "_nmalloc_": [
+            1,
+            604404
+          ],
+          "malloc_": [
+            1,
+            604404
+          ],
+          "@segment:CONST": [
+            3,
+            30932
+          ],
+          "__fatal_runtime_error_": [
+            1,
+            621796
+          ],
+          "___OpenStreams": [
+            3,
+            2894596
+          ],
+          "___ClosedStreams": [
+            3,
+            2894452
+          ],
+          "_iob": [
+            3,
+            82032
+          ],
+          "near_alloc_": [
+            1,
+            604404
+          ],
+          "heap_alloc_": [
+            1,
+            604404
+          ],
+          "fatal_runtime_error_": [
+            1,
+            621796
+          ],
+          "_open_streams": [
+            3,
+            2894596
+          ],
+          "_closed_streams": [
+            3,
+            2894452
+          ],
+          "_message": [
+            3,
+            30932
+          ],
+          "initialize_streams_": [
+            1,
+            626040
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            119
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "e9708d9ffebfa6c36b7a0b4583b3950fc3768031d30961a2efc2c6a58f62a3be",
+          "section": 1
+        },
+        "address": 680504,
+        "section": 1,
+        "bindings": {
+          "___iob": [
+            3,
+            82192
+          ],
+          "_nmalloc_": [
+            1,
+            593345
+          ],
+          "malloc_": [
+            1,
+            593345
+          ],
+          "@segment:CONST": [
+            3,
+            30968
+          ],
+          "__fatal_runtime_error_": [
+            1,
+            610724
+          ],
+          "___OpenStreams": [
+            3,
+            3490324
+          ],
+          "___ClosedStreams": [
+            3,
+            3490180
+          ],
+          "_iob": [
+            3,
+            82192
+          ],
+          "near_alloc_": [
+            1,
+            593345
+          ],
+          "heap_alloc_": [
+            1,
+            593345
+          ],
+          "fatal_runtime_error_": [
+            1,
+            610724
+          ],
+          "_open_streams": [
+            3,
+            3490324
+          ],
+          "_closed_streams": [
+            3,
+            3490180
+          ],
+          "_message": [
+            3,
+            30968
+          ],
+          "initialize_streams_": [
+            1,
+            614968
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            119
+          ]
+        ]
+      }
+    }
   }
 ]
