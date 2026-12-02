@@ -11,6 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import audit_shared_engine as audit
 import shared_engine_safety as safety
+import qualify_shared_engine as qualification
 
 PARSER = importlib.util.find_spec('pycparser') is not None
 
@@ -83,13 +84,54 @@ class SharedEngineAuditTests(unittest.TestCase):
         self.assertEqual(result['functions'][0]['location']['line'], 5)
 
     def test_safety_rewrites_require_exactly_one_original_site(self):
-        original = b' '.join(row['before'].encode() for row in safety.REWRITES)
-        changed, rows = safety.apply(b'prefix ' + original + b' suffix')
+        groups = {}
+        for row in safety.REWRITES:
+            groups.setdefault(row['function'], []).append(row['before'])
+        original = ''.join(name + '()\n{\n' + '\n'.join(lines) + '\n}\n'
+                           for name, lines in groups.items()).encode()
+        changed, rows = safety.apply(b'/* prefix */\n' + original + b'/* suffix */\n')
         self.assertIn(safety.GETANGLE_NEGATION['after'].encode(), changed)
         self.assertEqual(len(rows), len(safety.REWRITES))
         for data in (b'', original + original, changed):
             with self.subTest(data=data), self.assertRaises(ValueError):
                 safety.apply(data)
+
+    def test_rewrites_cannot_use_a_matching_expression_in_another_function(self):
+        groups = {}
+        for row in safety.REWRITES:
+            groups.setdefault(row['function'], []).append(row['before'])
+        original = ''.join(name + '()\n{\n' + '\n'.join(lines) + '\n}\n'
+                           for name, lines in groups.items()).encode()
+        before = safety.GETANGLE_NEGATION['before'].encode()
+        outside = b'unrelated()\n{\n' + before + b'\n}\n'
+        changed, _ = safety.apply(original + outside)
+        self.assertTrue(changed.endswith(outside))
+        misplaced = original.replace(before, b'/* missing expected site */', 1) + outside
+        with self.assertRaisesRegex(ValueError, 'original site'):
+            safety.apply(misplaced)
+
+    def test_word_model_rejects_nonidentity_code_definitions_fixups_and_storage(self):
+        from copy import deepcopy
+        expected = ([None, {'cls': 'CODE', 'data': bytearray(b'\xc3')},
+                     {'cls': 'BSS', 'data': bytearray()}], [(1, 0, 'epb_word_model_')])
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, value in (('wordmod.c', safety.WORD_MODEL_SOURCE),
+                                ('wordmod.obj', b'object'), ('wordmod.log', b'0 errors')):
+                (root / name).write_bytes(value)
+            with patch.object(qualification, 'read_object', return_value=expected), \
+                 patch.object(qualification, 'read_fixups', return_value=[]):
+                self.assertEqual(qualification.verify_word_model(root)['code_hex'], 'c3')
+            for mutation in ('code', 'entry', 'storage', 'fixup'):
+                changed = deepcopy(expected)
+                if mutation == 'code': changed[0][1]['data'][:] = b'\x31\xc0\xc3'
+                elif mutation == 'entry': changed[1][:] = [(1, 1, 'epb_word_model_')]
+                elif mutation == 'storage': changed[0][2]['data'].append(0)
+                with self.subTest(mutation=mutation), \
+                     patch.object(qualification, 'read_object', return_value=changed), \
+                     patch.object(qualification, 'read_fixups', return_value=[object()] if mutation == 'fixup' else []):
+                    with self.assertRaisesRegex(ValueError, 'identity return'):
+                        qualification.verify_word_model(root)
 
     def test_unsigned_negation_matches_native_low_word_on_boundary_inputs(self):
         # Equality needs no conversion back to signed. Include LONG_MIN, whose

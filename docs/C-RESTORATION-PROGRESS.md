@@ -1,5 +1,13 @@
 # C restoration progress
 
+## Geometry arithmetic checkpoint (2026-12-02T16:40:12+00:00)
+
+The shared engine now has 29 scoped expression rewrites across seven functions, including 27 new rows. `inside` uses defined wrapped coordinate differences; all five slope functions normalize differences, square/sum products, negation, fixed shifts and height arithmetic. The pinned compiler's implementation-defined signed32 conversion is checked in a separate module by compile-time width/endpoint assertions and an entire dynamic identity body of RET. All original engine sections, definitions, fixups, DATA/BSS ownership and both bound CODE/LE placements still match. Geometry bounds, helper contracts and emitted inline-site review remain open; no engine C coverage is credited. [Evidence](SHARED-ENGINE-REVIEW.json).
+
+Full acceptance passes **65 tests**, both executable sizes/SHA-256 values, LE serialization and doctor. Compiler sessions ran serially and windowlessly, terminated before each next launch; game smoke was skipped. The mask-only variant and the global typedef variant remain rejected, with no weakened byte, definition or storage gate.
+
+Assembly including inline remains **96.669693% retail / 96.556494% update** of source-owned instructions. Opaque historical CODE remains **49.297676% / 50.140132%** of all code. Restored C remains 21,861 bytes across both releases. This interval took 1312 active seconds and adds zero registered C bytes, so its latest-interval estimate is not finite. Under the recorded fallback policy, the three zero-gain research intervals require extending through the latest positive conversion: 182 C bytes in 5132 active seconds across 4 intervals, excluding 51880 verified pause seconds. Linear extrapolation is approximately **411.9 continuous active days** remaining (previously 306.6), with high uncertainty. Weekly usage was 23% at the start, within the <1% / >95% thresholds.
+
 ## Engine BSS ownership checkpoint (2026-12-02T16:18:20+00:00)
 
 The complete shared engine now passes the production BSS ownership validator in both releases. Its 1,175,469-byte zero extent, all 285 public/private definitions and 273 independent bound-symbol base proofs match; each extent lies inside the original LE virtual object and wholly beyond file-backed pages. Both initialized DATA sections and every CODE byte/LE site still compare equal. [The evidence](SHARED-ENGINE-REVIEW.json) pins the current validator hashes. This removes the BSS framework gap; engine arithmetic/pointer/bounds review and authored-site mapping remain open, with no new registration or C credit.

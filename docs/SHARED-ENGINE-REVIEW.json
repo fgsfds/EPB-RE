@@ -53,7 +53,7 @@
       "segmented_pointer_syntax_only": 2
     }
   },
-  "observed_utc": "2026-12-02T16:18:20+00:00",
+  "observed_utc": "2026-12-02T16:40:12+00:00",
   "original_inventory_sha256": "47c104bd0a7066f23915e55d5b4b3493b1b434d16b6e86953535cfd7b8468280",
   "provenance": {
     "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
@@ -860,7 +860,9 @@
         "compound_assignment": 2,
         "pointer_operation": 1,
         "unary_arithmetic": 3
-      }
+      },
+      "arithmetic_rewrite_rows": 5,
+      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
     },
     {
       "name": "getangle",
@@ -875,7 +877,9 @@
         "binary_arithmetic": 16,
         "call": 4,
         "unary_arithmetic": 1
-      }
+      },
+      "arithmetic_rewrite_rows": 1,
+      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
     },
     {
       "name": "ksqrt",
@@ -2017,7 +2021,9 @@
         "call": 3,
         "pointer_operation": 1,
         "unary_arithmetic": 1
-      }
+      },
+      "arithmetic_rewrite_rows": 4,
+      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
     },
     {
       "name": "getflorzofslope",
@@ -2033,7 +2039,9 @@
         "call": 3,
         "pointer_operation": 1,
         "unary_arithmetic": 1
-      }
+      },
+      "arithmetic_rewrite_rows": 4,
+      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
     },
     {
       "name": "getzsofslope",
@@ -2049,7 +2057,9 @@
         "call": 4,
         "pointer_operation": 9,
         "unary_arithmetic": 1
-      }
+      },
+      "arithmetic_rewrite_rows": 5,
+      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
     },
     {
       "name": "alignceilslope",
@@ -2065,7 +2075,9 @@
         "call": 2,
         "compound_assignment": 2,
         "pointer_operation": 1
-      }
+      },
+      "arithmetic_rewrite_rows": 5,
+      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
     },
     {
       "name": "alignflorslope",
@@ -2081,7 +2093,9 @@
         "call": 2,
         "compound_assignment": 2,
         "pointer_operation": 1
-      }
+      },
+      "arithmetic_rewrite_rows": 5,
+      "arithmetic_review_limit": "Partial expression review only; geometry bounds, helper ABI/domains and emitted authored sites remain open."
     },
     {
       "name": "owallmost",
@@ -2261,7 +2275,7 @@
   ],
   "arithmetic_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "ce20c2e720b251225bd199bfcaef9ad16d5b63a2df3b3da0c36dc51cd7fd710d",
+    "compiled_sha256": "a36d1edbf1b7fbd6faaf78da1687e5494c5681b6529b47f3a8b909801d48f070",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -2416,14 +2430,22 @@
         "sha256": "ae10fa273f51f7be6c9570bcf9f31507864da43894fe3fa61a712f9fb1bf73ce"
       }
     ],
-    "observed_utc": "2026-12-02T16:15:52.625655+00:00",
+    "word_model": {
+      "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
+      "object_sha256": "806013da4642ba0a39d26af75e9eeb7442a5ddc019ce451381691f4d4a681022",
+      "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
+      "code_hex": "c3",
+      "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
+    },
+    "observed_utc": "2026-12-02T16:37:56.031821+00:00",
     "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
-    "inputs_sha256": "ccfc0e3d08ccd0fd43756cdc364aead7ba498e1c3f2eacdf442fac269e54e5d5",
+    "inputs_sha256": "4132d946232b7e008df472290e6e607bd4dab125777636dbb6bb828ed6064145",
     "production_replacement": false,
     "c_coverage_credit": 0,
     "semantic_changes": [
       {
         "id": "getangle-unsigned-negation",
+        "function": "getangle",
         "file": "engine.c",
         "before": "if (xvect == -yvect)",
         "after": "if ((unsigned long)xvect == 0UL-(unsigned long)yvect)",
@@ -2431,10 +2453,227 @@
       },
       {
         "id": "inside-unsigned-determinant",
+        "function": "inside",
         "file": "engine.c",
         "before": "cnt ^= (x1*y2-x2*y1)^y2;",
         "after": "cnt ^= ((unsigned long)x1*(unsigned long)y2-(unsigned long)x2*(unsigned long)y1)^(unsigned long)y2;",
-        "contract": "All four signed coordinate differences have already been evaluated. Convert each operand to unsigned before either product. Products and their subtraction wrap modulo 2^32; XOR uses the unsigned y2 word and the result is consumed directly by unsigned cnt. This removes signed product/subtraction overflow with no conversion back to signed. The earlier coordinate subtractions, wall indexes and loop bounds remain unreviewed; this is not a whole-function safety claim."
+        "contract": "All four signed coordinate differences have already been evaluated. Convert each operand to unsigned before either product. Products and their subtraction wrap modulo 2^32; XOR uses the unsigned y2 word and the result is consumed directly by unsigned cnt. This removes signed product/subtraction overflow with no conversion back to signed. The coordinate subtractions are normalized separately. Wall indexes and loop bounds remain unreviewed; this is not a whole-function safety claim."
+      },
+      {
+        "id": "inside-coordinate-1",
+        "file": "engine.c",
+        "function": "inside",
+        "before": "wal->y-y",
+        "after": "(long)((unsigned long)wal->y-(unsigned long)y)",
+        "contract": "Subtract modulo 2^32 in unsigned long, then use the pinned DOS signed32 representation. No signed subtraction overflows. Geometry array/loop bounds remain a separate precondition."
+      },
+      {
+        "id": "inside-coordinate-2",
+        "file": "engine.c",
+        "function": "inside",
+        "before": "wall[wal->point2].y-y",
+        "after": "(long)((unsigned long)wall[wal->point2].y-(unsigned long)y)",
+        "contract": "Subtract modulo 2^32 in unsigned long, then use the pinned DOS signed32 representation. No signed subtraction overflows. Geometry array/loop bounds remain a separate precondition."
+      },
+      {
+        "id": "inside-coordinate-3",
+        "file": "engine.c",
+        "function": "inside",
+        "before": "wal->x-x",
+        "after": "(long)((unsigned long)wal->x-(unsigned long)x)",
+        "contract": "Subtract modulo 2^32 in unsigned long, then use the pinned DOS signed32 representation. No signed subtraction overflows. Geometry array/loop bounds remain a separate precondition."
+      },
+      {
+        "id": "inside-coordinate-4",
+        "file": "engine.c",
+        "function": "inside",
+        "before": "wall[wal->point2].x-x",
+        "after": "(long)((unsigned long)wall[wal->point2].x-(unsigned long)x)",
+        "contract": "Subtract modulo 2^32 in unsigned long, then use the pinned DOS signed32 representation. No signed subtraction overflows. Geometry array/loop bounds remain a separate precondition."
+      },
+      {
+        "id": "getceilzofslope-line-8",
+        "file": "engine.c",
+        "function": "getceilzofslope",
+        "before": "\tdx = wall[wal->point2].x-wal->x; dy = wall[wal->point2].y-wal->y;\n",
+        "after": "\tdx = (long)((unsigned long)wall[wal->point2].x-(unsigned long)wal->x); dy = (long)((unsigned long)wall[wal->point2].y-(unsigned long)wal->y);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getceilzofslope-line-9",
+        "file": "engine.c",
+        "function": "getceilzofslope",
+        "before": "\ti = (nsqrtasm(dx*dx+dy*dy)<<5); if (i == 0) return(sector[sectnum].ceilingz);\n",
+        "after": "\ti = (long)((unsigned long)nsqrtasm((long)((unsigned long)dx*(unsigned long)dx+(unsigned long)dy*(unsigned long)dy))<<5); if (i == 0) return(sector[sectnum].ceilingz);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getceilzofslope-line-10",
+        "file": "engine.c",
+        "function": "getceilzofslope",
+        "before": "\tj = dmulscale3(dx,day-wal->y,-dy,dax-wal->x);\n",
+        "after": "\tj = dmulscale3(dx,(long)((unsigned long)day-(unsigned long)wal->y),(long)(0UL-(unsigned long)dy),(long)((unsigned long)dax-(unsigned long)wal->x));\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getceilzofslope-line-11",
+        "file": "engine.c",
+        "function": "getceilzofslope",
+        "before": "\treturn(sector[sectnum].ceilingz+scale(sector[sectnum].ceilingheinum,j,i));\n",
+        "after": "\treturn((long)((unsigned long)sector[sectnum].ceilingz+(unsigned long)scale(sector[sectnum].ceilingheinum,j,i)));\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getflorzofslope-line-8",
+        "file": "engine.c",
+        "function": "getflorzofslope",
+        "before": "\tdx = wall[wal->point2].x-wal->x; dy = wall[wal->point2].y-wal->y;\n",
+        "after": "\tdx = (long)((unsigned long)wall[wal->point2].x-(unsigned long)wal->x); dy = (long)((unsigned long)wall[wal->point2].y-(unsigned long)wal->y);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getflorzofslope-line-9",
+        "file": "engine.c",
+        "function": "getflorzofslope",
+        "before": "\ti = (nsqrtasm(dx*dx+dy*dy)<<5); if (i == 0) return(sector[sectnum].floorz);\n",
+        "after": "\ti = (long)((unsigned long)nsqrtasm((long)((unsigned long)dx*(unsigned long)dx+(unsigned long)dy*(unsigned long)dy))<<5); if (i == 0) return(sector[sectnum].floorz);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getflorzofslope-line-10",
+        "file": "engine.c",
+        "function": "getflorzofslope",
+        "before": "\tj = dmulscale3(dx,day-wal->y,-dy,dax-wal->x);\n",
+        "after": "\tj = dmulscale3(dx,(long)((unsigned long)day-(unsigned long)wal->y),(long)(0UL-(unsigned long)dy),(long)((unsigned long)dax-(unsigned long)wal->x));\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getflorzofslope-line-11",
+        "file": "engine.c",
+        "function": "getflorzofslope",
+        "before": "\treturn(sector[sectnum].floorz+scale(sector[sectnum].floorheinum,j,i));\n",
+        "after": "\treturn((long)((unsigned long)sector[sectnum].floorz+(unsigned long)scale(sector[sectnum].floorheinum,j,i)));\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getzsofslope-line-12",
+        "file": "engine.c",
+        "function": "getzsofslope",
+        "before": "\t\tdx = wal2->x-wal->x; dy = wal2->y-wal->y;\n",
+        "after": "\t\tdx = (long)((unsigned long)wal2->x-(unsigned long)wal->x); dy = (long)((unsigned long)wal2->y-(unsigned long)wal->y);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getzsofslope-line-13",
+        "file": "engine.c",
+        "function": "getzsofslope",
+        "before": "\t\ti = (nsqrtasm(dx*dx+dy*dy)<<5); if (i == 0) return;\n",
+        "after": "\t\ti = (long)((unsigned long)nsqrtasm((long)((unsigned long)dx*(unsigned long)dx+(unsigned long)dy*(unsigned long)dy))<<5); if (i == 0) return;\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getzsofslope-line-14",
+        "file": "engine.c",
+        "function": "getzsofslope",
+        "before": "\t\tj = dmulscale3(dx,day-wal->y,-dy,dax-wal->x);\n",
+        "after": "\t\tj = dmulscale3(dx,(long)((unsigned long)day-(unsigned long)wal->y),(long)(0UL-(unsigned long)dy),(long)((unsigned long)dax-(unsigned long)wal->x));\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getzsofslope-line-15",
+        "file": "engine.c",
+        "function": "getzsofslope",
+        "before": "\t\tif (sec->ceilingstat&2) *ceilz = (*ceilz)+scale(sec->ceilingheinum,j,i);\n",
+        "after": "\t\tif (sec->ceilingstat&2) *ceilz = (long)((unsigned long)(*ceilz)+(unsigned long)scale(sec->ceilingheinum,j,i));\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "getzsofslope-line-16",
+        "file": "engine.c",
+        "function": "getzsofslope",
+        "before": "\t\tif (sec->floorstat&2) *florz = (*florz)+scale(sec->floorheinum,j,i);\n",
+        "after": "\t\tif (sec->floorstat&2) *florz = (long)((unsigned long)(*florz)+(unsigned long)scale(sec->floorheinum,j,i));\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignceilslope-line-7",
+        "file": "engine.c",
+        "function": "alignceilslope",
+        "before": "\tdax = wall[wal->point2].x-wal->x;\n",
+        "after": "\tdax = (long)((unsigned long)wall[wal->point2].x-(unsigned long)wal->x);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignceilslope-line-8",
+        "file": "engine.c",
+        "function": "alignceilslope",
+        "before": "\tday = wall[wal->point2].y-wal->y;\n",
+        "after": "\tday = (long)((unsigned long)wall[wal->point2].y-(unsigned long)wal->y);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignceilslope-line-10",
+        "file": "engine.c",
+        "function": "alignceilslope",
+        "before": "\ti = (y-wal->y)*dax - (x-wal->x)*day; if (i == 0) return;\n",
+        "after": "\ti = (long)(((unsigned long)y-(unsigned long)wal->y)*(unsigned long)dax-((unsigned long)x-(unsigned long)wal->x)*(unsigned long)day); if (i == 0) return;\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignceilslope-line-11",
+        "file": "engine.c",
+        "function": "alignceilslope",
+        "before": "\tsector[dasect].ceilingheinum = scale((z-sector[dasect].ceilingz)<<8,\n",
+        "after": "\tsector[dasect].ceilingheinum = scale((long)(((unsigned long)z-(unsigned long)sector[dasect].ceilingz)<<8),\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignceilslope-line-12",
+        "file": "engine.c",
+        "function": "alignceilslope",
+        "before": "\t\t\t\t\t\t\t\t\t\t\t\t\t nsqrtasm(dax*dax+day*day),i);\n",
+        "after": "\t\t\t\t\t\t\t\t\t\t\t\t\t nsqrtasm((long)((unsigned long)dax*(unsigned long)dax+(unsigned long)day*(unsigned long)day)),i);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignflorslope-line-7",
+        "file": "engine.c",
+        "function": "alignflorslope",
+        "before": "\tdax = wall[wal->point2].x-wal->x;\n",
+        "after": "\tdax = (long)((unsigned long)wall[wal->point2].x-(unsigned long)wal->x);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignflorslope-line-8",
+        "file": "engine.c",
+        "function": "alignflorslope",
+        "before": "\tday = wall[wal->point2].y-wal->y;\n",
+        "after": "\tday = (long)((unsigned long)wall[wal->point2].y-(unsigned long)wal->y);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignflorslope-line-10",
+        "file": "engine.c",
+        "function": "alignflorslope",
+        "before": "\ti = (y-wal->y)*dax - (x-wal->x)*day; if (i == 0) return;\n",
+        "after": "\ti = (long)(((unsigned long)y-(unsigned long)wal->y)*(unsigned long)dax-((unsigned long)x-(unsigned long)wal->x)*(unsigned long)day); if (i == 0) return;\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignflorslope-line-11",
+        "file": "engine.c",
+        "function": "alignflorslope",
+        "before": "\tsector[dasect].floorheinum = scale((z-sector[dasect].floorz)<<8,\n",
+        "after": "\tsector[dasect].floorheinum = scale((long)(((unsigned long)z-(unsigned long)sector[dasect].floorz)<<8),\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
+      },
+      {
+        "id": "alignflorslope-line-12",
+        "file": "engine.c",
+        "function": "alignflorslope",
+        "before": "\t\t\t\t\t\t\t\t\t\t\t\t  nsqrtasm(dax*dax+day*day),i);\n",
+        "after": "\t\t\t\t\t\t\t\t\t\t\t\t  nsqrtasm((long)((unsigned long)dax*(unsigned long)dax+(unsigned long)day*(unsigned long)day)),i);\n",
+        "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
       }
     ],
     "semantic_review_complete": false
@@ -2444,5 +2683,26 @@
     "Normalize and manually map every emitted authored assembly site.",
     "Register complete sections and pass both production images."
   ],
-  "passed_ownership_gate": "Exact 285-entry BSS definition inventory, including 97 private definitions; 273 bound native definitions agree on each target base. Extent is 1,175,469 zero bytes wholly outside file-backed pages and inside the original virtual object. This establishes storage placement, not source-level object bounds."
+  "passed_ownership_gate": "Exact 285-entry BSS definition inventory, including 97 private definitions; 273 bound native definitions agree on each target base. Extent is 1,175,469 zero bytes wholly outside file-backed pages and inside the original virtual object. This establishes storage placement, not source-level object bounds.",
+  "inventory_configuration": "Pinned original source before arithmetic adaptations; rewrite evidence is separate from the baseline AST counts.",
+  "arithmetic_review_summary": {
+    "functions": [
+      "alignceilslope",
+      "alignflorslope",
+      "getangle",
+      "getceilzofslope",
+      "getflorzofslope",
+      "getzsofslope",
+      "inside"
+    ],
+    "rows": 29,
+    "new_rows": 27,
+    "target_model": "Pinned Watcom DOS signed32 conversion, explicitly implementation-defined; width/endpoints checked at compile time and the dynamic cast compiles to RET only in a separate module.",
+    "unresolved_geometry_contracts": [
+      "inside: numsectors in 0..1024; accepted sectors need positive wallnum, wallptr..wallptr+wallnum inside wall[8192], and every point2 inside that array. These caller/data invariants still need integration proof.",
+      "Slope routines: valid sector and linked-wall indexes; output pointers denote valid writable long objects. No new no-alias assumption is introduced.",
+      "Native multiply/divide/square-root auxiliary contracts and division quotient domains remain unreviewed; unchanged assembly is not C credit.",
+      "Other engine functions still require arithmetic and memory review before registration."
+    ]
+  }
 }

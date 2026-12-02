@@ -114,6 +114,22 @@ def compare(obj):
                                sha256=sha256(s['data']).hexdigest()) for s in sections[1:]])
 
 
+def verify_word_model(build):
+    """The constant checks and dynamic cast must both implement signed32 bits."""
+    path = build / 'wordmod.obj'
+    blob = path.read_bytes()
+    sections, entries = read_object(blob)
+    if (len(sections) < 2 or sections[1]['cls'] != 'CODE'
+            or bytes(sections[1]['data']) != b'\xc3'
+            or entries != [(1, 0, 'epb_word_model_')]
+            or read_fixups(blob)
+            or any(sec and sec['data'] for sec in sections[2:])):
+        raise ValueError('Pinned signed32 dynamic cast is not a complete identity return')
+    return dict(source_sha256=rb.digest(build / 'wordmod.c'), object_sha256=rb.digest(path),
+                log_sha256=rb.digest(build / 'wordmod.log'), code_hex='c3',
+                contract='32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources', type=Path, required=True)
@@ -137,10 +153,11 @@ def main():
         shutil.copy2(path, build / name)
     changes = []
     if args.defined_arithmetic:
-        from shared_engine_safety import apply
+        from shared_engine_safety import apply, WORD_MODEL_SOURCE
         engine = build / 'engine.c'
         adapted, changes = apply(engine.read_bytes())
         engine.write_bytes(adapted)
+        (build / 'wordmod.c').write_bytes(WORD_MODEL_SOURCE)
     compiler = rb.TOOLS / 'inputs/watcom/binw'
     dosbox = rb.TOOLS / 'inputs/dosbox-staging/dosbox.exe'
     identity = rb.tool_identity(compiler, dosbox, '105')
@@ -154,13 +171,17 @@ def main():
     if changes:
         provenance['safety_adapter_sha256'] = rb.digest(rb.TOOLS / 'shared_engine_safety.py')
     rb.write_json(build / 'inputs.json', provenance)
-    rb.run_compiler_batch(build, [rb.Unit('engine', 'engine', FLAGS)], dosbox)
-    log = (build / 'engine.log').read_text(errors='replace')
-    if re.search(r'\bError!', log) or not re.search(r',\s*0 errors', log):
-        raise ValueError('Compiler diagnostics failed: ' + str(build / 'engine.log'))
+    units = ([rb.Unit('wordmod', 'wordmod', FLAGS)] if changes else []) + [rb.Unit('engine', 'engine', FLAGS)]
+    rb.run_compiler_batch(build, units, dosbox)
+    for unit in units:
+        log = (build / (unit.name + '.log')).read_text(errors='replace')
+        if re.search(r'\bError!', log) or not re.search(r',\s*0 errors', log):
+            raise ValueError('Compiler diagnostics failed: ' + str(build / (unit.name + '.log')))
     if any(rb.digest(build / name) != digest for name, digest in files.items()):
         raise ValueError('Compiler inputs changed during qualification')
     report = compare(build / 'engine.obj')
+    if changes:
+        report['word_model'] = verify_word_model(build)
     report.update(observed_utc=datetime.now(timezone.utc).isoformat(),
                   compiler_log_sha256=rb.digest(build / 'engine.log'),
                   inputs_sha256=rb.digest(build / 'inputs.json'),
