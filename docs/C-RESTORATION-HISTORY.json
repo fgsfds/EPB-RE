@@ -2860,6 +2860,55 @@
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 154,
       "evidence": "Shared engine:17 new keepaway/raytrace arithmetic rows,87 total in14 functions. First profile exact in all5 sections/473 definitions/480 externals/6367 fixups/storage/both placements. Ten new helper spans/60 bytes bring inventory to27 spans/325 authored bytes. INT_MIN abs, IDIV faults, nontermination and retry/store order preserved. Unchecked512-entry producer cap remains open. Lookup proof refreshed;81 tests and both production hashes pass;zero credit."
+    },
+    {
+      "observed_utc": "2026-12-02T22:26:39+00:00",
+      "kind": "research_checkpoint",
+      "c_bytes_both_releases": 22797,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11400,
+          "opaque_code": 318612,
+          "authored_inline_assembly": 234,
+          "c_from_omf": 9217,
+          "source_owned_instruction_bytes": 328810,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.532952,
+          "assembly_percent_of_code_and_opaque": 49.026755,
+          "opaque_percent": 49.212415
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11397,
+          "opaque_code": 318612,
+          "authored_inline_assembly": 236,
+          "c_from_omf": 9244,
+          "source_owned_instruction_bytes": 317932,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.415271,
+          "assembly_percent_of_code_and_opaque": 48.156137,
+          "opaque_percent": 50.053413
+        }
+      },
+      "validation_input_snapshot_sha256": "0729671fc33dfe1753989afe8092752da1d473957bfc9ad683ffb773989f5dc5",
+      "previous_batch_seconds": 1476.0,
+      "new_c_bytes_both_releases": 0,
+      "new_c_from_omf_both_releases": 0,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 0,
+      "opaque_code_bytes_replaced_both_releases": 0,
+      "latest_interval_whole_code_projection_active_days": null,
+      "latest_interval_projection_reason": "Exact visibility arithmetic, helper review and native returning-overflow witness;no registered engine replacement.",
+      "rolling_whole_code_projection_active_days": 593.4,
+      "eta_window_intervals": 6,
+      "eta_anchor_utc": "2026-12-02T20:42:18+00:00",
+      "eta_window_seconds": 6261.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 154,
+      "evidence": "Nine cansee rows exact,96 total in15 functions;four helper spans/28 bytes,31 spans/353 bytes total. Original native function in both placements returns1 after513-sector corridor writes index512 into colnext[0] low16;512-sector controls remain bounded. Structural fixture tests and optional pinned Unicorn2.1.4 record native library hashes. Full engine/lookup proof and84 tests,both production hashes pass;zero credit."
     }
   ],
   "first_batch_seconds": 475.0,

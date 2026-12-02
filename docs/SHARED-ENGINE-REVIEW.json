@@ -14,8 +14,8 @@
     "Pragmas include unused declarations; counts are not emitted assembly bytes.",
     "The adapted view is analysis-only and must never be compiled."
   ],
-  "raw_preprocessed_sha256": "75a8dbd7744cd80a4e6df7c61da207f5980b85ffb91edfa5f23847106729af4e",
-  "analysis_view_sha256": "34ae3368277acdefe013c2b4f93c49c3b73f52e8d9efac4e960b4af38beb93bc",
+  "raw_preprocessed_sha256": "ee48413ad93d8c34cc91d8df84a1a7627b886c9ad2c9a25860ce88fe21d1a8c5",
+  "analysis_view_sha256": "5730592518b12ca5049919344e70db27fab1a37b8924359fbe4dfa9661250576",
   "summary": {
     "functions": 140,
     "functions_by_file": {
@@ -26,7 +26,7 @@
       "array_access": 3653,
       "binary_arithmetic": 4438,
       "call": 1641,
-      "cast": 984,
+      "cast": 1029,
       "compound_assignment": 444,
       "pointer_operation": 547,
       "unary_arithmetic": 788
@@ -53,8 +53,8 @@
       "segmented_pointer_syntax_only": 2
     }
   },
-  "observed_utc": "2026-12-02T21:58:21.755280+00:00",
-  "original_inventory_sha256": "baba939de69794e0627a7e1d7b5b1feebb70877cd46f185b35f05338b6a7f446",
+  "observed_utc": "2026-12-02T22:19:17.407957+00:00",
+  "original_inventory_sha256": "412f031a85ff81623766421d661e53dd649d00d9df97eb5c0fb2fa48a0bb2811",
   "provenance": {
     "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
     "source_blobs": {
@@ -65,7 +65,7 @@
       "buildlic.txt": "2751ea106870d5acba69071fc0b105b952153c2c",
       "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
     },
-    "original_input_manifest_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
+    "original_input_manifest_sha256": "b9065d700773b554c2df49b0a0477b09c8721b40c59056ac104f36e59f9dd1c4",
     "auditor_sha256": "6cd66cd642d95fd93192fd64b9a19e716bcea02898c7b46ba92e6ac035f14b25",
     "source_configuration": "staged_profile",
     "compilation_flags": "/4r /s /or /bt=dos /i=. /d1"
@@ -1215,7 +1215,7 @@
         "array_access": 8,
         "binary_arithmetic": 21,
         "call": 6,
-        "cast": 2,
+        "cast": 47,
         "pointer_operation": 7,
         "unary_arithmetic": 6
       }
@@ -2272,7 +2272,7 @@
   ],
   "arithmetic_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "eae0ab2cf7df9fceff265a79ca2cadc3297f82d899ec0cb806eead5f299e0a4d",
+    "compiled_sha256": "b183f854aa5aa62827aae157cd46c5f06ac8c12ef4f6be1f8b470a4adefeccc8",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -2430,7 +2430,7 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "75a8dbd7744cd80a4e6df7c61da207f5980b85ffb91edfa5f23847106729af4e",
+      "sha256": "ee48413ad93d8c34cc91d8df84a1a7627b886c9ad2c9a25860ce88fe21d1a8c5",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "line_info": {
@@ -2449,14 +2449,14 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "a15e24be05fa9308b52e1e119297c596d854d08ae9f792e8f281704bfd9c3474",
+      "object_sha256": "65bf8a948bff22b5808116064429643d350f20b54bc38e6bf99810a2fa81ef08",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
     },
-    "observed_utc": "2026-12-02T21:55:13.943487+00:00",
+    "observed_utc": "2026-12-02T22:06:14.284602+00:00",
     "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
-    "inputs_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
+    "inputs_sha256": "b9065d700773b554c2df49b0a0477b09c8721b40c59056ac104f36e59f9dd1c4",
     "production_replacement": false,
     "c_coverage_credit": 0,
     "semantic_changes": [
@@ -3155,6 +3155,78 @@
         "before": "if (klabs(x3-nintx)+klabs(y3-ninty) < klabs(x3-*x4)+klabs(y3-*y4))",
         "after": "if ((long)((unsigned long)klabs((long)((unsigned long)x3-(unsigned long)nintx))+(unsigned long)klabs((long)((unsigned long)y3-(unsigned long)ninty))) < (long)((unsigned long)klabs((long)((unsigned long)x3-(unsigned long)*x4))+(unsigned long)klabs((long)((unsigned long)y3-(unsigned long)*y4))))",
         "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
+      },
+      {
+        "id": "cansee-ray-differences",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "x21 = x2-x1; y21 = y2-y1; z21 = z2-z1;",
+        "after": "x21 = (long)((unsigned long)x2-(unsigned long)x1); y21 = (long)((unsigned long)y2-(unsigned long)y1); z21 = (long)((unsigned long)z2-(unsigned long)z1);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+      },
+      {
+        "id": "cansee-x-wall-differences",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "x31 = wal->x-x1; x34 = wal->x-wal2->x;",
+        "after": "x31 = (long)((unsigned long)wal->x-(unsigned long)x1); x34 = (long)((unsigned long)wal->x-(unsigned long)wal2->x);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+      },
+      {
+        "id": "cansee-y-wall-differences",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "y31 = wal->y-y1; y34 = wal->y-wal2->y;",
+        "after": "y31 = (long)((unsigned long)wal->y-(unsigned long)y1); y34 = (long)((unsigned long)wal->y-(unsigned long)wal2->y);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+      },
+      {
+        "id": "cansee-denominator",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "bot = y21*x34-x21*y34;",
+        "after": "bot = (long)((unsigned long)y21*(unsigned long)x34-(unsigned long)x21*(unsigned long)y34);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+      },
+      {
+        "id": "cansee-wall-parameter",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "t = y21*x31-x21*y31;",
+        "after": "t = (long)((unsigned long)y21*(unsigned long)x31-(unsigned long)x21*(unsigned long)y31);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+      },
+      {
+        "id": "cansee-ray-parameter",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "t = y31*x34-x31*y34;",
+        "after": "t = (long)((unsigned long)y31*(unsigned long)x34-(unsigned long)x31*(unsigned long)y34);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+      },
+      {
+        "id": "cansee-x-result",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "x = x1 + mulscale24(x21,t);",
+        "after": "x = (long)((unsigned long)x1+(unsigned long)mulscale24(x21,t));",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+      },
+      {
+        "id": "cansee-y-result",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "y = y1 + mulscale24(y21,t);",
+        "after": "y = (long)((unsigned long)y1+(unsigned long)mulscale24(y21,t));",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+      },
+      {
+        "id": "cansee-z-result",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "z = z1 + mulscale24(z21,t);",
+        "after": "z = (long)((unsigned long)z1+(unsigned long)mulscale24(z21,t));",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
       }
     ],
     "intrinsic_changes": [
@@ -3186,6 +3258,7 @@
     "functions": [
       "alignceilslope",
       "alignflorslope",
+      "cansee",
       "clipinsidebox",
       "clipinsideboxline",
       "getangle",
@@ -3199,8 +3272,8 @@
       "rintersect",
       "rotatepoint"
     ],
-    "rows": 87,
-    "new_rows": 17,
+    "rows": 96,
+    "new_rows": 9,
     "target_model": "Pinned Watcom DOS signed32 conversion, explicitly implementation-defined; width/endpoints checked at compile time and the dynamic cast compiles to RET only in a separate module.",
     "unresolved_geometry_contracts": [
       "inside: numsectors in 0..1024; accepted sectors need positive wallnum, wallptr..wallptr+wallnum inside wall[8192], and every point2 inside that array. These caller/data invariants still need integration proof.",
@@ -3208,17 +3281,16 @@
       "Native multiply/divide/square-root auxiliary contracts and division quotient domains remain unreviewed; unchanged assembly is not C credit.",
       "Other engine functions still require arithmetic and memory review before registration."
     ],
-    "reviewed_expression_rows": 87,
-    "new_expression_rows": 17,
+    "reviewed_expression_rows": 96,
+    "new_expression_rows": 9,
     "new_functions": [
-      "keepaway",
-      "raytrace"
+      "cansee"
     ],
     "status": "Individual arithmetic rows exact-qualified; full functions/engine remain unaccepted.",
     "new_contract_ledger": "SHARED-ENGINE-SITES.json:function_arithmetic_contracts",
     "local_body_review": "clipinsideboxline: all32-bit inputs and stack-only accesses; clipinsidebox: arithmetic complete, wall/map index integration open."
   },
-  "retained_inventory": "work/engine-audit/ray-map.json",
+  "retained_inventory": "work/engine-audit/visibility-map.json",
   "auxiliary_review": {
     "summary": {
       "aux_occurrences": 245,
@@ -3364,19 +3436,19 @@
       "uninittimer1mhz"
     ],
     "provenance": {
-      "line_object_sha256": "eae0ab2cf7df9fceff265a79ca2cadc3297f82d899ec0cb806eead5f299e0a4d",
-      "line_input_manifest_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
+      "line_object_sha256": "b183f854aa5aa62827aae157cd46c5f06ac8c12ef4f6be1f8b470a4adefeccc8",
+      "line_input_manifest_sha256": "b9065d700773b554c2df49b0a0477b09c8721b40c59056ac104f36e59f9dd1c4",
       "line_parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f"
     },
     "manual_site_ledger": "SHARED-ENGINE-SITES.json",
-    "manual_sites_sha256": "df6e8cf7521f86d4662c5686e2dba2707e1ae97aa39f7ccb1c6146c2c3ce68ed",
-    "reviewed_authored_spans": 27,
-    "reviewed_authored_bytes_unregistered": 325,
+    "manual_sites_sha256": "336fcbf5a48f43694a126db465f1f94cd41d1708f8017dc632a6687f144ba5a3",
+    "reviewed_authored_spans": 31,
+    "reviewed_authored_bytes_unregistered": 353,
     "reviewed_zero_authored_function_bodies": 2
   },
   "line_info_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "eae0ab2cf7df9fceff265a79ca2cadc3297f82d899ec0cb806eead5f299e0a4d",
+    "compiled_sha256": "b183f854aa5aa62827aae157cd46c5f06ac8c12ef4f6be1f8b470a4adefeccc8",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -3526,8 +3598,8 @@
         }
       ]
     },
-    "observed_utc": "2026-12-02T21:55:13.943487+00:00",
-    "inputs_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
+    "observed_utc": "2026-12-02T22:06:14.284602+00:00",
+    "inputs_sha256": "b9065d700773b554c2df49b0a0477b09c8721b40c59056ac104f36e59f9dd1c4",
     "line_info": {
       "modules": [
         "C:\\engine.c"
@@ -3544,7 +3616,7 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "a15e24be05fa9308b52e1e119297c596d854d08ae9f792e8f281704bfd9c3474",
+      "object_sha256": "65bf8a948bff22b5808116064429643d350f20b54bc38e6bf99810a2fa81ef08",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
@@ -3552,7 +3624,7 @@
     "preprocessing": {
       "file": "engpp.obj",
       "kind": "native_preprocessor_text_not_OMF",
-      "sha256": "75a8dbd7744cd80a4e6df7c61da207f5980b85ffb91edfa5f23847106729af4e",
+      "sha256": "ee48413ad93d8c34cc91d8df84a1a7627b886c9ad2c9a25860ce88fe21d1a8c5",
       "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
     },
     "production_replacement": false,
@@ -3560,19 +3632,24 @@
   },
   "intrinsic_reduction": {
     "ledger": "SHARED-ENGINE-INTRINSICS.json",
-    "ledger_sha256": "fe09f49ec6987562c0fe33155c724a1f22ba1c45054c93b2aa0d20430b2f0b7a",
+    "ledger_sha256": "f60f6dc76d8d7349112a5b3da8ac7c3f6cf59e9aa735ff7d9e88c63018f4fab3",
     "site_count": 15,
     "candidate_authored_bytes_removed_per_release": 30,
     "production_c_credit": 0
   },
   "lookup_initialization_review": {
     "ledger": "SHARED-ENGINE-LOOKUPS.json",
-    "ledger_sha256": "f5e33f5109d603b6158b57e64259ed962300a64d88e741bc727df7ebfe1d7fdf",
+    "ledger_sha256": "03e2df4d77d435d201b87aab1bcd83c2fc42d40ac947f8a6c06e0b8026f5ad1f",
     "root_inputs_checked": 4096,
     "shift_entries_initialized": 4352,
     "input_words_covered": 4294967296,
     "production_credit": 0,
     "remaining_gate": "Public API/caller ordering before loadtables; broader engine semantics and emitted-site inventory."
   },
-  "document_reference_hash_convention": "Referenced JSON document SHA-256 values normalize CRLF to LF, matching committed Git text. Source/object/compiler-input hashes retain their recorded byte conventions."
+  "document_reference_hash_convention": "Referenced JSON document SHA-256 values normalize CRLF to LF, matching committed Git text. Source/object/compiler-input hashes retain their recorded byte conventions.",
+  "native_capacity_witness": {
+    "ledger": "SHARED-ENGINE-CAPACITY.json",
+    "ledger_sha256": "c31a6efa0d2cc6e4113c4a1eeb2602cf39bca1bc572ca74a0e1d07ae3c1e5bb6",
+    "result": "A header-count-valid513-sector corridor reaches worklist index512 and returns1 in both native releases;new cap or silently widened model is not accepted."
+  }
 }

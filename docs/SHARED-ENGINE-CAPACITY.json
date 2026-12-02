@@ -1,0 +1,184 @@
+{
+  "scope": "Isolated original native cansee function; no gameplay or DOSBox game smoke",
+  "emulator": "2.1.4",
+  "emulator_native_files": {
+    "lib/unicorn.dll": "010d85dce84b8f6ffaec3d5420f1b5f7768f859eb831be574c7da23e656ee8f1"
+  },
+  "driver_sha256": "be39bc15da56c1160ef319776e337328bc990877d952f1b3750e166b4254cfce",
+  "driver_hash_convention": "UTF-8 source with CRLF normalized to LF, matching Git text",
+  "original_object_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
+  "fixtures": "Adjacent flat rectangular sectors with reciprocal portals; original sector/wall count limits respected.",
+  "results": [
+    {
+      "target": "retail-1.0",
+      "sectors": 2,
+      "walls": 8,
+      "result": 1,
+      "returned": true,
+      "worklist_address": 2023020,
+      "writes": 2,
+      "max_index": 1,
+      "out_of_declared_array": [],
+      "adjacent_object": "colnext[0] low16",
+      "adjacent_before": 0,
+      "adjacent_after": 0,
+      "layout_valid": true,
+      "queries": {
+        "x1": 1,
+        "y1": 1,
+        "z1": 0,
+        "sect1": 0,
+        "x2": 3,
+        "y2": 1,
+        "z2": 0,
+        "sect2": 1
+      }
+    },
+    {
+      "target": "retail-1.0",
+      "sectors": 512,
+      "walls": 2048,
+      "result": 1,
+      "returned": true,
+      "worklist_address": 2023020,
+      "writes": 512,
+      "max_index": 511,
+      "out_of_declared_array": [],
+      "adjacent_object": "colnext[0] low16",
+      "adjacent_before": 0,
+      "adjacent_after": 0,
+      "layout_valid": true,
+      "queries": {
+        "x1": 1,
+        "y1": 1,
+        "z1": 0,
+        "sect1": 0,
+        "x2": 1023,
+        "y2": 1,
+        "z2": 0,
+        "sect2": 511
+      }
+    },
+    {
+      "target": "retail-1.0",
+      "sectors": 513,
+      "walls": 2052,
+      "result": 1,
+      "returned": true,
+      "worklist_address": 2023020,
+      "writes": 513,
+      "max_index": 512,
+      "out_of_declared_array": [
+        {
+          "address": 2024044,
+          "index": 512,
+          "size": 2,
+          "value": 512,
+          "pc": 438366
+        }
+      ],
+      "adjacent_object": "colnext[0] low16",
+      "adjacent_before": 0,
+      "adjacent_after": 512,
+      "layout_valid": true,
+      "queries": {
+        "x1": 1,
+        "y1": 1,
+        "z1": 0,
+        "sect1": 0,
+        "x2": 1025,
+        "y2": 1,
+        "z2": 0,
+        "sect2": 512
+      }
+    },
+    {
+      "target": "update",
+      "sectors": 2,
+      "walls": 8,
+      "result": 1,
+      "returned": true,
+      "worklist_address": 2618748,
+      "writes": 2,
+      "max_index": 1,
+      "out_of_declared_array": [],
+      "adjacent_object": "colnext[0] low16",
+      "adjacent_before": 0,
+      "adjacent_after": 0,
+      "layout_valid": true,
+      "queries": {
+        "x1": 1,
+        "y1": 1,
+        "z1": 0,
+        "sect1": 0,
+        "x2": 3,
+        "y2": 1,
+        "z2": 0,
+        "sect2": 1
+      }
+    },
+    {
+      "target": "update",
+      "sectors": 512,
+      "walls": 2048,
+      "result": 1,
+      "returned": true,
+      "worklist_address": 2618748,
+      "writes": 512,
+      "max_index": 511,
+      "out_of_declared_array": [],
+      "adjacent_object": "colnext[0] low16",
+      "adjacent_before": 0,
+      "adjacent_after": 0,
+      "layout_valid": true,
+      "queries": {
+        "x1": 1,
+        "y1": 1,
+        "z1": 0,
+        "sect1": 0,
+        "x2": 1023,
+        "y2": 1,
+        "z2": 0,
+        "sect2": 511
+      }
+    },
+    {
+      "target": "update",
+      "sectors": 513,
+      "walls": 2052,
+      "result": 1,
+      "returned": true,
+      "worklist_address": 2618748,
+      "writes": 513,
+      "max_index": 512,
+      "out_of_declared_array": [
+        {
+          "address": 2619772,
+          "index": 512,
+          "size": 2,
+          "value": 512,
+          "pc": 427294
+        }
+      ],
+      "adjacent_object": "colnext[0] low16",
+      "adjacent_before": 0,
+      "adjacent_after": 512,
+      "layout_valid": true,
+      "queries": {
+        "x1": 1,
+        "y1": 1,
+        "z1": 0,
+        "sect1": 0,
+        "x2": 1025,
+        "y2": 1,
+        "z2": 0,
+        "sect2": 512
+      }
+    }
+  ],
+  "limitations": [
+    "This is a native-function witness, not a claim about shipped EPB maps or whole-game loading.",
+    "Original engine code executes without patched function stubs; explicit LE relocation and initialized flat map data are supplied.",
+    "An out-of-declared-array write remains inside mapped writable native object3; successful native return is observed, not assumed."
+  ]
+}

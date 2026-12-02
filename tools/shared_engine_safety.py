@@ -727,7 +727,81 @@ RAY_REWRITES = [
         "contract": "Coordinate differences, determinants, point updates and distance sums wrap in unsigned32 before pinned signed32 interpretation. Signed comparisons and the original ksgn/klabs/scale machine operations remain unchanged, including INT_MIN and IDIV-fault behavior. Caller array/output bounds, aliasing and possible nontermination remain separate contracts; no guard or iteration cap is added."
     }
 ]
-REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES) + tuple(RAY_REWRITES)
+VISIBILITY_REWRITES = [
+    {
+        "id": "cansee-ray-differences",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "x21 = x2-x1; y21 = y2-y1; z21 = z2-z1;",
+        "after": "x21 = (long)((unsigned long)x2-(unsigned long)x1); y21 = (long)((unsigned long)y2-(unsigned long)y1); z21 = (long)((unsigned long)z2-(unsigned long)z1);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+    },
+    {
+        "id": "cansee-x-wall-differences",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "x31 = wal->x-x1; x34 = wal->x-wal2->x;",
+        "after": "x31 = (long)((unsigned long)wal->x-(unsigned long)x1); x34 = (long)((unsigned long)wal->x-(unsigned long)wal2->x);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+    },
+    {
+        "id": "cansee-y-wall-differences",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "y31 = wal->y-y1; y34 = wal->y-wal2->y;",
+        "after": "y31 = (long)((unsigned long)wal->y-(unsigned long)y1); y34 = (long)((unsigned long)wal->y-(unsigned long)wal2->y);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+    },
+    {
+        "id": "cansee-denominator",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "bot = y21*x34-x21*y34;",
+        "after": "bot = (long)((unsigned long)y21*(unsigned long)x34-(unsigned long)x21*(unsigned long)y34);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+    },
+    {
+        "id": "cansee-wall-parameter",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "t = y21*x31-x21*y31;",
+        "after": "t = (long)((unsigned long)y21*(unsigned long)x31-(unsigned long)x21*(unsigned long)y31);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+    },
+    {
+        "id": "cansee-ray-parameter",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "t = y31*x34-x31*y34;",
+        "after": "t = (long)((unsigned long)y31*(unsigned long)x34-(unsigned long)x31*(unsigned long)y34);",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+    },
+    {
+        "id": "cansee-x-result",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "x = x1 + mulscale24(x21,t);",
+        "after": "x = (long)((unsigned long)x1+(unsigned long)mulscale24(x21,t));",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+    },
+    {
+        "id": "cansee-y-result",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "y = y1 + mulscale24(y21,t);",
+        "after": "y = (long)((unsigned long)y1+(unsigned long)mulscale24(y21,t));",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+    },
+    {
+        "id": "cansee-z-result",
+        "file": "engine.c",
+        "function": "cansee",
+        "before": "z = z1 + mulscale24(z21,t);",
+        "after": "z = (long)((unsigned long)z1+(unsigned long)mulscale24(z21,t));",
+        "contract": "Coordinate differences, determinants and result sums are unsigned32 low-word operations before the pinned signed32 interpretation. Existing signed filtering and fixed-point helpers remain unchanged. Sector/wall/worklist memory bounds and initialization are separate integration requirements; no cap, pointer guard or narrowed native continuation is introduced."
+    }
+]
+REWRITES = (GETANGLE_NEGATION, INSIDE_DETERMINANT) + tuple(GEOMETRY_REWRITES) + tuple(INTERSECTION_REWRITES) + tuple(CLIPPING_REWRITES) + tuple(RAY_REWRITES) + tuple(VISIBILITY_REWRITES)
 
 WORD_MODEL_SOURCE = b"""/* Research-only pinned DOS representation check; never inserted in ENGINE.C. */
 typedef char WordModelCheck[(sizeof(long)==4 && sizeof(unsigned long)==4 && sizeof(int)==4 && sizeof(short)==2 && ~0L==-1L && (long)0xffffffffUL==-1L && (long)0x80000000UL==(-2147483647L-1L))?1:-1];

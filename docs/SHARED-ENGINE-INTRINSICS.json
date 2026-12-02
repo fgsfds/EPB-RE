@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "observed_utc": "2026-12-02T21:58:21.755280+00:00",
+  "observed_utc": "2026-12-02T22:19:17.407957+00:00",
   "status": "qualified_research_intrinsic_substitution",
   "production_replacement": false,
   "c_coverage_credit": 0,
   "authored_bytes_replaced_by_compiler_per_release": 30,
   "site_count": 15,
-  "compiled_object_sha256": "eae0ab2cf7df9fceff265a79ca2cadc3297f82d899ec0cb806eead5f299e0a4d",
+  "compiled_object_sha256": "b183f854aa5aa62827aae157cd46c5f06ac8c12ef4f6be1f8b470a4adefeccc8",
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
   "source_sha256": {
-    "engine.c": "38901da663b605c707ef03fa116f473c67e3a06c3871c4ca81e6512f121a4d11",
+    "engine.c": "ae9ad0005d377fa44e3702214fb68672286ee3b0033eafe20d88746549d05058",
     "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
-  "transformed_preprocessor_sha256": "75a8dbd7744cd80a4e6df7c61da207f5980b85ffb91edfa5f23847106729af4e",
-  "input_manifest_sha256": "086ecc63aef0516d8d7a8c8c54185ec26d42ba69e032ef9f43d4cbf8a0f31b21",
+  "transformed_preprocessor_sha256": "ee48413ad93d8c34cc91d8df84a1a7627b886c9ad2c9a25860ce88fe21d1a8c5",
+  "input_manifest_sha256": "b9065d700773b554c2df49b0a0477b09c8721b40c59056ac104f36e59f9dd1c4",
   "functions": [
     {
       "name": "nextpage",
@@ -852,9 +852,9 @@
   ],
   "profile_reaffirmation": {
     "previous_source_sha256": {
-      "engine.c": "312d3a904372fc104f022dea5e65f137d19ddd801004d6ed405264c44633ba45",
+      "engine.c": "38901da663b605c707ef03fa116f473c67e3a06c3871c4ca81e6512f121a4d11",
       "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
     },
-    "reason": "The17 keepaway/raytrace rows leave all seven bodies containing15 compiler word-output calls unchanged. Bodies/header and complete CODE/bindings rechecked;no production credit."
+    "reason": "The nine cansee arithmetic rows leave all seven word-output source bodies and their15 compiler sites unchanged. No production credit."
   }
 }

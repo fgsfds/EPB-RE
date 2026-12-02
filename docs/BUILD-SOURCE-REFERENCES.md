@@ -161,3 +161,18 @@ The recipe now has 87 scoped arithmetic rows in fourteen functions. Seventeen ne
 Ten new manual spans add60 authored bytes: two ksgn, six klabs and two scale operations. All 27 spans/325 bytes have complete source/declaration/code/frame pins; two further complete clipping bodies have no authored instructions. klabs(INT_MIN) remains negative; ksgn returns the original -1/0/+1 word. Hardware IDIV overflow, possible keepaway nontermination, original retry limit and output aliases/store order remain unchanged. clipit[512] and its unchecked addclipline count require a separate producer/map or faithful-memory proof; no guard or narrowed native domain is invented.
 
 The lookup initializer review and fifteen compiler word-output sites are reaffirmed unchanged for this profile. Running review_engine_lookups.py against this current profile verifies the same initialized-table hashes and all-word bounds. Older retained arithmetic profiles require their matching recipe revision; the current qualifier rebuilds the latest staged profile from the original six Git blobs. Full regression acceptance passes81 tests and both production identities. The engine remains unregistered with zero production credit pending the remaining whole-section review gates.
+
+## Visibility arithmetic and native capacity counterexample (2026-12-02)
+
+The arithmetic profile now has 96 rows in fifteen functions; nine new cansee rows retain complete engine/definition/fixup/storage/placement identity. Its four fixed-point spans add 28 authored bytes: manual totals are 31 spans/353 bytes in nine functions plus two zero-authored clipping bodies. The current profile is work/shared-engine/compile-20261202T220600267593Z, with unchanged independent lookup and word-output proofs.
+
+`tools/probe_visibility_capacity.py` executes the original pinned OMF code under optional Unicorn 2.1.4 with normal LE relocation and flat, explicitly initialized map data. It patches no function and invokes no gameplay or DOSBox game smoke. Native controls with 2/512 sectors return1 within the list; a 513-sector/2052-wall corridor returns1 after a two-byte write of512 at worklist index512 mutates colnext[0] low16. Both releases reproduce the same event and preserve their ABI. Independent tests check ring closure, reciprocal portals and intersection parameter bounds. The evidence is a local native-function counterexample within declared count limits, not an assertion about shipped maps or complete game loading.
+
+Install the optional research dependency under ignored scratch, then reproduce:
+
+```text
+python -m pip install --target work/analysis-deps unicorn==2.1.4
+python tools/probe_visibility_capacity.py --dependencies work/analysis-deps --output work/visibility-capacity/result.json
+```
+
+[The capacity record](SHARED-ENGINE-CAPACITY.json) pins the driver and native library identities. The returning overflow must be preserved through a faithful representation; a new cap or silently widened worklist is not accepted. Whole-engine registration remains open with zero credit. Full regression acceptance passes84 tests and both fixed production identities; the ordinary production/test path does not need the optional emulator.
