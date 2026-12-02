@@ -8038,5 +8038,80 @@
         }
       }
     }
+  },
+  {
+    "name": "rtabort",
+    "source": "runtime/rtabort",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "4201d26559473cb7a8981246eb12f695e755d5f3fc16c293045c14115b409d05",
+          "section": 1
+        },
+        "address": 710996,
+        "section": 1,
+        "bindings": {
+          "___abort": [
+            3,
+            83424
+          ],
+          "@segment:CONST": [
+            3,
+            31268
+          ],
+          "__fatal_runtime_error_": [
+            1,
+            621796
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            24
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "4201d26559473cb7a8981246eb12f695e755d5f3fc16c293045c14115b409d05",
+          "section": 1
+        },
+        "address": 699924,
+        "section": 1,
+        "bindings": {
+          "___abort": [
+            3,
+            83584
+          ],
+          "@segment:CONST": [
+            3,
+            31304
+          ],
+          "__fatal_runtime_error_": [
+            1,
+            610724
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            24
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      }
+    }
   }
 ]
