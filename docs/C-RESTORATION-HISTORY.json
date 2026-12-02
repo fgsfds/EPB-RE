@@ -2214,6 +2214,57 @@
       "eta_window_c_bytes_both_releases": 182,
       "eta_window_expansion_reason": "Expanded past zero-credit research intervals through the latest positive conversion interval.",
       "evidence": "SHARED-ENGINE-REVIEW.json and SHARED-ENGINE-SITES.json; matched native line/call map and six manually reviewed spans, with no production C or authored-byte credit."
+    },
+    {
+      "observed_utc": "2026-12-02T18:23:28+00:00",
+      "kind": "research_checkpoint",
+      "c_bytes_both_releases": 21861,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 10932,
+          "opaque_code": 319164,
+          "authored_inline_assembly": 150,
+          "c_from_omf": 8749,
+          "source_owned_instruction_bytes": 328258,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.669693,
+          "assembly_percent_of_code_and_opaque": 49.013781,
+          "opaque_percent": 49.297676
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 10929,
+          "opaque_code": 319164,
+          "authored_inline_assembly": 152,
+          "c_from_omf": 8776,
+          "source_owned_instruction_bytes": 317380,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.556494,
+          "assembly_percent_of_code_and_opaque": 48.142941,
+          "opaque_percent": 50.140132
+        }
+      },
+      "validation_input_snapshot_sha256": "1296cf94cec3e3e2256c0bfcbe95fcf360a2a43988c881df75f2676d2a8091cf",
+      "previous_batch_seconds": 3879.0,
+      "new_c_bytes_both_releases": 0,
+      "new_c_from_omf_both_releases": 0,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 0,
+      "candidate_engine_authored_bytes_replaced_per_release": 30,
+      "candidate_engine_word_output_sites": 15,
+      "latest_interval_whole_code_projection_active_days": null,
+      "latest_interval_projection_reason": "No new production registration; 30 candidate bytes per release do not enter credited coverage or throughput.",
+      "rolling_whole_code_projection_active_days": 909.2,
+      "eta_window_intervals": 6,
+      "eta_anchor_utc": "2026-12-02T00:50:00+00:00",
+      "eta_window_seconds": 11328.0,
+      "eta_window_excluded_pause_seconds": 51880.0,
+      "eta_window_c_bytes_both_releases": 182,
+      "eta_window_expansion_reason": "Expanded past zero-credit research intervals through the latest positive production conversion.",
+      "evidence": "SHARED-ENGINE-INTRINSICS.json; 15 word-output calls are compiler-generated with complete engine equivalence; the engine remains unregistered."
     }
   ],
   "first_batch_seconds": 475.0,

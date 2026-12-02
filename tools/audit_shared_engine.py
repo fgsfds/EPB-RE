@@ -209,13 +209,19 @@ def verified_inventory(preprocessed, manifest):
             raise ValueError('Invalid or missing staged input: ' + name)
         if sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError('Changed staged input: ' + name)
-    qualification.source_inputs(root)
+    qualification.staged_source_inputs(root, inputs)
+    if inputs.get('preprocess_flags'):
+        qualified = json.loads((root / 'comparison.json').read_text())['preprocessing']
+        if qualified['file'].lower() != preprocessed.name.lower() or qualified['sha256'] != sha256(preprocessed.read_bytes()).hexdigest():
+            raise ValueError('Preprocessor text differs from the qualified output')
     result = inventory(preprocessed.read_bytes())
     result['provenance'] = dict(source_revision=qualification.REVISION,
                                 source_blobs=qualification.SOURCE_BLOBS,
                                 original_input_manifest_sha256=sha256(manifest_bytes).hexdigest(),
                                 input_files=inputs['files'],
-                                auditor_sha256=sha256(Path(__file__).read_bytes()).hexdigest())
+                                auditor_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                                source_configuration='staged_profile' if 'source_seed' in inputs else 'original_upstream',
+                                compilation_flags=inputs.get('flags'))
     return result
 
 
@@ -233,8 +239,20 @@ def aux_line_map(report, line_object, original_engine):
         path = (line_object.parent / name).resolve()
         if not path.is_relative_to(line_object.parent) or sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError('Changed/escaping line-info input: ' + name)
-    adapted, changes = apply(original_engine)
-    if (line_object.parent / 'engine.c').read_bytes() != adapted:
+    pp_inputs = report.get('provenance', {}).get('input_files', {})
+    if report.get('provenance', {}).get('source_configuration') == 'staged_profile':
+        if (pp_inputs != metadata['files']
+                or report['provenance'].get('compilation_flags') != metadata['flags']):
+            raise ValueError('Staged preprocessing/line-info profiles differ')
+    for name, expected in pp_inputs.items():
+        if name != 'engine.c' and name in metadata['files'] and metadata['files'][name] != expected:
+            raise ValueError('Preprocessor/line-info inputs differ: ' + name)
+    actual = (line_object.parent / 'engine.c').read_bytes()
+    if actual == original_engine:
+        adapted, changes = original_engine, []
+    else:
+        adapted, changes = apply(original_engine)
+    if actual != adapted:
         raise ValueError('Line-info source is not the pinned current arithmetic candidate')
     if any(r['before'].count('\n') != r['after'].count('\n') for r in changes):
         raise ValueError('Arithmetic changes no longer preserve baseline line coordinates')

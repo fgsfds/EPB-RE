@@ -1,5 +1,15 @@
 # C restoration progress
 
+## Engine word-output checkpoint (2026-12-02T18:23:28+00:00)
+
+Fifteen engine `koutpw` calls now use the pinned C `outpw` intrinsic in the qualified research profile. The authored body is removed, both arguments evaluate once, and 30 existing instruction bytes per release are compiler-generated. The complete 119,771-byte engine, every definition/fixup, owned DATA/BSS and both bound placements remain exact. [The new ledger](SHARED-ENGINE-INTRINSICS.json) distinguishes those sites from word outputs still authored in other VGA helpers. The engine remains unregistered; caller semantic review and the full site audit are still open, so these 30 bytes receive no production C credit.
+
+The same-profile native preprocessor now parses all 15 calls as `outpw`. Authored aux occurrences drop from 202 to 201 and direct authored calls from 1046 to 1031. Original seed blobs, adapted inputs, compiler flags and preprocessor/line-object identity are checked. Stale macro-header maps reject. The six prior slope spans were reaffirmed against unchanged source/declarations/CODE. The multiply candidate and three byte-output variants remain stopped; no byte-order or clobber exception was introduced.
+
+Full acceptance passes **75 tests**, both original executable sizes/SHA-256 values, LE records and doctor. Compiler sessions were serialized, windowless and terminated. Gameplay smoke was skipped.
+
+Production assembly including inline remains **96.669693% retail / 96.556494% update** of source-owned instructions; opaque CODE remains **49.297676% / 50.140132%** of all code. Credited C remains 21,861 bytes across both releases. This interval took 3879 active seconds; no candidate-only bytes enter the production slope. The fallback window has 182 C bytes in 11328 active seconds across 6 intervals, excluding 51880 verified pause seconds. Linear extrapolation is approximately **909.2 continuous active days** remaining (previously 597.9), with high uncertainty; the latest interval has no finite production throughput estimate. Weekly usage was 27% at the start, within the <1% / >95% thresholds.
+
 ## Engine authored-site checkpoint (2026-12-02T17:18:49+00:00)
 
 A runtime-identical native `/d1` build now supplies 5,175 validated line records. The AST map retains 245 aux occurrences, 202 authored occurrences and both duplicate declarations. Its 104 authored call names have 1,046 direct calls: 725 candidate line offsets, 281 without matching records and 40 in headers without verified file attribution. Missing calls/lines do not establish non-emission, and line spans do not establish authored boundaries. [The refreshed evidence](SHARED-ENGINE-REVIEW.json) records every category without C credit.

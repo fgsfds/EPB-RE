@@ -7,10 +7,10 @@
   "production_authored_byte_credit": 0,
   "reviewed_authored_bytes_unregistered": 138,
   "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
-  "compiled_object_sha256": "a36d1edbf1b7fbd6faaf78da1687e5494c5681b6529b47f3a8b909801d48f070",
+  "compiled_object_sha256": "8e851ed0a3e7bb5c5b9e62bd1cfe9a35e2d70973873677ce12da9edc6c3d28f3",
   "source_sha256": {
     "engine.c": "a6129b40ab26e6415467e022c6a3fbfbbdbecd4435b75f56b1bc619a1bbed827",
-    "pragmas.h": "cbdee7faa51665e4ee9dd1726ed2daa15cc32e958f125965adc569a395caa945"
+    "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
   },
   "declarations": {
     "pragmas.h:14:scale": "418f1d8b45810d9256045267a26f0ad7481209a9e59e98ca112131d2719b9e7d",
@@ -500,5 +500,10 @@
     "This is not the production inline_assembly schema and cannot grant C or authored-byte attribution.",
     "Complete original sections, globals, BSS and both linked placements are separately qualified.",
     "Native line candidates include surrounding C setup and are not used as authored boundaries."
-  ]
+  ],
+  "profile_reaffirmation": {
+    "observed_utc": "2026-12-02T18:06:49.405988+00:00",
+    "previous_header_sha256": "cbdee7faa51665e4ee9dd1726ed2daa15cc32e958f125965adc569a395caa945",
+    "reason": "Only the separate koutpw declaration/macro route changed. The complete engine C source, all three reviewed pragma texts, whole CODE and all six ranges remain identical; the two reviewed slope functions contain no koutpw use. Semantic acceptance remains false."
+  }
 }

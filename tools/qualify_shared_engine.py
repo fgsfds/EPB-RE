@@ -43,6 +43,33 @@ def source_inputs(root):
     return selected
 
 
+def staged_source_inputs(root, provenance):
+    """Reconstruct the exact staged profile from separately pinned seed blobs."""
+    if 'source_seed' not in provenance:
+        return source_inputs(root)
+    if provenance['source_seed'] != 'seed' or not (root / 'seed').resolve().is_relative_to(root.resolve()):
+        raise ValueError('Invalid original engine seed directory')
+    seed = source_inputs(root / 'seed')
+    expected = {name: path.read_bytes() for name, path in seed.items()}
+    if provenance.get('semantic_changes'):
+        from shared_engine_safety import apply, WORD_MODEL_SOURCE
+        expected['engine.c'], changes = apply(expected['engine.c'])
+        if (changes != provenance['semantic_changes']
+                or provenance.get('safety_adapter_sha256') != rb.digest(rb.TOOLS / 'shared_engine_safety.py')
+                or (root / 'wordmod.c').read_bytes() != WORD_MODEL_SOURCE):
+            raise ValueError('Unrecognized staged engine arithmetic profile')
+    if provenance.get('intrinsic_changes'):
+        from shared_engine_intrinsics import apply
+        expected['pragmas.h'], changes = apply(expected['pragmas.h'])
+        if (changes != provenance['intrinsic_changes']
+                or provenance.get('intrinsics_adapter_sha256') != rb.digest(rb.TOOLS / 'shared_engine_intrinsics.py')):
+            raise ValueError('Unrecognized staged engine intrinsic profile')
+    selected = {name: root / name for name in SOURCE_BLOBS}
+    if any(path.read_bytes() != expected[name] for name, path in selected.items()):
+        raise ValueError('Staged engine source differs from its pinned profile')
+    return selected
+
+
 def ownership(row, original, compiled, objects):
     """Exercise the production DATA/BSS gate against complete private layouts."""
     from c_restoration import validate_data_sections
@@ -135,6 +162,8 @@ def main():
     parser.add_argument('--sources', type=Path, required=True)
     parser.add_argument('--headers', type=Path, required=True)
     parser.add_argument('--build', type=Path)
+    parser.add_argument('--word-output-intrinsic', action='store_true', help='Route all 15 word-output calls through the pinned compiler intrinsic')
+    parser.add_argument('--preprocess', action='store_true', help='Retain native preprocessor text for this exact staged profile')
     parser.add_argument('--line-info', action='store_true', help='Emit runtime-matched native d1 line records for manual research')
     parser.add_argument('--defined-arithmetic', action='store_true',
                         help='Apply reviewed research rewrites before full object comparison')
@@ -151,8 +180,10 @@ def main():
     # A new directory retains each previous source/object/log/provenance snapshot.
     build.mkdir(parents=True, exist_ok=False)
     shutil.copytree(headers, build, dirs_exist_ok=True)
+    (build / 'seed').mkdir()
     for name, path in source.items():
         shutil.copy2(path, build / name)
+        shutil.copy2(path, build / 'seed' / name)
     changes = []
     if args.defined_arithmetic:
         from shared_engine_safety import apply, WORD_MODEL_SOURCE
@@ -160,6 +191,12 @@ def main():
         adapted, changes = apply(engine.read_bytes())
         engine.write_bytes(adapted)
         (build / 'wordmod.c').write_bytes(WORD_MODEL_SOURCE)
+    intrinsic_changes = []
+    if args.word_output_intrinsic:
+        from shared_engine_intrinsics import apply
+        header = build / 'pragmas.h'
+        adapted, intrinsic_changes = apply(header.read_bytes())
+        header.write_bytes(adapted)
     compiler = rb.TOOLS / 'inputs/watcom/binw'
     dosbox = rb.TOOLS / 'inputs/dosbox-staging/dosbox.exe'
     identity = rb.tool_identity(compiler, dosbox, '105')
@@ -169,19 +206,29 @@ def main():
              for p in build.rglob('*') if p.is_file()}
     provenance = dict(revision=REVISION, source_blobs=SOURCE_BLOBS, tools=identity,
                       flags=flags, files=files, driver_sha256=rb.digest(__file__),
-                      semantic_changes=changes)
+                      semantic_changes=changes, intrinsic_changes=intrinsic_changes, source_seed='seed')
     if changes:
         provenance['safety_adapter_sha256'] = rb.digest(rb.TOOLS / 'shared_engine_safety.py')
+    if intrinsic_changes:
+        provenance['intrinsics_adapter_sha256'] = rb.digest(rb.TOOLS / 'shared_engine_intrinsics.py')
+    if args.preprocess:
+        provenance['preprocess_flags'] = flags + ' /pl /zq'
     rb.write_json(build / 'inputs.json', provenance)
     units = ([rb.Unit('wordmod', 'wordmod', flags)] if changes else []) + [rb.Unit('engine', 'engine', flags)]
+    if args.preprocess:
+        units.append(rb.Unit('engine', 'engpp', provenance['preprocess_flags'], staged='engine'))
     rb.run_compiler_batch(build, units, dosbox)
     for unit in units:
         log = (build / (unit.name + '.log')).read_text(errors='replace')
-        if re.search(r'\bError!', log) or not re.search(r',\s*0 errors', log):
+        if re.search(r'\bError!', log) or (unit.name != 'engpp' and not re.search(r',\s*0 errors', log)):
             raise ValueError('Compiler diagnostics failed: ' + str(build / (unit.name + '.log')))
     if any(rb.digest(build / name) != digest for name, digest in files.items()):
         raise ValueError('Compiler inputs changed during qualification')
+    staged_source_inputs(build, provenance)
     report = compare(build / 'engine.obj')
+    if args.preprocess:
+        report['preprocessing'] = dict(file='engpp.obj', kind='native_preprocessor_text_not_OMF',
+                                       sha256=rb.digest(build / 'engpp.obj'), flags=provenance['preprocess_flags'])
     if args.line_info:
         from omf_lines import read_line_records
         lines = read_line_records((build / 'engine.obj').read_bytes())
@@ -196,7 +243,7 @@ def main():
                   compiler_log_sha256=rb.digest(build / 'engine.log'),
                   inputs_sha256=rb.digest(build / 'inputs.json'),
                   production_replacement=False, c_coverage_credit=0,
-                  semantic_changes=changes, semantic_review_complete=False)
+                  semantic_changes=changes, intrinsic_changes=intrinsic_changes, semantic_review_complete=False)
     rb.write_json(build / 'comparison.json', report)
     print(json.dumps(dict(build=str(build), **report), indent=2))
 

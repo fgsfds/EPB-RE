@@ -14,8 +14,8 @@
     "Pragmas include unused declarations; counts are not emitted assembly bytes.",
     "The adapted view is analysis-only and must never be compiled."
   ],
-  "raw_preprocessed_sha256": "87bd9c52250b111862eb288e8318886521cd3a9184bb7337c73f10a02323d22b",
-  "analysis_view_sha256": "a19261d520d235bae514af25d5139c3633cc4380303a3022b64b9649b39f6925",
+  "raw_preprocessed_sha256": "41e3e8dae56d761ba25100eb22ceb47cdddcebe12db7de835f5e53d209af4e29",
+  "analysis_view_sha256": "4081151c3340d5a3ebf964e13738394908cbc2710c1343d138d02b7900d52fc1",
   "summary": {
     "functions": 140,
     "functions_by_file": {
@@ -24,25 +24,25 @@
     },
     "operations_by_kind": {
       "array_access": 3653,
-      "binary_arithmetic": 4404,
+      "binary_arithmetic": 4408,
       "call": 1641,
-      "cast": 445,
+      "cast": 611,
       "compound_assignment": 472,
       "pointer_operation": 545,
-      "unary_arithmetic": 794
+      "unary_arithmetic": 790
     },
     "binary_arithmetic_by_operator": {
       "%": 14,
       "*": 510,
       "+": 1547,
-      "-": 1511,
+      "-": 1515,
       "/": 22,
       "<<": 406,
       ">>": 394
     },
     "pragmas_by_kind": {
       "aux": 245,
-      "intrinsic": 2,
+      "intrinsic": 3,
       "pack": 18
     },
     "adapters_by_kind": {
@@ -53,8 +53,8 @@
       "segmented_pointer_syntax_only": 2
     }
   },
-  "observed_utc": "2026-12-02T17:15:52+00:00",
-  "original_inventory_sha256": "3ce2526d8ed2de200b9ccb786a10e25c1c0f262dbb6ee0ff9e61878e84d8445d",
+  "observed_utc": "2026-12-02T18:23:28+00:00",
+  "original_inventory_sha256": "bcdc4316428189e0fe96a3fa444871a101980850ec261d6faedc9cd65d18c7e9",
   "provenance": {
     "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
     "source_blobs": {
@@ -65,8 +65,10 @@
       "buildlic.txt": "2751ea106870d5acba69071fc0b105b952153c2c",
       "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
     },
-    "original_input_manifest_sha256": "9d72c428be10c7820601e4aab6ce47530668aad578cc3098bbc6c39abde2a216",
-    "auditor_sha256": "128a48a720d5fb00e46547f967a16ff0bfa16c47dd4dd902ac03f26bf9298773"
+    "original_input_manifest_sha256": "ca96113cc6bb3eda9c466bb0a9c4868b94e5ddfa127f3847a7aee41f6774a4af",
+    "auditor_sha256": "6cd66cd642d95fd93192fd64b9a19e716bcea02898c7b46ba92e6ac035f14b25",
+    "source_configuration": "staged_profile",
+    "compilation_flags": "/4r /s /or /bt=dos /i=. /d1"
   },
   "functions": [
     {
@@ -2275,7 +2277,7 @@
   ],
   "arithmetic_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "a36d1edbf1b7fbd6faaf78da1687e5494c5681b6529b47f3a8b909801d48f070",
+    "compiled_sha256": "8e851ed0a3e7bb5c5b9e62bd1cfe9a35e2d70973873677ce12da9edc6c3d28f3",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -2430,16 +2432,36 @@
         "sha256": "ae10fa273f51f7be6c9570bcf9f31507864da43894fe3fa61a712f9fb1bf73ce"
       }
     ],
+    "preprocessing": {
+      "file": "engpp.obj",
+      "kind": "native_preprocessor_text_not_OMF",
+      "sha256": "41e3e8dae56d761ba25100eb22ceb47cdddcebe12db7de835f5e53d209af4e29",
+      "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
+    },
+    "line_info": {
+      "modules": [
+        "C:\\engine.c"
+      ],
+      "records": 5175,
+      "metadata_sha256": "51d9b93e5eee312e7e16d757c9cf3348d5aad40f7fd93274b8576809da28ca13",
+      "parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f",
+      "authored_byte_credit": 0,
+      "limitations": [
+        "Module-level line metadata is not an instruction boundary or assembly provenance proof.",
+        "Included-header source-file attribution is not inferred.",
+        "Duplicate line/offset records are retained, not resolved by guessing."
+      ]
+    },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "806013da4642ba0a39d26af75e9eeb7442a5ddc019ce451381691f4d4a681022",
+      "object_sha256": "0f1df08951e94f3f248792d0708df0bf3d64b0f05fdef461c65c865487b03d46",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
     },
-    "observed_utc": "2026-12-02T16:37:56.031821+00:00",
+    "observed_utc": "2026-12-02T17:47:03.984071+00:00",
     "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
-    "inputs_sha256": "4132d946232b7e008df472290e6e607bd4dab125777636dbb6bb828ed6064145",
+    "inputs_sha256": "ca96113cc6bb3eda9c466bb0a9c4868b94e5ddfa127f3847a7aee41f6774a4af",
     "production_replacement": false,
     "c_coverage_credit": 0,
     "semantic_changes": [
@@ -2676,6 +2698,22 @@
         "contract": "Unsigned 32-bit products, sums, differences, negation and fixed-count shifts retain native low-word arithmetic. Explicit signed casts use the separately verified pinned DOS compiler model. Existing helper ABI/division and geometry/output-pointer bounds are not qualified by this expression rewrite."
       }
     ],
+    "intrinsic_changes": [
+      {
+        "id": "koutpw-remove-authored-body",
+        "file": "pragmas.h",
+        "before": "#pragma aux koutpw =\\\n\t\"out dx, ax\",\\\n\tparm [edx][eax]\\\n\tmodify exact \\\n\n",
+        "after": "#pragma aux koutpw parm [edx][eax] modify exact [];\n\n",
+        "contract": "Retain the unused ABI declaration, with no authored instructions and no fake empty implementation. All calls are routed through the compiler intrinsic by the following macro."
+      },
+      {
+        "id": "koutpw-route-to-compiler",
+        "file": "pragmas.h",
+        "before": "#pragma aux mul3 =",
+        "after": "#pragma intrinsic(outpw)\n#define koutpw(p,v) outpw((unsigned)(p),(unsigned)(v))\n\n#pragma aux mul3 =",
+        "contract": "Each argument evaluates once. Unsigned conversion preserves native low 16-bit port/value words. The pinned conio outpw intrinsic emits OUT DX,AX; returned values are discarded at all 15 current call sites. Caller arithmetic and geometry/initialization domains remain separate review requirements."
+      }
+    ],
     "semantic_review_complete": false
   },
   "remaining_gates": [
@@ -2684,7 +2722,7 @@
     "Register complete sections and pass both production images."
   ],
   "passed_ownership_gate": "Exact 285-entry BSS definition inventory, including 97 private definitions; 273 bound native definitions agree on each target base. Extent is 1,175,469 zero bytes wholly outside file-backed pages and inside the original virtual object. This establishes storage placement, not source-level object bounds.",
-  "inventory_configuration": "Pinned original source before arithmetic adaptations; rewrite evidence is separate from the baseline AST counts.",
+  "inventory_configuration": "Fresh native preprocessing of the exact staged arithmetic + word-output-intrinsic profile; original six Git blobs are retained and verified separately under seed/.",
   "arithmetic_review_summary": {
     "functions": [
       "alignceilslope",
@@ -2705,23 +2743,23 @@
       "Other engine functions still require arithmetic and memory review before registration."
     ]
   },
-  "retained_inventory": "work/engine-audit/final-inline-map.json",
+  "retained_inventory": "work/engine-audit/word-intrinsic-map.json",
   "auxiliary_review": {
     "summary": {
       "aux_occurrences": 245,
       "unique_aux_names": 243,
-      "authored_occurrences": 202,
-      "unique_authored_names": 200,
-      "direct_called_authored_names": 104,
-      "direct_authored_calls": 1046,
+      "authored_occurrences": 201,
+      "unique_authored_names": 199,
+      "direct_called_authored_names": 103,
+      "direct_authored_calls": 1031,
       "noncall_authored_identifiers": 0,
       "names_without_direct_call": 96,
       "line_records": 5175,
       "mapped_c_functions": 140,
       "line_status_counts": {
-        "candidate_offsets_only": 725,
+        "candidate_offsets_only": 713,
         "included_header_file_not_identified_by_d1": 40,
-        "no_matching_line_record_not_proof_of_absence": 281
+        "no_matching_line_record_not_proof_of_absence": 278
       }
     },
     "production_replacement": false,
@@ -2851,16 +2889,16 @@
       "uninittimer1mhz"
     ],
     "provenance": {
-      "line_object_sha256": "18eb5d9d7e11a1763581d7401058c9c9d002b8da2f3a1b1c52c43c2068cdea6c",
-      "line_input_manifest_sha256": "fbd7e116658ecc5ac1513d1400e5caf3d2d61c9aeb94547562dbeee5166d126d",
+      "line_object_sha256": "8e851ed0a3e7bb5c5b9e62bd1cfe9a35e2d70973873677ce12da9edc6c3d28f3",
+      "line_input_manifest_sha256": "ca96113cc6bb3eda9c466bb0a9c4868b94e5ddfa127f3847a7aee41f6774a4af",
       "line_parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f"
     },
     "manual_site_ledger": "SHARED-ENGINE-SITES.json",
-    "manual_sites_sha256": "8be2ca604e027cf1dc2bf09bec61cf7e0d93b71b1425aa7aee7d267246f77797"
+    "manual_sites_sha256": "428eb133914cd25926f66316a27d6d6c736c3781bdfa1e73c3a9f948e70205e9"
   },
   "line_info_qualification": {
     "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
-    "compiled_sha256": "18eb5d9d7e11a1763581d7401058c9c9d002b8da2f3a1b1c52c43c2068cdea6c",
+    "compiled_sha256": "8e851ed0a3e7bb5c5b9e62bd1cfe9a35e2d70973873677ce12da9edc6c3d28f3",
     "publics": 355,
     "externals": 480,
     "omf_fixups": 6367,
@@ -3010,8 +3048,8 @@
         }
       ]
     },
-    "observed_utc": "2026-12-02T17:08:00.798046+00:00",
-    "inputs_sha256": "fbd7e116658ecc5ac1513d1400e5caf3d2d61c9aeb94547562dbeee5166d126d",
+    "observed_utc": "2026-12-02T17:47:03.984071+00:00",
+    "inputs_sha256": "ca96113cc6bb3eda9c466bb0a9c4868b94e5ddfa127f3847a7aee41f6774a4af",
     "line_info": {
       "modules": [
         "C:\\engine.c"
@@ -3028,12 +3066,25 @@
     },
     "word_model": {
       "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
-      "object_sha256": "770fae3e92de4cf0b631f7850051fbf429091b9c450097a5d9de41d3af7bdea8",
+      "object_sha256": "0f1df08951e94f3f248792d0708df0bf3d64b0f05fdef461c65c865487b03d46",
       "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
       "code_hex": "c3",
       "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
     },
+    "preprocessing": {
+      "file": "engpp.obj",
+      "kind": "native_preprocessor_text_not_OMF",
+      "sha256": "41e3e8dae56d761ba25100eb22ceb47cdddcebe12db7de835f5e53d209af4e29",
+      "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
+    },
     "production_replacement": false,
     "c_coverage_credit": 0
+  },
+  "intrinsic_reduction": {
+    "ledger": "SHARED-ENGINE-INTRINSICS.json",
+    "ledger_sha256": "01bfd4e4bd428d752acbe959863e990e726f266b664254ecb7bf7e6baf2553fc",
+    "site_count": 15,
+    "candidate_authored_bytes_removed_per_release": 30,
+    "production_c_credit": 0
   }
 }
