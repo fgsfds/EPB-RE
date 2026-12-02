@@ -1,5 +1,18 @@
 # C restoration progress
 
+## DOS drive production conversion (2026-12-02T20:32:33+00:00)
+
+The complete 40-byte DOS drive module now comes from `src/runtime/rtdrive.c`: **20 C instruction bytes and 20 explicitly authored bytes per release**, retaining both void APIs. C generates pointer transfers, service-byte assignments, DWORD stores and register preservation. Six audited spans retain interrupt/AX operations, zero seeds, DEC and final AX/EAX clears. Raw CODE/publics/externals/fixups and both complete placements match, with zero LE sites. Full validation passes 75 tests and both original executable sizes/SHA-256 values; doctor confirms current inputs. [The audit](OMF-C-RESTORATION.md) records caller bounds and register contracts.
+
+| Release | Assembly including inline (bytes) | C bytes | Assembly / source-owned instructions | Known assembly / all code | Opaque CODE / all code |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| retail-1.0 | 317,363 | 11,290 | 96.564766% | 49.019496% | 49.236665% |
+| update | 306,488 | 11,287 | 96.448116% | 48.148753% | 50.078078% |
+
+Total C is **22,577 bytes** across both releases. Standalone assembly remains 317,176/306,299; authored inline is 187/189. Source-owned instructions are 328,653/317,775; opaque CODE is 318,769 per release. Including opaque code, all still-unconverted instructions are 98.256161% / 98.226831% of all code. There are 117 compiler units, 116/117 active placements and 199/200 routine entries. One hundred units contain no authored instructions; mixed placements are 16/17. Historical sections are 81/82 with 156/157 entries, plus 43 native-source entries per release.
+
+This interval adds 40 C bytes in 1941 active seconds and exposes 40 authored bytes from 80 formerly opaque bytes. It includes preceding publication/CI observation, caller/header derivation, compiler trials, audit and verification. The three-interval window adds 204 C bytes in 4754 active seconds, anchored at 2026-12-02T19:13:19+00:00, excluding zero pause seconds. The linear whole-goal estimate is **340.2 continuous active days** remaining (previously 331.2); the latest interval projects 708.4 days. These estimates remain highly uncertain and include opaque CODE and failed research. Weekly usage is 38%, within the <1% / >95% thresholds. Compiler sessions were serialized, windowless and terminated; gameplay smoke was skipped.
+
 ## Segment-reader production conversion (2026-12-02T20:00:12+00:00)
 
 The complete 40-byte `segread` section now comes from `src/runtime/rtsegr.c` in production: **28 C instruction bytes and 12 explicitly authored bytes per release**. The six original MOV EAX,Sreg reads stay assembly; C generates the six WORD stores and ABI preservation. Raw CODE/publics/externals/fixups and both full bound placements match. There are no relocation or LE sites. Full validation passes 75 tests, both original executable sizes/SHA-256 values and LE records; doctor confirms fresh inputs.

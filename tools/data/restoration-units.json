@@ -7659,5 +7659,152 @@
         }
       }
     }
+  },
+  {
+    "name": "rtdrive",
+    "source": "runtime/rtdrive",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "a64e8f7edbfa8131cb267a6cbbbb4eb193e2bab123090fc53b7a9f5a4a3b86c6",
+          "section": 1
+        },
+        "address": 674616,
+        "section": 1,
+        "bindings": {
+          "_dos_getdrive_": [
+            1,
+            609080
+          ],
+          "_dos_setdrive_": [
+            1,
+            609100
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            40
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtdrive.c": "3e79d3b2742cc2d5c275c342f0fa43c1624347875d19c604cc4504faec5f65ec"
+          },
+          "declarations": {
+            "src/runtime/rtdrive.c:zero_eax": "9f33daff04479ee15a21a53d3ae83d9b5e7f674e136250dfb55cb799f0ba338a",
+            "src/runtime/rtdrive.c:clear_ax": "c20412111fd0932eb1a99bb9ed5452bf86fa076e72fea1ab4bf4de67eaf13b64",
+            "src/runtime/rtdrive.c:clear_eax": "b80129577c66ad441dcbe837eacb3d0b5222b02c11eba66e6095a8f5ad6bd4c7",
+            "src/runtime/rtdrive.c:seed_drive": "951db70432f18e78083ede1a1243caf88b7088348ce93997ead120cf645c129c",
+            "src/runtime/rtdrive.c:query_drive": "e223320335bd813b7d4bbac425de8fd2916ba4fd86499daebf6cd9af1ee1f996",
+            "src/runtime/rtdrive.c:set_drive": "aeb3ef5f83665fac0cba1c1db2c3f45a5668763c02ab0ee96e56935d1abc6c8f"
+          },
+          "code_sha256": "741a6aad549cb5d4931d46b7bb7a6223f929c022fb97b469c45e37f30ad0fc7b",
+          "ranges": [
+            {
+              "offset": 3,
+              "bytes": "29c0",
+              "declaration": "src/runtime/rtdrive.c:zero_eax"
+            },
+            {
+              "offset": 7,
+              "bytes": "cd216640b400",
+              "declaration": "src/runtime/rtdrive.c:query_drive"
+            },
+            {
+              "offset": 15,
+              "bytes": "6629c0",
+              "declaration": "src/runtime/rtdrive.c:clear_ax"
+            },
+            {
+              "offset": 25,
+              "bytes": "4a29c0",
+              "declaration": "src/runtime/rtdrive.c:seed_drive"
+            },
+            {
+              "offset": 30,
+              "bytes": "cd21b400",
+              "declaration": "src/runtime/rtdrive.c:set_drive"
+            },
+            {
+              "offset": 36,
+              "bytes": "29c0",
+              "declaration": "src/runtime/rtdrive.c:clear_eax"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "a64e8f7edbfa8131cb267a6cbbbb4eb193e2bab123090fc53b7a9f5a4a3b86c6",
+          "section": 1
+        },
+        "address": 663544,
+        "section": 1,
+        "bindings": {
+          "_dos_getdrive_": [
+            1,
+            598008
+          ],
+          "_dos_setdrive_": [
+            1,
+            598028
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            40
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtdrive.c": "3e79d3b2742cc2d5c275c342f0fa43c1624347875d19c604cc4504faec5f65ec"
+          },
+          "declarations": {
+            "src/runtime/rtdrive.c:zero_eax": "9f33daff04479ee15a21a53d3ae83d9b5e7f674e136250dfb55cb799f0ba338a",
+            "src/runtime/rtdrive.c:clear_ax": "c20412111fd0932eb1a99bb9ed5452bf86fa076e72fea1ab4bf4de67eaf13b64",
+            "src/runtime/rtdrive.c:clear_eax": "b80129577c66ad441dcbe837eacb3d0b5222b02c11eba66e6095a8f5ad6bd4c7",
+            "src/runtime/rtdrive.c:seed_drive": "951db70432f18e78083ede1a1243caf88b7088348ce93997ead120cf645c129c",
+            "src/runtime/rtdrive.c:query_drive": "e223320335bd813b7d4bbac425de8fd2916ba4fd86499daebf6cd9af1ee1f996",
+            "src/runtime/rtdrive.c:set_drive": "aeb3ef5f83665fac0cba1c1db2c3f45a5668763c02ab0ee96e56935d1abc6c8f"
+          },
+          "code_sha256": "741a6aad549cb5d4931d46b7bb7a6223f929c022fb97b469c45e37f30ad0fc7b",
+          "ranges": [
+            {
+              "offset": 3,
+              "bytes": "29c0",
+              "declaration": "src/runtime/rtdrive.c:zero_eax"
+            },
+            {
+              "offset": 7,
+              "bytes": "cd216640b400",
+              "declaration": "src/runtime/rtdrive.c:query_drive"
+            },
+            {
+              "offset": 15,
+              "bytes": "6629c0",
+              "declaration": "src/runtime/rtdrive.c:clear_ax"
+            },
+            {
+              "offset": 25,
+              "bytes": "4a29c0",
+              "declaration": "src/runtime/rtdrive.c:seed_drive"
+            },
+            {
+              "offset": 30,
+              "bytes": "cd21b400",
+              "declaration": "src/runtime/rtdrive.c:set_drive"
+            },
+            {
+              "offset": 36,
+              "bytes": "29c0",
+              "declaration": "src/runtime/rtdrive.c:clear_eax"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

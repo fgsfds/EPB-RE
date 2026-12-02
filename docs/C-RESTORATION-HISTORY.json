@@ -2520,6 +2520,54 @@
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 154,
       "evidence": "rtsegr: complete 40-byte CODE per release; 28 C and six audited selector reads totaling12 authored bytes, zero fixups/LE sites; 75 tests and both fixed executable identities pass."
+    },
+    {
+      "observed_utc": "2026-12-02T20:32:33+00:00",
+      "kind": "production_conversion",
+      "c_bytes_both_releases": 22577,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11290,
+          "opaque_code": 318769,
+          "authored_inline_assembly": 187,
+          "c_from_omf": 9107,
+          "source_owned_instruction_bytes": 328653,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.564766,
+          "assembly_percent_of_code_and_opaque": 49.019496,
+          "opaque_percent": 49.236665
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11287,
+          "opaque_code": 318769,
+          "authored_inline_assembly": 189,
+          "c_from_omf": 9134,
+          "source_owned_instruction_bytes": 317775,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.448116,
+          "assembly_percent_of_code_and_opaque": 48.148753,
+          "opaque_percent": 50.078078
+        }
+      },
+      "validation_input_snapshot_sha256": "6889edb00d217418bceb0dbf543285b13ee7f7c9ba0643729cc60bc3ed8c1fe6",
+      "previous_batch_seconds": 1941.0,
+      "new_c_bytes_both_releases": 40,
+      "new_c_from_omf_both_releases": 40,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 40,
+      "opaque_code_bytes_replaced_both_releases": 80,
+      "latest_interval_whole_code_projection_active_days": 708.4,
+      "rolling_whole_code_projection_active_days": 340.2,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-02T19:13:19+00:00",
+      "eta_window_seconds": 4754.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 204,
+      "evidence": "rtdrive: full40-byte CODE per release;20 C plus20 authored bytes in six spans;void APIs and actual four-byte caller slots preserved. Raw CODE/publics/externals/fixups and both placements match;zero LE sites;full validation and both executable identities pass."
     }
   ],
   "first_batch_seconds": 475.0,
