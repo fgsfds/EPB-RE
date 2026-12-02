@@ -2472,6 +2472,54 @@
       "final_acceptance_mode": "exact",
       "full_tooling_tests": 75,
       "source_code_unchanged_since_full_gate": true
+    },
+    {
+      "observed_utc": "2026-12-02T20:00:12+00:00",
+      "kind": "production_conversion",
+      "c_bytes_both_releases": 22537,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 11270,
+          "opaque_code": 318809,
+          "authored_inline_assembly": 167,
+          "c_from_omf": 9087,
+          "source_owned_instruction_bytes": 328613,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.570434,
+          "assembly_percent_of_code_and_opaque": 49.016407,
+          "opaque_percent": 49.242843
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 11267,
+          "opaque_code": 318809,
+          "authored_inline_assembly": 169,
+          "c_from_omf": 9114,
+          "source_owned_instruction_bytes": 317735,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.453963,
+          "assembly_percent_of_code_and_opaque": 48.145611,
+          "opaque_percent": 50.084362
+        }
+      },
+      "validation_input_snapshot_sha256": "0a8e7bfc4e01a0109d2b276cee1a1180bfd8df8044254dee527ed55a017573d7",
+      "previous_batch_seconds": 1018.0,
+      "new_c_bytes_both_releases": 56,
+      "new_c_from_omf_both_releases": 56,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 24,
+      "opaque_code_bytes_replaced_both_releases": 80,
+      "latest_interval_whole_code_projection_active_days": 265.4,
+      "rolling_whole_code_projection_active_days": 331.2,
+      "eta_window_intervals": 3,
+      "eta_anchor_utc": "2026-12-02T19:01:59+00:00",
+      "eta_window_seconds": 3493.0,
+      "eta_window_excluded_pause_seconds": 0,
+      "eta_window_c_bytes_both_releases": 154,
+      "evidence": "rtsegr: complete 40-byte CODE per release; 28 C and six audited selector reads totaling12 authored bytes, zero fixups/LE sites; 75 tests and both fixed executable identities pass."
     }
   ],
   "first_batch_seconds": 475.0,

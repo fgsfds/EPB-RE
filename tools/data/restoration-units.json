@@ -7518,5 +7518,146 @@
         ]
       }
     }
+  },
+  {
+    "name": "rtsegr",
+    "source": "runtime/rtsegr",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "b7f24f46d1de14ea8127df059ba5a91ab911763255142bf3403bc9964b5a6cc7",
+          "section": 1
+        },
+        "address": 670581,
+        "section": 1,
+        "bindings": {
+          "segread_": [
+            1,
+            605045
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            40
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/dosregs.h": "1c4f4547ade57bd937cf6d216fcc71ea14475bb4747c0828abf5261dfb705b64",
+            "src/runtime/rtsegr.c": "4b23e36bc096277df9638293b2085c82a62157fa30282164ae85e9e65c6632bd"
+          },
+          "declarations": {
+            "src/runtime/rtsegr.c:read_cs": "a45017992353181c5f2cbb5cf18295694f26102d26bca398437ce3cb6c39416d",
+            "src/runtime/rtsegr.c:read_ds": "c7d667e334c2a4eda7015888626fe4edd2de0be88334ad7788ce2eca87b8e1f2",
+            "src/runtime/rtsegr.c:read_es": "b3016c9334f0892b92535f563895e0d3fc26481ba2c501281a6c540af5c6e876",
+            "src/runtime/rtsegr.c:read_ss": "d5fe00c7b09d9438429b2898ea3f3e9ba1fa7bc38fa198067830db8e3db5bead",
+            "src/runtime/rtsegr.c:read_fs": "317e57c2231817ca730a7259956b0c8deb0ddb8ef34caa41e1c5acca797bbe14",
+            "src/runtime/rtsegr.c:read_gs": "14171da31eb2febd0c3cb24e5c2bea853c40eb5c7586f926958b484d1ead0481"
+          },
+          "code_sha256": "6418fee50561d422446d56ced569c55536d662c849169b47a816f0ee8a005f02",
+          "ranges": [
+            {
+              "offset": 3,
+              "bytes": "8cc8",
+              "declaration": "src/runtime/rtsegr.c:read_cs"
+            },
+            {
+              "offset": 9,
+              "bytes": "8cd8",
+              "declaration": "src/runtime/rtsegr.c:read_ds"
+            },
+            {
+              "offset": 15,
+              "bytes": "8cc0",
+              "declaration": "src/runtime/rtsegr.c:read_es"
+            },
+            {
+              "offset": 20,
+              "bytes": "8cd0",
+              "declaration": "src/runtime/rtsegr.c:read_ss"
+            },
+            {
+              "offset": 26,
+              "bytes": "8ce0",
+              "declaration": "src/runtime/rtsegr.c:read_fs"
+            },
+            {
+              "offset": 32,
+              "bytes": "8ce8",
+              "declaration": "src/runtime/rtsegr.c:read_gs"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "b7f24f46d1de14ea8127df059ba5a91ab911763255142bf3403bc9964b5a6cc7",
+          "section": 1
+        },
+        "address": 659509,
+        "section": 1,
+        "bindings": {
+          "segread_": [
+            1,
+            593973
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            40
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/dosregs.h": "1c4f4547ade57bd937cf6d216fcc71ea14475bb4747c0828abf5261dfb705b64",
+            "src/runtime/rtsegr.c": "4b23e36bc096277df9638293b2085c82a62157fa30282164ae85e9e65c6632bd"
+          },
+          "declarations": {
+            "src/runtime/rtsegr.c:read_cs": "a45017992353181c5f2cbb5cf18295694f26102d26bca398437ce3cb6c39416d",
+            "src/runtime/rtsegr.c:read_ds": "c7d667e334c2a4eda7015888626fe4edd2de0be88334ad7788ce2eca87b8e1f2",
+            "src/runtime/rtsegr.c:read_es": "b3016c9334f0892b92535f563895e0d3fc26481ba2c501281a6c540af5c6e876",
+            "src/runtime/rtsegr.c:read_ss": "d5fe00c7b09d9438429b2898ea3f3e9ba1fa7bc38fa198067830db8e3db5bead",
+            "src/runtime/rtsegr.c:read_fs": "317e57c2231817ca730a7259956b0c8deb0ddb8ef34caa41e1c5acca797bbe14",
+            "src/runtime/rtsegr.c:read_gs": "14171da31eb2febd0c3cb24e5c2bea853c40eb5c7586f926958b484d1ead0481"
+          },
+          "code_sha256": "6418fee50561d422446d56ced569c55536d662c849169b47a816f0ee8a005f02",
+          "ranges": [
+            {
+              "offset": 3,
+              "bytes": "8cc8",
+              "declaration": "src/runtime/rtsegr.c:read_cs"
+            },
+            {
+              "offset": 9,
+              "bytes": "8cd8",
+              "declaration": "src/runtime/rtsegr.c:read_ds"
+            },
+            {
+              "offset": 15,
+              "bytes": "8cc0",
+              "declaration": "src/runtime/rtsegr.c:read_es"
+            },
+            {
+              "offset": 20,
+              "bytes": "8cd0",
+              "declaration": "src/runtime/rtsegr.c:read_ss"
+            },
+            {
+              "offset": 26,
+              "bytes": "8ce0",
+              "declaration": "src/runtime/rtsegr.c:read_fs"
+            },
+            {
+              "offset": 32,
+              "bytes": "8ce8",
+              "declaration": "src/runtime/rtsegr.c:read_gs"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

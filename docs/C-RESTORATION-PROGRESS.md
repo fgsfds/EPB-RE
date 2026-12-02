@@ -1,5 +1,20 @@
 # C restoration progress
 
+## Segment-reader production conversion (2026-12-02T20:00:12+00:00)
+
+The complete 40-byte `segread` section now comes from `src/runtime/rtsegr.c` in production: **28 C instruction bytes and 12 explicitly authored bytes per release**. The six original MOV EAX,Sreg reads stay assembly; C generates the six WORD stores and ABI preservation. Raw CODE/publics/externals/fixups and both full bound placements match. There are no relocation or LE sites. Full validation passes 75 tests, both original executable sizes/SHA-256 values and LE records; doctor confirms fresh inputs.
+
+Direct selector-return declarations fail E1121; the assembler's 32-bit MOV spelling fails E1156, and its 16-bit spelling emits 46 rather than 40 bytes because of six extra prefixes. Literal assembler encodings instead retain each complete native read. Their twelve bytes are pinned and counted as assembly, never compiler-C or padding. No compiled object or executable is patched. Every return consumes only defined AX; no unknown GP high bits are captured. The shared 12-byte output type and all field extents match the actual production caller.
+
+| Release | Assembly including inline | Restored C | Assembly / source-owned instructions | Known assembly / all code | Opaque CODE / all code |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| retail-1.0 | 317,343 bytes | 11,270 bytes | 96.570434% | 49.016407% | 49.242843% |
+| update | 306,468 bytes | 11,267 bytes | 96.453963% | 48.145611% | 50.084362% |
+
+Total C is **22,537 bytes** across both releases. Standalone assembly remains 317,176/306,299; authored inline is 167/169. Source-owned instructions grow to 328,613/317,735; opaque CODE falls to 318,809 per release. Including opaque code, all still-unconverted instructions are 98.259250% / 98.229973% of all code. There are 116 compiler units, 115/116 active placements and 197/198 routine entries. One hundred units contain no authored instructions; mixed placements are 15/16. Historical sections are 80/81 with 154/155 entries, plus 43 native-source entries per release.
+
+This interval adds 56 C bytes in 1018 active seconds and exposes 24 authored bytes from 80 formerly opaque bytes across both releases. It includes preceding publication/CI observation, compiler diagnostics, the encoding trial, manual ISA/ABI/site audit and full production acceptance. The three-interval window has a corrected net 154 C bytes in 3493 active seconds, anchored at 2026-12-02T19:01:59+00:00, excluding 0 pause seconds. This window now contains the -10-byte attribution correction, 108 wrapper bytes and 56 reader bytes; the earlier 284-byte clock interval has left the window. Its linear whole-goal estimate is **331.2 continuous active days** remaining (previously 142.1); the latest interval projects 265.4 days. These estimates remain highly uncertain and include failed research and opaque CODE. Weekly usage was 36% at the start, within the <1% / >95% thresholds. Compiler sessions were serialized, windowless and terminated; gameplay smoke was skipped.
+
 ## Interrupt-wrapper production conversion (2026-12-02T19:43:14+00:00)
 
 The complete 29-byte `int386` and 25-byte `int386x` sections now come from C in the production build: **54 C instruction bytes per release, no authored instructions**. Every raw byte, public entry, external index and all three combined OMF fixups match; both bound placements qualify with zero LE sites. The actual segment reader and interrupt-dispatch core remain original opaque helpers and receive no C credit. Full validation passes 75 tests, both original executable sizes/SHA-256 values and LE records; doctor confirms fresh inputs.
