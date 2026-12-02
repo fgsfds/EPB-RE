@@ -6628,5 +6628,120 @@
         }
       }
     }
+  },
+  {
+    "name": "qwrite",
+    "source": "runtime/qwrite",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "421cb71da7518caf798618aff17bede876b9aa766b6b0533edc18b8694742bbc",
+          "section": 1
+        },
+        "address": 684199,
+        "section": 1,
+        "bindings": {
+          "__IOMode_": [
+            1,
+            614831
+          ],
+          "__set_errno_dos_": [
+            1,
+            613301
+          ],
+          "__set_errno_": [
+            1,
+            613706
+          ],
+          "__qwrite_": [
+            1,
+            618663
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            116
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/qwrite.c": "642def30ee9cb5e23738c3050f46a38fde0addb8699cb62f96b4a8b3fe6581dd"
+          },
+          "declarations": {
+            "src/runtime/qwrite.c:append_dos": "71a8c9fc63967d197d7db623e383d07abd169976bcd6dd9e76e2f29a05c3db87",
+            "src/runtime/qwrite.c:write_dos": "7cf2707e8f9dafef3cda993d4ece9b4068e2830d403f34e8ad6650174ae757db"
+          },
+          "code_sha256": "da32755bdb638eefe75deaba429d7a1df7e126fb6f9ea01b63e2502e4e8d6e93",
+          "ranges": [
+            {
+              "offset": 28,
+              "bytes": "b44289d1c1e910cd2166d1d266d1cac1e2106689c2",
+              "declaration": "src/runtime/qwrite.c:append_dos"
+            },
+            {
+              "offset": 75,
+              "bytes": "b440cd21d1d0d1c8",
+              "declaration": "src/runtime/qwrite.c:write_dos"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "421cb71da7518caf798618aff17bede876b9aa766b6b0533edc18b8694742bbc",
+          "section": 1
+        },
+        "address": 673127,
+        "section": 1,
+        "bindings": {
+          "__IOMode_": [
+            1,
+            603759
+          ],
+          "__set_errno_dos_": [
+            1,
+            602229
+          ],
+          "__set_errno_": [
+            1,
+            602634
+          ],
+          "__qwrite_": [
+            1,
+            607591
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            116
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/qwrite.c": "642def30ee9cb5e23738c3050f46a38fde0addb8699cb62f96b4a8b3fe6581dd"
+          },
+          "declarations": {
+            "src/runtime/qwrite.c:append_dos": "71a8c9fc63967d197d7db623e383d07abd169976bcd6dd9e76e2f29a05c3db87",
+            "src/runtime/qwrite.c:write_dos": "7cf2707e8f9dafef3cda993d4ece9b4068e2830d403f34e8ad6650174ae757db"
+          },
+          "code_sha256": "da32755bdb638eefe75deaba429d7a1df7e126fb6f9ea01b63e2502e4e8d6e93",
+          "ranges": [
+            {
+              "offset": 28,
+              "bytes": "b44289d1c1e910cd2166d1d266d1cac1e2106689c2",
+              "declaration": "src/runtime/qwrite.c:append_dos"
+            },
+            {
+              "offset": 75,
+              "bytes": "b440cd21d1d0d1c8",
+              "declaration": "src/runtime/qwrite.c:write_dos"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
