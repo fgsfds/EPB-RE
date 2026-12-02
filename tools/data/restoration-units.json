@@ -6961,5 +6961,156 @@
         }
       }
     }
+  },
+  {
+    "name": "guspause",
+    "source": "audio/guspause",
+    "flags": "/5r /s /of+ /ot /ol /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "4491675c2f27e27cd111bd7b18c2d24da42d1119a61f24054343b07309819ad8",
+          "section": 1
+        },
+        "address": 541200,
+        "section": 1,
+        "bindings": {
+          "gf1_enter1_": [
+            1,
+            491551
+          ],
+          "_dig_voice_status": [
+            3,
+            2497184
+          ],
+          "_gf1_page_register": [
+            3,
+            68396
+          ],
+          "outp_": [
+            1,
+            606751
+          ],
+          "dig_change_voice_": [
+            1,
+            476092
+          ],
+          "gf1_leave_": [
+            1,
+            491590
+          ],
+          "gf1_pause_digital_": [
+            1,
+            475664
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            102
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/audio/guspause.c": "4fccb0be50bc6df05298629d7a59740ead198ffb948714e436eeaf07e845fd13"
+          },
+          "declarations": {
+            "src/audio/guspause.c:flags_begin": "f39665c263ed908c5535eae9f9c3dd142390297aee106608d197a26bb32451d8",
+            "src/audio/guspause.c:flags_end": "2ed24fd3c3d54a1e064304181c36d75dd73adc4c76c46bd1d546405bdb1812aa",
+            "src/audio/guspause.c:record_offset": "074387a0ff810d9cf31fdbf37895955854acc3748e022e8f481272294d9661f0"
+          },
+          "code_sha256": "d9d6fa068c1562fadf7c4eb37913d88a360b9b683fbde2a127cf18b37a8f75ab",
+          "ranges": [
+            {
+              "offset": 8,
+              "bytes": "69d9dd000000",
+              "declaration": "src/audio/guspause.c:record_offset"
+            },
+            {
+              "offset": 14,
+              "bytes": "669cfa",
+              "declaration": "src/audio/guspause.c:flags_begin"
+            },
+            {
+              "offset": 92,
+              "bytes": "669d",
+              "declaration": "src/audio/guspause.c:flags_end"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "4491675c2f27e27cd111bd7b18c2d24da42d1119a61f24054343b07309819ad8",
+          "section": 1
+        },
+        "address": 530128,
+        "section": 1,
+        "bindings": {
+          "gf1_enter1_": [
+            1,
+            480479
+          ],
+          "_dig_voice_status": [
+            3,
+            3092912
+          ],
+          "_gf1_page_register": [
+            3,
+            68556
+          ],
+          "outp_": [
+            1,
+            595679
+          ],
+          "dig_change_voice_": [
+            1,
+            465020
+          ],
+          "gf1_leave_": [
+            1,
+            480518
+          ],
+          "gf1_pause_digital_": [
+            1,
+            464592
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            102
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/audio/guspause.c": "4fccb0be50bc6df05298629d7a59740ead198ffb948714e436eeaf07e845fd13"
+          },
+          "declarations": {
+            "src/audio/guspause.c:flags_begin": "f39665c263ed908c5535eae9f9c3dd142390297aee106608d197a26bb32451d8",
+            "src/audio/guspause.c:flags_end": "2ed24fd3c3d54a1e064304181c36d75dd73adc4c76c46bd1d546405bdb1812aa",
+            "src/audio/guspause.c:record_offset": "074387a0ff810d9cf31fdbf37895955854acc3748e022e8f481272294d9661f0"
+          },
+          "code_sha256": "d9d6fa068c1562fadf7c4eb37913d88a360b9b683fbde2a127cf18b37a8f75ab",
+          "ranges": [
+            {
+              "offset": 8,
+              "bytes": "69d9dd000000",
+              "declaration": "src/audio/guspause.c:record_offset"
+            },
+            {
+              "offset": 14,
+              "bytes": "669cfa",
+              "declaration": "src/audio/guspause.c:flags_begin"
+            },
+            {
+              "offset": 92,
+              "bytes": "669d",
+              "declaration": "src/audio/guspause.c:flags_end"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
