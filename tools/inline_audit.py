@@ -23,9 +23,16 @@ def has_inline(source):
     text = clean_source(source)
     if re.search(r'\b(?:__asm|_asm|asm)\b', text):
         return True
-    for match in re.finditer(r'#\s*pragma\s+aux[^;]*=\s*([^;]*);', text, re.S):
-        if not re.match(r'(?:parm|value|modify)\b', match[1].strip()) or '"' in match[1]:
-            return True
+    # C preprocessing splices continued physical lines before recognizing a
+    # directive. Legacy Watcom pragmas need no trailing semicolon, including at
+    # EOF; requiring one can silently label authored instructions as pure C.
+    logical = re.sub(r'\\\r?\n', ' ', text)
+    for line in logical.splitlines():
+        match = re.match(r'^\s*#\s*pragma\s+aux\b[^=]*=\s*(.*)', line)
+        if match:
+            rhs = match[1].split(';', 1)[0].strip()
+            if not re.match(r'(?:parm|value|modify)\b', rhs) or '"' in rhs:
+                return True
     return False
 
 

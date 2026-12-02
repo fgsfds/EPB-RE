@@ -1,5 +1,15 @@
 # C restoration progress
 
+## Engine authored-site checkpoint (2026-12-02T17:18:49+00:00)
+
+A runtime-identical native `/d1` build now supplies 5,175 validated line records. The AST map retains 245 aux occurrences, 202 authored occurrences and both duplicate declarations. Its 104 authored call names have 1,046 direct calls: 725 candidate line offsets, 281 without matching records and 40 in headers without verified file attribution. Missing calls/lines do not establish non-emission, and line spans do not establish authored boundaries. [The refreshed evidence](SHARED-ENGINE-REVIEW.json) records every category without C credit.
+
+[The first manual site ledger](SHARED-ENGINE-SITES.json) reviews six ceiling/floor helper spans (138 authored bytes), complete fixups/internal branches, initialized register/table contracts and their shared 24-byte frame/epilogue. It is a partial research ledger, not a production inline audit; those bytes remain within opaque CODE and are not double-counted. The legacy pragma detector now recognizes authored bodies at EOF and continued lines without semicolons. All 111 registered classifications remain unchanged.
+
+Full validation passes **72 tests**, both original executable sizes/SHA-256 values, LE serialization and doctor. Every compiler session was serialized, windowless and terminated; gameplay smoke was skipped. `/d1+` remains rejected because it changes CODE to 114,086 bytes.
+
+Production assembly including inline remains **96.669693% retail / 96.556494% update** of source-owned instructions, with opaque CODE **49.297676% / 50.140132%** of all code. Restored C remains 21,861 bytes across both releases. This zero-credit interval took 2317 active seconds. The recorded fallback window extends through the latest positive conversion: 182 C bytes in 7449 active seconds across 5 intervals, excluding 51880 verified pause seconds. Linear extrapolation is approximately **597.9 continuous active days** remaining (previously 411.9); the latest research interval alone has no finite estimate. This highly uncertain slope includes the real audit time. Weekly usage was 24% at the start, within the <1% / >95% thresholds.
+
 ## Geometry arithmetic checkpoint (2026-12-02T16:40:12+00:00)
 
 The shared engine now has 29 scoped expression rewrites across seven functions, including 27 new rows. `inside` uses defined wrapped coordinate differences; all five slope functions normalize differences, square/sum products, negation, fixed shifts and height arithmetic. The pinned compiler's implementation-defined signed32 conversion is checked in a separate module by compile-time width/endpoint assertions and an entire dynamic identity body of RET. All original engine sections, definitions, fixups, DATA/BSS ownership and both bound CODE/LE placements still match. Geometry bounds, helper contracts and emitted inline-site review remain open; no engine C coverage is credited. [Evidence](SHARED-ENGINE-REVIEW.json).

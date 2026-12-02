@@ -116,7 +116,8 @@ def inventory(raw):
     text, pragmas, edits = analysis_view(raw)
     tree = c_parser.CParser().parse(text, filename='analysis-only')
     generator = c_generator.CGenerator()
-    functions, operations = [], []
+    functions, operations, aux_uses = [], [], []
+    aux_names = {p['name'] for p in pragmas if p['kind'] == 'aux' and 'name' in p}
 
     class Visitor(c_ast.NodeVisitor):
         current = '<global>'
@@ -154,7 +155,18 @@ def inventory(raw):
             self.generic_visit(node)
         def visit_FuncCall(self, node):
             self.add(node, 'call')
-            self.generic_visit(node)
+            if isinstance(node.name, c_ast.ID):
+                if node.name.name in aux_names:
+                    aux_uses.append(dict(name=node.name.name, kind='direct_call',
+                                         function=self.current, location=coord(node.name.coord)))
+            else:
+                self.visit(node.name)
+            if node.args:
+                self.visit(node.args)
+        def visit_ID(self, node):
+            if node.name in aux_names:
+                aux_uses.append(dict(name=node.name, kind='noncall_identifier',
+                                     function=self.current, location=coord(node.coord)))
 
     def coord(value):
         return location(value.file, value.line, value.column) if value else None
@@ -181,7 +193,8 @@ def inventory(raw):
                     binary_arithmetic_by_operator=dict(sorted(binary.items())),
                     pragmas_by_kind=dict(sorted(Counter(p['kind'] for p in pragmas).items())),
                     adapters_by_kind=dict(sorted(Counter(e['kind'] for e in edits).items()))),
-                functions=functions, operations=operations, pragmas=pragmas, analysis_adapters=edits)
+                functions=functions, operations=operations, pragmas=pragmas, analysis_adapters=edits,
+                aux_identifier_uses=aux_uses)
 
 
 def verified_inventory(preprocessed, manifest):
@@ -206,15 +219,121 @@ def verified_inventory(preprocessed, manifest):
     return result
 
 
+def aux_line_map(report, line_object, original_engine):
+    """Research call-site candidates only; no emitted-byte provenance inferred."""
+    from omf_lines import read_line_records
+    from omf_sections import read_object
+    from shared_engine_safety import apply
+    line_object = line_object.resolve()
+    manifest_bytes = (line_object.parent / 'inputs.json').read_bytes()
+    metadata = json.loads(manifest_bytes)
+    if not metadata['flags'].endswith(' /d1'):
+        raise ValueError('Only the runtime-matched native /d1 configuration is supported')
+    for name, expected in metadata['files'].items():
+        path = (line_object.parent / name).resolve()
+        if not path.is_relative_to(line_object.parent) or sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError('Changed/escaping line-info input: ' + name)
+    adapted, changes = apply(original_engine)
+    if (line_object.parent / 'engine.c').read_bytes() != adapted:
+        raise ValueError('Line-info source is not the pinned current arithmetic candidate')
+    if any(r['before'].count('\n') != r['after'].count('\n') for r in changes):
+        raise ValueError('Arithmetic changes no longer preserve baseline line coordinates')
+    runtime = qualification.compare(line_object)
+    blob = line_object.read_bytes()
+    lines = read_line_records(blob)
+    sections, entries = read_object(blob, include_locals=True)
+    definitions = {}
+    for function in report['functions']:
+        possible = {(segment, offset) for segment, offset, name in entries
+                    if name in (function['name'], function['name'] + '_')
+                    and sections[segment]['cls'] == 'CODE'}
+        if len(possible) == 1:
+            definitions[function['name']] = next(iter(possible))
+    starts = {}
+    for segment, offset in definitions.values():
+        starts.setdefault(segment, set()).add(offset)
+    ends = {}
+    for segment, offsets in starts.items():
+        ordered = sorted(offsets)
+        for i, offset in enumerate(ordered):
+            ends[segment, offset] = ordered[i + 1] if i + 1 < len(ordered) else len(sections[segment]['data'])
+
+    declarations, by_name = [], {}
+    for pragma in report['pragmas']:
+        if pragma['kind'] != 'aux' or 'name' not in pragma:
+            continue
+        logical = re.sub(r'\\\n', ' ', pragma['text'])
+        rhs = logical.split('=', 1)[1].strip() if '=' in logical else None
+        kind = ('register_contract_or_alias' if rhs is None or re.match(r'(?:parm|value|modify)\b', rhs)
+                else 'literal_instructions' if rhs.startswith('"') else 'unknown_authored_syntax')
+        row = dict(key=f"{pragma['location']['file']}:{pragma['location']['line']}:{pragma['name']}",
+                   name=pragma['name'], kind=kind, location=pragma['location'], sha256=pragma['sha256'])
+        declarations.append(row)
+        by_name.setdefault(row['name'], []).append(row)
+    authored = {row['name'] for row in declarations if row['kind'] != 'register_contract_or_alias'}
+    functions = {f['name']: f for f in report['functions']}
+    sites, noncalls = [], []
+    for use in report['aux_identifier_uses']:
+        if use['name'] not in authored:
+            continue
+        if use['kind'] != 'direct_call':
+            noncalls.append(use)
+            continue
+        row = dict(use, declaration_candidates=[d['key'] for d in by_name[use['name']]],
+                   candidate_line_offsets=[], review_status='unreviewed')
+        function = functions.get(use['function'])
+        placement = definitions.get(use['function'])
+        if not function or not placement:
+            row['line_metadata_status'] = 'missing_function_definition'
+        elif function['location']['file'].lower() not in {m.replace('\\', '/').rsplit('/', 1)[-1].lower() for m in lines['modules']}:
+            row['line_metadata_status'] = 'included_header_file_not_identified_by_d1'
+        else:
+            segment, start = placement
+            stop = ends[segment, start]
+            row['candidate_line_offsets'] = sorted({line['offset'] for line in lines['records']
+                if line['segment'] == segment and line['line'] == use['location']['line']
+                and start <= line['offset'] < stop})
+            row['line_metadata_status'] = ('candidate_offsets_only' if row['candidate_line_offsets']
+                                            else 'no_matching_line_record_not_proof_of_absence')
+        sites.append(row)
+    called = {row['name'] for row in sites}
+    summary = dict(aux_occurrences=len(declarations), unique_aux_names=len(by_name),
+                   authored_occurrences=sum(d['kind'] != 'register_contract_or_alias' for d in declarations),
+                   unique_authored_names=len(authored), direct_called_authored_names=len(called),
+                   direct_authored_calls=len(sites), noncall_authored_identifiers=len(noncalls),
+                   names_without_direct_call=len(authored - called),
+                   line_records=len(lines['records']), mapped_c_functions=len(definitions),
+                   line_status_counts=dict(sorted(Counter(s['line_metadata_status'] for s in sites).items())))
+    return dict(summary=summary, production_replacement=False, c_coverage_credit=0,
+                authored_byte_credit=0, review_status='unreviewed',
+                limitations=['Direct AST calls and LINNUM candidates are not emitted-instruction or boundary proofs.',
+                             'A missing direct call or line record does not establish that a declaration is un-emitted.',
+                             'Included-header function lines are not inferred from the engine module name.',
+                             'Every authored site still requires manual full-section byte/fixup review.'],
+                declarations=declarations, call_sites=sites, noncall_identifier_uses=noncalls,
+                names_without_direct_call=sorted(authored - called),
+                duplicate_names=[dict(name=name, declarations=[d['key'] for d in rows],
+                                      identical_text=len({d['sha256'] for d in rows}) == 1)
+                                 for name, rows in by_name.items() if len(rows) > 1],
+                runtime_qualification=runtime,
+                provenance=dict(line_object_sha256=sha256(blob).hexdigest(),
+                                line_input_manifest_sha256=sha256(manifest_bytes).hexdigest(),
+                                line_parser_sha256=sha256((Path(__file__).parent / 'omf_lines.py').read_bytes()).hexdigest()))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preprocessed', type=Path, required=True)
     parser.add_argument('--input-manifest', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--line-object', type=Path, help='Runtime-matched native /d1 object for unreviewed aux call-site candidates')
     args = parser.parse_args()
     report = verified_inventory(args.preprocessed.resolve(), args.input_manifest.resolve())
+    if args.line_object:
+        report['aux_line_map'] = aux_line_map(report, args.line_object.resolve(),
+                                             (args.preprocessed.resolve().parent / 'engine.c').read_bytes())
     args.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps(report['summary'], indent=2))
+    print(json.dumps(dict(syntax=report['summary'], aux=report.get('aux_line_map', {}).get('summary')), indent=2))
 
 
 if __name__ == '__main__':

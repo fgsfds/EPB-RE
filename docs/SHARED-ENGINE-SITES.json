@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-02T17:09:31.341993+00:00",
+  "status": "partial_manual_site_review",
+  "production_replacement": false,
+  "c_coverage_credit": 0,
+  "production_authored_byte_credit": 0,
+  "reviewed_authored_bytes_unregistered": 138,
+  "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
+  "compiled_object_sha256": "a36d1edbf1b7fbd6faaf78da1687e5494c5681b6529b47f3a8b909801d48f070",
+  "source_sha256": {
+    "engine.c": "a6129b40ab26e6415467e022c6a3fbfbbdbecd4435b75f56b1bc619a1bbed827",
+    "pragmas.h": "cbdee7faa51665e4ee9dd1726ed2daa15cc32e958f125965adc569a395caa945"
+  },
+  "declarations": {
+    "pragmas.h:14:scale": "418f1d8b45810d9256045267a26f0ad7481209a9e59e98ca112131d2719b9e7d",
+    "pragmas.h:254:dmulscale3": "0334f5bb8250b739f5c8823df817e068cc3635455b07e1f198eaa5f52c0aad2d",
+    "engine.c:335:nsqrtasm": "5bbe4ecc6a238f047f0bece955efe7d4e6b27d040d71e0e93d3da3d140bdcd3c"
+  },
+  "functions": [
+    {
+      "name": "getceilzofslope",
+      "offset": 108211,
+      "bytes": 222,
+      "code_sha256": "8c3ff161b4afb82d171c512a65fc28e805c5740bac6fd59ae1beb992af6a137e",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "shared_epilogue_offset": 73273,
+      "prologue_hex": "5156575583ec0452",
+      "frame": "24 bytes below entry ESP: saved ECX/ESI/EDI/EBP, four-byte local dx, four-byte saved dax. Every exit jumps to the same add-ESP-8/pop-four/RET epilogue; EBP is a sector offset, not a frame pointer."
+    },
+    {
+      "name": "getflorzofslope",
+      "offset": 108433,
+      "bytes": 222,
+      "code_sha256": "a77a26d8edf566ae5cb50429d7c5e3d42994944212fdcc9bfc6895c92e577526",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "shared_epilogue_offset": 73273,
+      "prologue_hex": "5156575583ec0452",
+      "frame": "24 bytes below entry ESP: saved ECX/ESI/EDI/EBP, four-byte local dx, four-byte saved dax. Every exit jumps to the same add-ESP-8/pop-four/RET epilogue; EBP is a sector offset, not a frame pointer."
+    }
+  ],
+  "spans": [
+    {
+      "function": "getceilzofslope",
+      "offset": 108310,
+      "bytes": "a9000000ff89c3750dc1eb0c668b0c5d00000000eb0bc1eb18668b0c5d00200000d3e888e9668b044500000000d3e8",
+      "length": 47,
+      "declaration": "engine.c:335:nsqrtasm",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7901,
+        "column": 7
+      },
+      "native_line_candidates": [
+        108366
+      ],
+      "instructions": [
+        {
+          "offset": 108310,
+          "mnemonic": "test",
+          "operands": "eax, 0xff000000"
+        },
+        {
+          "offset": 108315,
+          "mnemonic": "mov",
+          "operands": "ebx, eax"
+        },
+        {
+          "offset": 108317,
+          "mnemonic": "jne",
+          "operands": "0x1a72c"
+        },
+        {
+          "offset": 108319,
+          "mnemonic": "shr",
+          "operands": "ebx, 0xc"
+        },
+        {
+          "offset": 108322,
+          "mnemonic": "mov",
+          "operands": "cx, word ptr [ebx*2]"
+        },
+        {
+          "offset": 108330,
+          "mnemonic": "jmp",
+          "operands": "0x1a737"
+        },
+        {
+          "offset": 108332,
+          "mnemonic": "shr",
+          "operands": "ebx, 0x18"
+        },
+        {
+          "offset": 108335,
+          "mnemonic": "mov",
+          "operands": "cx, word ptr [ebx*2 + 0x2000]"
+        },
+        {
+          "offset": 108343,
+          "mnemonic": "shr",
+          "operands": "eax, cl"
+        },
+        {
+          "offset": 108345,
+          "mnemonic": "mov",
+          "operands": "cl, ch"
+        },
+        {
+          "offset": 108347,
+          "mnemonic": "mov",
+          "operands": "ax, word ptr [eax*2]"
+        },
+        {
+          "offset": 108355,
+          "mnemonic": "shr",
+          "operands": "eax, cl"
+        }
+      ],
+      "internal_branches": [
+        {
+          "from_offset": 108317,
+          "to_offset": 108332
+        },
+        {
+          "from_offset": 108330,
+          "to_offset": 108343
+        }
+      ],
+      "relocations": [
+        {
+          "relative_offset": 16,
+          "width": 4,
+          "location": 9,
+          "relative": false,
+          "frame": [
+            1,
+            2
+          ],
+          "target_method": 2,
+          "target_name": "_shlookup",
+          "displacement": 0
+        },
+        {
+          "relative_offset": 29,
+          "width": 4,
+          "location": 9,
+          "relative": false,
+          "frame": [
+            1,
+            2
+          ],
+          "target_method": 2,
+          "target_name": "_shlookup",
+          "displacement": 0
+        },
+        {
+          "relative_offset": 41,
+          "width": 4,
+          "location": 9,
+          "relative": false,
+          "frame": [
+            1,
+            2
+          ],
+          "target_method": 2,
+          "target_name": "_sqrtable",
+          "displacement": 0
+        }
+      ]
+    },
+    {
+      "function": "getceilzofslope",
+      "offset": 108388,
+      "bytes": "f7ea89c389f089d6f7ef01d811f20facd003",
+      "length": 18,
+      "declaration": "pragmas.h:254:dmulscale3",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7902,
+        "column": 6
+      },
+      "native_line_candidates": [
+        108406
+      ],
+      "instructions": [
+        {
+          "offset": 108388,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 108390,
+          "mnemonic": "mov",
+          "operands": "ebx, eax"
+        },
+        {
+          "offset": 108392,
+          "mnemonic": "mov",
+          "operands": "eax, esi"
+        },
+        {
+          "offset": 108394,
+          "mnemonic": "mov",
+          "operands": "esi, edx"
+        },
+        {
+          "offset": 108396,
+          "mnemonic": "imul",
+          "operands": "edi"
+        },
+        {
+          "offset": 108398,
+          "mnemonic": "add",
+          "operands": "eax, ebx"
+        },
+        {
+          "offset": 108400,
+          "mnemonic": "adc",
+          "operands": "edx, esi"
+        },
+        {
+          "offset": 108402,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 3"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "getceilzofslope",
+      "offset": 108418,
+      "bytes": "f7eaf7f9",
+      "length": 4,
+      "declaration": "pragmas.h:14:scale",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7903,
+        "column": 34
+      },
+      "native_line_candidates": [
+        108428
+      ],
+      "instructions": [
+        {
+          "offset": 108418,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 108420,
+          "mnemonic": "idiv",
+          "operands": "ecx"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "getflorzofslope",
+      "offset": 108532,
+      "bytes": "a9000000ff89c3750dc1eb0c668b0c5d00000000eb0bc1eb18668b0c5d00200000d3e888e9668b044500000000d3e8",
+      "length": 47,
+      "declaration": "engine.c:335:nsqrtasm",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7914,
+        "column": 7
+      },
+      "native_line_candidates": [
+        108588
+      ],
+      "instructions": [
+        {
+          "offset": 108532,
+          "mnemonic": "test",
+          "operands": "eax, 0xff000000"
+        },
+        {
+          "offset": 108537,
+          "mnemonic": "mov",
+          "operands": "ebx, eax"
+        },
+        {
+          "offset": 108539,
+          "mnemonic": "jne",
+          "operands": "0x1a80a"
+        },
+        {
+          "offset": 108541,
+          "mnemonic": "shr",
+          "operands": "ebx, 0xc"
+        },
+        {
+          "offset": 108544,
+          "mnemonic": "mov",
+          "operands": "cx, word ptr [ebx*2]"
+        },
+        {
+          "offset": 108552,
+          "mnemonic": "jmp",
+          "operands": "0x1a815"
+        },
+        {
+          "offset": 108554,
+          "mnemonic": "shr",
+          "operands": "ebx, 0x18"
+        },
+        {
+          "offset": 108557,
+          "mnemonic": "mov",
+          "operands": "cx, word ptr [ebx*2 + 0x2000]"
+        },
+        {
+          "offset": 108565,
+          "mnemonic": "shr",
+          "operands": "eax, cl"
+        },
+        {
+          "offset": 108567,
+          "mnemonic": "mov",
+          "operands": "cl, ch"
+        },
+        {
+          "offset": 108569,
+          "mnemonic": "mov",
+          "operands": "ax, word ptr [eax*2]"
+        },
+        {
+          "offset": 108577,
+          "mnemonic": "shr",
+          "operands": "eax, cl"
+        }
+      ],
+      "internal_branches": [
+        {
+          "from_offset": 108539,
+          "to_offset": 108554
+        },
+        {
+          "from_offset": 108552,
+          "to_offset": 108565
+        }
+      ],
+      "relocations": [
+        {
+          "relative_offset": 16,
+          "width": 4,
+          "location": 9,
+          "relative": false,
+          "frame": [
+            1,
+            2
+          ],
+          "target_method": 2,
+          "target_name": "_shlookup",
+          "displacement": 0
+        },
+        {
+          "relative_offset": 29,
+          "width": 4,
+          "location": 9,
+          "relative": false,
+          "frame": [
+            1,
+            2
+          ],
+          "target_method": 2,
+          "target_name": "_shlookup",
+          "displacement": 0
+        },
+        {
+          "relative_offset": 41,
+          "width": 4,
+          "location": 9,
+          "relative": false,
+          "frame": [
+            1,
+            2
+          ],
+          "target_method": 2,
+          "target_name": "_sqrtable",
+          "displacement": 0
+        }
+      ]
+    },
+    {
+      "function": "getflorzofslope",
+      "offset": 108610,
+      "bytes": "f7ea89c389f089d6f7ef01d811f20facd003",
+      "length": 18,
+      "declaration": "pragmas.h:254:dmulscale3",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7915,
+        "column": 6
+      },
+      "native_line_candidates": [
+        108628
+      ],
+      "instructions": [
+        {
+          "offset": 108610,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 108612,
+          "mnemonic": "mov",
+          "operands": "ebx, eax"
+        },
+        {
+          "offset": 108614,
+          "mnemonic": "mov",
+          "operands": "eax, esi"
+        },
+        {
+          "offset": 108616,
+          "mnemonic": "mov",
+          "operands": "esi, edx"
+        },
+        {
+          "offset": 108618,
+          "mnemonic": "imul",
+          "operands": "edi"
+        },
+        {
+          "offset": 108620,
+          "mnemonic": "add",
+          "operands": "eax, ebx"
+        },
+        {
+          "offset": 108622,
+          "mnemonic": "adc",
+          "operands": "edx, esi"
+        },
+        {
+          "offset": 108624,
+          "mnemonic": "shrd",
+          "operands": "eax, edx, 3"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    },
+    {
+      "function": "getflorzofslope",
+      "offset": 108640,
+      "bytes": "f7eaf7f9",
+      "length": 4,
+      "declaration": "pragmas.h:14:scale",
+      "source_call": {
+        "file": "engine.c",
+        "line": 7916,
+        "column": 32
+      },
+      "native_line_candidates": [
+        108650
+      ],
+      "instructions": [
+        {
+          "offset": 108640,
+          "mnemonic": "imul",
+          "operands": "edx"
+        },
+        {
+          "offset": 108642,
+          "mnemonic": "idiv",
+          "operands": "ecx"
+        }
+      ],
+      "internal_branches": [],
+      "relocations": []
+    }
+  ],
+  "shared_epilogue": {
+    "offset": 73273,
+    "bytes": "83c4085d5f5e59c3"
+  },
+  "helper_contracts": {
+    "nsqrtasm": {
+      "inputs": "Full initialized EAX word; shlookup must have the values established by initksqrt.",
+      "bounds_proof": "For low-24-bit inputs, EBX=input>>12 is 0..4095. For high inputs EBX=input>>24 is 1..255 and the second lookup adds 4096 entries. With k=0 for index 0 and floor(log4(index))+1 otherwise, low table CL=2*k, CH=10-k; high table CL=2*(k+6), CH=10-(k+6). First shifted EAX is at most 4095 on both paths, so sqrtable[4096] stays in bounds and EAX high 16 bits are zero. MOV AX therefore initializes the full result, then final SHR returns 0..65535. All hardware counts are 0..20 (first) and 0..10 (last).",
+      "clobbers": "EAX/EBX/ECX exactly as declared; EDX/ESI/EDI/EBP and ESP unchanged. Three complete table fixups lie inside each 47-byte span; both branch targets remain inside the span.",
+      "caller_status": "Engine initialization ordering and lookup-table state still require integration proof. This conditional helper contract is not whole-engine acceptance."
+    },
+    "dmulscale3": {
+      "inputs": "Initialized EAX=dx, EDX=wrapped(day-wall.y), ESI=wrapped(-dy), EDI=wrapped(dax-wall.x).",
+      "operation": "Two signed 32x32 products; ADD/ADC combine their 64-bit words modulo 2^64, then SHRD returns bits 3..34 in EAX. EBX/EDX/ESI are clobbered, ECX/EDI/EBP/ESP preserved. ECX retains the square-root result shifted by five."
+    },
+    "scale": {
+      "inputs": "EAX is sign-extended heinum, EDX the initialized determinant result, ECX the nonzero shifted square-root result.",
+      "operation": "Signed IMUL followed by IDIV; normal-path EAX quotient/EDX remainder are initialized. Original nonzero-divisor and representable-quotient domain is retained; geometry/caller proof of the quotient bound remains open."
+    }
+  },
+  "limitations": [
+    "Only six manually inspected spans in two functions are reviewed here. Other engine sites remain unreviewed.",
+    "This is not the production inline_assembly schema and cannot grant C or authored-byte attribution.",
+    "Complete original sections, globals, BSS and both linked placements are separately qualified.",
+    "Native line candidates include surrounding C setup and are not used as authored boundaries."
+  ]
+}

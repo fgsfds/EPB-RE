@@ -53,8 +53,8 @@
       "segmented_pointer_syntax_only": 2
     }
   },
-  "observed_utc": "2026-12-02T16:40:12+00:00",
-  "original_inventory_sha256": "47c104bd0a7066f23915e55d5b4b3493b1b434d16b6e86953535cfd7b8468280",
+  "observed_utc": "2026-12-02T17:15:52+00:00",
+  "original_inventory_sha256": "3ce2526d8ed2de200b9ccb786a10e25c1c0f262dbb6ee0ff9e61878e84d8445d",
   "provenance": {
     "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
     "source_blobs": {
@@ -66,7 +66,7 @@
       "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
     },
     "original_input_manifest_sha256": "9d72c428be10c7820601e4aab6ce47530668aad578cc3098bbc6c39abde2a216",
-    "auditor_sha256": "0c5aa1fc1a5c1545508b139a6d120cc733bdfa3997b272c01a2a10828a0ad092"
+    "auditor_sha256": "128a48a720d5fb00e46547f967a16ff0bfa16c47dd4dd902ac03f26bf9298773"
   },
   "functions": [
     {
@@ -2704,5 +2704,336 @@
       "Native multiply/divide/square-root auxiliary contracts and division quotient domains remain unreviewed; unchanged assembly is not C credit.",
       "Other engine functions still require arithmetic and memory review before registration."
     ]
+  },
+  "retained_inventory": "work/engine-audit/final-inline-map.json",
+  "auxiliary_review": {
+    "summary": {
+      "aux_occurrences": 245,
+      "unique_aux_names": 243,
+      "authored_occurrences": 202,
+      "unique_authored_names": 200,
+      "direct_called_authored_names": 104,
+      "direct_authored_calls": 1046,
+      "noncall_authored_identifiers": 0,
+      "names_without_direct_call": 96,
+      "line_records": 5175,
+      "mapped_c_functions": 140,
+      "line_status_counts": {
+        "candidate_offsets_only": 725,
+        "included_header_file_not_identified_by_d1": 40,
+        "no_matching_line_record_not_proof_of_absence": 281
+      }
+    },
+    "production_replacement": false,
+    "c_coverage_credit": 0,
+    "authored_byte_credit": 0,
+    "review_status": "unreviewed",
+    "limitations": [
+      "Direct AST calls and LINNUM candidates are not emitted-instruction or boundary proofs.",
+      "A missing direct call or line record does not establish that a declaration is un-emitted.",
+      "Included-header function lines are not inferred from the engine module name.",
+      "Every authored site still requires manual full-section byte/fixup review."
+    ],
+    "duplicate_names": [
+      {
+        "name": "setvmode",
+        "declarations": [
+          "pragmas.h:1378:setvmode",
+          "ves2.h:91:setvmode"
+        ],
+        "identical_text": true
+      },
+      {
+        "name": "copybufbyte",
+        "declarations": [
+          "pragmas.h:1463:copybufbyte",
+          "ves2.h:95:copybufbyte"
+        ],
+        "identical_text": true
+      }
+    ],
+    "names_without_direct_call": [
+      "__doalloca",
+      "boundmulscale",
+      "chainblit",
+      "deltatime1mhz",
+      "divmod",
+      "divscale1",
+      "divscale10",
+      "divscale11",
+      "divscale13",
+      "divscale17",
+      "divscale2",
+      "divscale22",
+      "divscale23",
+      "divscale25",
+      "divscale27",
+      "divscale29",
+      "divscale3",
+      "divscale31",
+      "divscale4",
+      "divscale5",
+      "divscale6",
+      "divscale7",
+      "divscale8",
+      "divscale9",
+      "dmulscale",
+      "dmulscale1",
+      "dmulscale11",
+      "dmulscale13",
+      "dmulscale19",
+      "dmulscale20",
+      "dmulscale21",
+      "dmulscale22",
+      "dmulscale23",
+      "dmulscale26",
+      "dmulscale27",
+      "dmulscale29",
+      "dmulscale30",
+      "dmulscale31",
+      "dmulscale4",
+      "dmulscale5",
+      "dmulscale7",
+      "drawpixels",
+      "drawpixelses",
+      "gettime1mhz",
+      "inittimer1mhz",
+      "kmax",
+      "kmin",
+      "moddiv",
+      "mul3",
+      "mul9",
+      "mulscale17",
+      "mulscale22",
+      "mulscale25",
+      "mulscale26",
+      "mulscale29",
+      "mulscale3",
+      "mulscale7",
+      "readtimer",
+      "sqr",
+      "swap64bit",
+      "swapbuf4",
+      "tmulscale1",
+      "tmulscale10",
+      "tmulscale11",
+      "tmulscale12",
+      "tmulscale13",
+      "tmulscale14",
+      "tmulscale15",
+      "tmulscale16",
+      "tmulscale17",
+      "tmulscale18",
+      "tmulscale19",
+      "tmulscale2",
+      "tmulscale20",
+      "tmulscale21",
+      "tmulscale22",
+      "tmulscale23",
+      "tmulscale24",
+      "tmulscale25",
+      "tmulscale26",
+      "tmulscale27",
+      "tmulscale28",
+      "tmulscale29",
+      "tmulscale3",
+      "tmulscale30",
+      "tmulscale31",
+      "tmulscale32",
+      "tmulscale4",
+      "tmulscale5",
+      "tmulscale6",
+      "tmulscale7",
+      "tmulscale8",
+      "tmulscale9",
+      "umax",
+      "umin",
+      "uninittimer1mhz"
+    ],
+    "provenance": {
+      "line_object_sha256": "18eb5d9d7e11a1763581d7401058c9c9d002b8da2f3a1b1c52c43c2068cdea6c",
+      "line_input_manifest_sha256": "fbd7e116658ecc5ac1513d1400e5caf3d2d61c9aeb94547562dbeee5166d126d",
+      "line_parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f"
+    },
+    "manual_site_ledger": "SHARED-ENGINE-SITES.json",
+    "manual_sites_sha256": "8be2ca604e027cf1dc2bf09bec61cf7e0d93b71b1425aa7aee7d267246f77797"
+  },
+  "line_info_qualification": {
+    "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
+    "compiled_sha256": "18eb5d9d7e11a1763581d7401058c9c9d002b8da2f3a1b1c52c43c2068cdea6c",
+    "publics": 355,
+    "externals": 480,
+    "omf_fixups": 6367,
+    "targets": {
+      "retail-1.0": [
+        {
+          "section": 1,
+          "address": 379918,
+          "bytes": 119771,
+          "le_sites": 5788,
+          "payload_sha256": "d3ea514bcb9cf3d96f3f1f017ec7cca4cf90fda839e2c4b9ee022a82097cf782"
+        },
+        {
+          "section": 2,
+          "address": 802124,
+          "bytes": 340,
+          "le_sites": 0,
+          "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+        },
+        {
+          "section": 4,
+          "address": 827920,
+          "bytes": 464,
+          "le_sites": 0,
+          "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+        }
+      ],
+      "update": [
+        {
+          "section": 1,
+          "address": 368846,
+          "bytes": 119771,
+          "le_sites": 5788,
+          "payload_sha256": "416594bacbf2a94fb35b82ac8d71214d6fda3c41acebb2896b8cf8521abc8fc6"
+        },
+        {
+          "section": 2,
+          "address": 802160,
+          "bytes": 340,
+          "le_sites": 0,
+          "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+        },
+        {
+          "section": 4,
+          "address": 828072,
+          "bytes": 464,
+          "le_sites": 0,
+          "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "name": "_TEXT",
+        "cls": "CODE",
+        "bytes": 119771,
+        "sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b"
+      },
+      {
+        "name": "CONST",
+        "cls": "DATA",
+        "bytes": 340,
+        "sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+      },
+      {
+        "name": "CONST2",
+        "cls": "DATA",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "_DATA",
+        "cls": "DATA",
+        "bytes": 464,
+        "sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+      },
+      {
+        "name": "_BSS",
+        "cls": "BSS",
+        "bytes": 1175469,
+        "sha256": "ae10fa273f51f7be6c9570bcf9f31507864da43894fe3fa61a712f9fb1bf73ce"
+      }
+    ],
+    "owned_storage": {
+      "retail-1.0": [
+        {
+          "section": 2,
+          "name": "CONST",
+          "cls": "DATA",
+          "bytes": 340,
+          "object": 3,
+          "object_offset": 15692,
+          "definitions": 0,
+          "bound_native_definitions": 0
+        },
+        {
+          "section": 4,
+          "name": "_DATA",
+          "cls": "DATA",
+          "bytes": 464,
+          "object": 3,
+          "object_offset": 41488,
+          "definitions": 48,
+          "bound_native_definitions": 48
+        },
+        {
+          "section": 5,
+          "name": "_BSS",
+          "cls": "BSS",
+          "bytes": 1175469,
+          "object": 3,
+          "object_offset": 1209828,
+          "definitions": 285,
+          "bound_native_definitions": 273
+        }
+      ],
+      "update": [
+        {
+          "section": 2,
+          "name": "CONST",
+          "cls": "DATA",
+          "bytes": 340,
+          "object": 3,
+          "object_offset": 15728,
+          "definitions": 0,
+          "bound_native_definitions": 0
+        },
+        {
+          "section": 4,
+          "name": "_DATA",
+          "cls": "DATA",
+          "bytes": 464,
+          "object": 3,
+          "object_offset": 41640,
+          "definitions": 48,
+          "bound_native_definitions": 48
+        },
+        {
+          "section": 5,
+          "name": "_BSS",
+          "cls": "BSS",
+          "bytes": 1175469,
+          "object": 3,
+          "object_offset": 1805556,
+          "definitions": 285,
+          "bound_native_definitions": 273
+        }
+      ]
+    },
+    "observed_utc": "2026-12-02T17:08:00.798046+00:00",
+    "inputs_sha256": "fbd7e116658ecc5ac1513d1400e5caf3d2d61c9aeb94547562dbeee5166d126d",
+    "line_info": {
+      "modules": [
+        "C:\\engine.c"
+      ],
+      "records": 5175,
+      "metadata_sha256": "51d9b93e5eee312e7e16d757c9cf3348d5aad40f7fd93274b8576809da28ca13",
+      "parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f",
+      "authored_byte_credit": 0,
+      "limitations": [
+        "Module-level line metadata is not an instruction boundary or assembly provenance proof.",
+        "Included-header source-file attribution is not inferred.",
+        "Duplicate line/offset records are retained, not resolved by guessing."
+      ]
+    },
+    "word_model": {
+      "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
+      "object_sha256": "770fae3e92de4cf0b631f7850051fbf429091b9c450097a5d9de41d3af7bdea8",
+      "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
+      "code_hex": "c3",
+      "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
+    },
+    "production_replacement": false,
+    "c_coverage_credit": 0
   }
 }

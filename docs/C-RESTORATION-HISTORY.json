@@ -2165,6 +2165,55 @@
       "eta_window_c_bytes_both_releases": 182,
       "eta_window_expansion_reason": "Three latest research intervals have zero C gain; expanded backward through the latest positive conversion interval.",
       "evidence": "SHARED-ENGINE-REVIEW.json; 29 scoped expression rows in seven functions and an independent signed32 compiler proof preserve the complete engine; no production C credit."
+    },
+    {
+      "observed_utc": "2026-12-02T17:18:49+00:00",
+      "kind": "research_checkpoint",
+      "c_bytes_both_releases": 21861,
+      "targets": {
+        "retail-1.0": {
+          "assembly": 317176,
+          "data_or_padding": 5304,
+          "c": 10932,
+          "opaque_code": 319164,
+          "authored_inline_assembly": 150,
+          "c_from_omf": 8749,
+          "source_owned_instruction_bytes": 328258,
+          "code_and_opaque_bytes": 647422,
+          "assembly_percent_of_source_owned": 96.669693,
+          "assembly_percent_of_code_and_opaque": 49.013781,
+          "opaque_percent": 49.297676
+        },
+        "update": {
+          "assembly": 306299,
+          "data_or_padding": 5139,
+          "c": 10929,
+          "opaque_code": 319164,
+          "authored_inline_assembly": 152,
+          "c_from_omf": 8776,
+          "source_owned_instruction_bytes": 317380,
+          "code_and_opaque_bytes": 636544,
+          "assembly_percent_of_source_owned": 96.556494,
+          "assembly_percent_of_code_and_opaque": 48.142941,
+          "opaque_percent": 50.140132
+        }
+      },
+      "validation_input_snapshot_sha256": "b3fd3f237afec8bae290e9c44dc5415623047dd7fd08c3819d7659557643278f",
+      "previous_batch_seconds": 2317.0,
+      "new_c_bytes_both_releases": 0,
+      "new_c_from_omf_both_releases": 0,
+      "native_assembly_bytes_removed_both_releases": 0,
+      "new_authored_inline_bytes_both_releases": 0,
+      "latest_interval_whole_code_projection_active_days": null,
+      "latest_interval_projection_reason": "Zero newly registered C bytes; no finite latest-interval slope.",
+      "rolling_whole_code_projection_active_days": 597.9,
+      "eta_window_intervals": 5,
+      "eta_anchor_utc": "2026-12-02T00:50:00+00:00",
+      "eta_window_seconds": 7449.0,
+      "eta_window_excluded_pause_seconds": 51880.0,
+      "eta_window_c_bytes_both_releases": 182,
+      "eta_window_expansion_reason": "Expanded past zero-credit research intervals through the latest positive conversion interval.",
+      "evidence": "SHARED-ENGINE-REVIEW.json and SHARED-ENGINE-SITES.json; matched native line/call map and six manually reviewed spans, with no production C or authored-byte credit."
     }
   ],
   "first_batch_seconds": 475.0,

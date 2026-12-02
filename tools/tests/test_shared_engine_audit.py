@@ -154,6 +154,50 @@ class SharedEngineAuditTests(unittest.TestCase):
             self.assertEqual(determinant ^ (y2 % modulus),
                              ((x1 * y2 - x2 * y1) % modulus) ^ (y2 % modulus))
 
+    @unittest.skipUnless(PARSER, 'Optional research parser is not installed')
+    def test_aux_identifiers_distinguish_calls_addresses_and_duplicate_occurrences(self):
+        raw = (b'#line 1 "a.h"\n#pragma aux op = "cli";\n'
+               b'#line 1 "b.h"\n#pragma aux op = "cli";\n'
+               b'#line 9 "engine.c"\nvoid g(void) { op(); callback(op); }\n')
+        report = audit.inventory(raw)
+        self.assertEqual(len(report['pragmas']), 2)
+        self.assertEqual([u['kind'] for u in report['aux_identifier_uses']],
+                         ['direct_call', 'noncall_identifier'])
+        self.assertTrue(all(u['name'] == 'op' for u in report['aux_identifier_uses']))
+
+    def test_aux_line_candidates_do_not_infer_header_source_or_emitted_bytes(self):
+        from hashlib import sha256
+        report = dict(functions=[dict(name='h', location={'file': 'header.h'}),
+                                 dict(name='g', location={'file': 'engine.c'})],
+                      pragmas=[dict(kind='aux', name='op', text='#pragma aux op = "cli";',
+                                    location={'file': 'a.h', 'line': 1}, sha256='a'*64)],
+                      aux_identifier_uses=[dict(name='op', kind='direct_call', function='h',
+                                               location={'file': 'header.h', 'line': 4}),
+                                           dict(name='op', kind='direct_call', function='g',
+                                                location={'file': 'engine.c', 'line': 9})])
+        lines = dict(modules=['C:\\engine.c'], records=[dict(segment=1, line=4, offset=0),
+                                                  dict(segment=1, line=9, offset=4)])
+        with TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            obj = root / 'engine.obj'
+            obj.write_bytes(b'object')
+            (root / 'engine.c').write_bytes(b'source')
+            (root / 'inputs.json').write_text(json.dumps(dict(flags='/4r /d1',
+                files={'engine.c': sha256(b'source').hexdigest()})))
+            with patch('shared_engine_safety.apply', return_value=(b'source', [])), \
+                 patch.object(audit.qualification, 'compare', return_value={}), \
+                 patch('omf_lines.read_line_records', return_value=lines), \
+                 patch('omf_sections.read_object', return_value=(
+                     [None, {'cls': 'CODE', 'data': bytearray(8)}], [(1, 0, 'h_'), (1, 4, 'g_')])):
+                result = audit.aux_line_map(report, obj, b'original')
+            self.assertEqual(result['call_sites'][0]['candidate_line_offsets'], [])
+            self.assertEqual(result['call_sites'][0]['line_metadata_status'],
+                             'included_header_file_not_identified_by_d1')
+            self.assertEqual(result['call_sites'][1]['candidate_line_offsets'], [4])
+            self.assertEqual(result['c_coverage_credit'], 0)
+            self.assertEqual(result['authored_byte_credit'], 0)
+            self.assertTrue(all(s['review_status']=='unreviewed' for s in result['call_sites']))
+
     def test_changed_or_escaping_inputs_fail_before_parsing(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

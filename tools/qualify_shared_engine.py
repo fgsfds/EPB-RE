@@ -135,9 +135,11 @@ def main():
     parser.add_argument('--sources', type=Path, required=True)
     parser.add_argument('--headers', type=Path, required=True)
     parser.add_argument('--build', type=Path)
+    parser.add_argument('--line-info', action='store_true', help='Emit runtime-matched native d1 line records for manual research')
     parser.add_argument('--defined-arithmetic', action='store_true',
                         help='Apply reviewed research rewrites before full object comparison')
     args = parser.parse_args()
+    flags = FLAGS + (' /d1' if args.line_info else '')
     source = source_inputs(args.sources.resolve())
     headers = args.headers.resolve()
     if not (headers / 'STDIO.H').is_file():
@@ -166,12 +168,12 @@ def main():
     files = {p.relative_to(build).as_posix(): rb.digest(p)
              for p in build.rglob('*') if p.is_file()}
     provenance = dict(revision=REVISION, source_blobs=SOURCE_BLOBS, tools=identity,
-                      flags=FLAGS, files=files, driver_sha256=rb.digest(__file__),
+                      flags=flags, files=files, driver_sha256=rb.digest(__file__),
                       semantic_changes=changes)
     if changes:
         provenance['safety_adapter_sha256'] = rb.digest(rb.TOOLS / 'shared_engine_safety.py')
     rb.write_json(build / 'inputs.json', provenance)
-    units = ([rb.Unit('wordmod', 'wordmod', FLAGS)] if changes else []) + [rb.Unit('engine', 'engine', FLAGS)]
+    units = ([rb.Unit('wordmod', 'wordmod', flags)] if changes else []) + [rb.Unit('engine', 'engine', flags)]
     rb.run_compiler_batch(build, units, dosbox)
     for unit in units:
         log = (build / (unit.name + '.log')).read_text(errors='replace')
@@ -180,6 +182,14 @@ def main():
     if any(rb.digest(build / name) != digest for name, digest in files.items()):
         raise ValueError('Compiler inputs changed during qualification')
     report = compare(build / 'engine.obj')
+    if args.line_info:
+        from omf_lines import read_line_records
+        lines = read_line_records((build / 'engine.obj').read_bytes())
+        rb.write_json(build / 'line-records.json', lines)
+        report['line_info'] = dict(modules=lines['modules'], records=len(lines['records']),
+                                   metadata_sha256=rb.digest(build / 'line-records.json'),
+                                   parser_sha256=rb.digest(rb.TOOLS / 'omf_lines.py'),
+                                   authored_byte_credit=0, limitations=lines['limitations'])
     if changes:
         report['word_model'] = verify_word_model(build)
     report.update(observed_utc=datetime.now(timezone.utc).isoformat(),

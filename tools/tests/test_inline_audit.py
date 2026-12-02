@@ -59,6 +59,19 @@ class InlineAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'inventory'):
             self.verify(p)
 
+    def test_legacy_eof_and_continuation_are_conservatively_assembly(self):
+        for source in ('#pragma aux f = "cli"\n', '#pragma aux f = OPCODES',
+                       '#pragma aux f \\\n= "cli"\\\nmodify exact []\n',
+                       '#pragma aux f \\\r\n= "cli"\\\r\nmodify exact []\r\n'):
+            with self.subTest(source=source):
+                self.assertTrue(ia.has_inline(source))
+                with self.assertRaises(ValueError):
+                    ia.declarations({'src/unit.c': source.encode()})
+                self.assertEqual(coverage.omf_counts(self.p, 12, inline=ia.has_inline(source)),
+                                 {'inline_or_mixed_upper_bound': 11, 'data_or_padding': 1})
+        self.assertFalse(ia.has_inline('#pragma aux id = parm [eax] value [eax] modify exact []\nchar *s="text";\n'))
+        self.assertFalse(ia.has_inline('char *s="#pragma aux f = OPCODES";\n'))
+
     def test_unknown_syntax_cannot_claim_an_audit(self):
         for text in (b'#pragma aux f = OPCODES;', b'#pragma aux f = 0xfa;',
                      b'void f() { __asm { cli } }',
