@@ -3058,7 +3058,7 @@
       "evidence": "148 source rows across22 functions;22 new setview/dosetaspect arithmetic rows including active SUPERBUILD threshold. setaspect has no ordinary arithmetic;four helpers reviewed. All5 engine sections/473 definitions/480 externals/6367 fixups/storage/both placements exact. Sixteen helper spans/104 bytes add up to53 spans/652 bytes in fourteen functions plus five zero-authored bodies. Native divides/faults, table/counter ranges and two-stage shared return reviewed. One anonymous global overlay probe rejected E1026, process terminated; no storage change. Full85 tests,both production hashes and doctor pass;zero C credit."
     },
     {
-      "observed_utc": "2026-12-02T23:22:28+00:00",
+      "observed_utc": "2026-12-02T23:24:52+00:00",
       "kind": "production_conversion",
       "c_bytes_both_releases": 22845,
       "targets": {
@@ -3089,22 +3089,22 @@
           "opaque_percent": 50.049643
         }
       },
-      "validation_input_snapshot_sha256": "be531b06982572710cc65f2c59a2b0cdc885c8239baa141e4f8149ec7767b3ae",
-      "previous_batch_seconds": 593.0,
+      "validation_input_snapshot_sha256": "3dd71f6a7b117814c311689ae2740cf6ac12ee27e256a89fff7353695770a781",
+      "previous_batch_seconds": 737.0,
       "new_c_bytes_both_releases": 48,
       "new_c_from_omf_both_releases": 48,
       "native_assembly_bytes_removed_both_releases": 0,
       "new_authored_inline_bytes_both_releases": 0,
       "opaque_code_bytes_replaced_both_releases": 48,
-      "latest_interval_whole_code_projection_active_days": 180.3,
+      "latest_interval_whole_code_projection_active_days": 224.1,
       "latest_interval_projection_reason": "Complete24-byte abort/terminate CODE restored to compiler C per release; no authored instructions.",
-      "rolling_whole_code_projection_active_days": 570.5,
+      "rolling_whole_code_projection_active_days": 614.3,
       "eta_window_intervals": 3,
       "eta_anchor_utc": "2026-12-02T22:51:12+00:00",
-      "eta_window_seconds": 1876.0,
+      "eta_window_seconds": 2020.0,
       "eta_window_excluded_pause_seconds": 0,
       "eta_window_c_bytes_both_releases": 48,
-      "evidence": "rtabort: complete24-byte CODE, two entries at0/6, three normalized CODE fixups and two LE sites per release. Returning indirect hook falls through to termination; real fatal EAX/EDX clobber and returning debugger path preserved. Original23-byte message pinned, relocated4-byte callback vector remains in original runtime DATA owner.85 tests, both executable hashes and doctor pass. No authored bytes or data/padding C credit."
+      "evidence": "rtabort: complete24-byte CODE, two entries at0/6, three normalized CODE fixups and two LE sites per release. Returning indirect hook falls through to termination; real fatal EAX/EDX clobber and returning debugger path preserved. Original23-byte message pinned, relocated4-byte callback vector remains in original runtime DATA owner.85 tests, both executable hashes and doctor pass. No authored bytes or data/padding C credit. Final declaration matches the real fatal helper signed int status; exact probes and full85-test/hash validation rerun after correction."
     }
   ],
   "first_batch_seconds": 475.0,

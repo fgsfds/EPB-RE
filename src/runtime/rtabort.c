@@ -11,7 +11,7 @@
  * __terminate saves/restores EDX around status255 and the original message.
  * There are no uninitialized-register selectors or authored instructions.
  */
-extern void __fatal_runtime_error(const char *,unsigned);
+extern void __fatal_runtime_error(const char *,int);
 #pragma aux __fatal_runtime_error parm [eax][edx] modify exact [eax edx];
 void __terminate(void);
 #pragma aux __terminate modify exact [eax];
