@@ -32,6 +32,7 @@ Integer/address conversion modules establish the pinned flat32 representation on
 
 ## Duke and AudioLib
 
+- [MACT vector counterpart](https://github.com/abedegno/duke3d-1.3d/blob/69037cb710a2017f55da983754fc72e225789cc0/src/mact/vector/vector-counterpart.c.txt), Git blob `3ee0423da1c94ebeedbeba8e3d0cd6ddeb223b2f`: modern GPL reconstruction, not historical VECTOR.C. Its documented optimization profile enabled ordinary C inlining for EPB; the accepted adaptation and ABI contracts are in [vector.c](../src/math/vector.c).
 - [vanilla_duke3D](https://github.com/fabiensanglard/vanilla_duke3D/tree/05ba48edb2da5b3256736039b03a853e1ea0ceef), revision `05ba48edb2da5b3256736039b03a853e1ea0ceef`: eight compared Build bodies (including getangle, inside, updatesector, slope queries and sprite insertion/deletion) match Redneck after comment/whitespace removal. No EPB whole-file equivalence is implied.
 - [Preserved Duke source](https://github.com/videogamepreservation/dukenukem3d/tree/ef609159bd352985a0c63734a11241d86c873fe5), revision `ef609159bd352985a0c63734a11241d86c873fe5`: MPU401.C and DPMI.C informed accepted modules. Exact donor identities, notices and GPL attribution live in [src/audio/SOURCE.md](../src/audio/SOURCE.md).
 - Same Duke revision, `audiolib/SOURCE/DMA.C` and DMA.H: blobs `6a05872c30f98f8dcca61d9eb3b8f0dd547b268a` / `f68d4ea2e5818f420e631ac60c76691479cd4118`. Port table matches; complete setup/count scheduling still fails. Keep donor licenses on any import.

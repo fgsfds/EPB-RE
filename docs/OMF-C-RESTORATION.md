@@ -31,6 +31,7 @@ The [registry](../tools/data/restoration-units.json) is authoritative for origin
 | [Debugger entry](../src/runtime/rtdebug.c) | Far-pointer offset/selector extraction is C. Keep the WVIDEO marker and balanced breakpoint stack protocol together; the flag's original one-byte DATA is pinned in place. |
 | [Abort](../src/runtime/rtabort.c) | A returning indirect hook falls into terminate; explicit C helper call produces that fallthrough. Fatal status is int and the helper changes EAX/EDX. Terminate restores EDX. Original relocated callback DATA stays in remaining_runtime SECTION26; message CONST is pinned. |
 | [DOS file wrappers](../src/runtime/rtdfile.c) | Official int handles/int* output/unsigned status; initialized command union produces AH. Keep carry-consuming error conversion atomic with INT. Open preserves its conditional nullable DWORD store and native upper-word behavior; no mode/handle guards. |
+| [Double-vector math](../src/math/vector.c) | Ordinary compiler inlining and grouped real rotation temporaries reproduce the complete native module; preserve x87 operation order, aliases and discarded errno calls. |
 
 ## Remaining authored boundaries
 
