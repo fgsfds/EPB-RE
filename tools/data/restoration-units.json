@@ -9494,5 +9494,440 @@
         }
       }
     }
+  },
+  {
+    "name": "mactutil",
+    "source": "game/mactutil",
+    "flags": "/omaxnet /zp4 /5r /s /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "a21a1600b6dfd1c0e88a16a29c220c2fb943d5992cf300e362d921c2b047929d",
+          "section": 1
+        },
+        "address": 637600,
+        "section": 1,
+        "bindings": {
+          "_ShutDown": [
+            3,
+            78432
+          ],
+          "@segment:_DATA": [
+            3,
+            78432
+          ],
+          "vprintf_": [
+            1,
+            608195
+          ],
+          "@segment:CONST": [
+            3,
+            25156
+          ],
+          "printf_": [
+            1,
+            599940
+          ],
+          "exit_": [
+            1,
+            600430
+          ],
+          "@segment:_TEXT": [
+            1,
+            572064
+          ],
+          "__argv": [
+            3,
+            82016
+          ],
+          "strtok_": [
+            1,
+            606602
+          ],
+          "stricmp_": [
+            1,
+            604952
+          ],
+          "__argc": [
+            3,
+            82012
+          ],
+          "Error_": [
+            1,
+            572076
+          ],
+          "ParseHex_": [
+            1,
+            572316
+          ],
+          "atol_": [
+            1,
+            600708
+          ],
+          "_Switch": [
+            3,
+            2625580
+          ],
+          "_Base": [
+            3,
+            2625568
+          ],
+          "@segment:_BSS": [
+            3,
+            2625568
+          ],
+          "_Width": [
+            3,
+            2625576
+          ],
+          "_Comp": [
+            3,
+            2625572
+          ],
+          "newsift_down_": [
+            1,
+            572816
+          ],
+          "malloc_": [
+            1,
+            604404
+          ],
+          "_msize_": [
+            1,
+            608212
+          ],
+          "realloc_": [
+            1,
+            608221
+          ],
+          "free_": [
+            1,
+            604631
+          ]
+        },
+        "instruction_ranges": [
+          [
+            4,
+            6
+          ],
+          [
+            12,
+            98
+          ],
+          [
+            112,
+            137
+          ],
+          [
+            252,
+            143
+          ],
+          [
+            396,
+            44
+          ],
+          [
+            440,
+            25
+          ],
+          [
+            468,
+            77
+          ],
+          [
+            548,
+            201
+          ],
+          [
+            752,
+            100
+          ],
+          [
+            852,
+            34
+          ],
+          [
+            888,
+            5
+          ],
+          [
+            896,
+            36
+          ],
+          [
+            932,
+            29
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          },
+          {
+            "section": 4,
+            "omf_section": 4
+          }
+        ],
+        "bss_sections": [
+          {
+            "section": 5,
+            "omf_section": 5
+          }
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/game/mactutil.c": "255181f3bc61db598dc3327b24c0cee427bd452931a68a8c4449cfcccf75151d"
+          },
+          "declarations": {
+            "src/game/mactutil.c:divide_width": "36fac54392297afdfc98a9e7d872f3521204f0bf8fece7834a0fa7d85ca22080",
+            "src/game/mactutil.c:call_compare": "a048870c5ae904fa7ba9c588b5769086cc9f7c9e5fea5f56d7fbab10ec2fba15",
+            "src/game/mactutil.c:call_switch": "8e6cf1a00d7da917729a0f535bd330b97ea873f6143905ea4a0db63ad656afe4"
+          },
+          "code_sha256": "acee03921fa616456cead41e1bdfac992b68cd0628f42a1125c1cfcdd58c6673",
+          "ranges": [
+            {
+              "offset": 581,
+              "bytes": "89d0c1fa1ff7fb",
+              "declaration": "src/game/mactutil.c:divide_width"
+            },
+            {
+              "offset": 692,
+              "bytes": "ff1500000000",
+              "declaration": "src/game/mactutil.c:call_switch"
+            },
+            {
+              "offset": 792,
+              "bytes": "ff1500000000",
+              "declaration": "src/game/mactutil.c:call_compare"
+            },
+            {
+              "offset": 818,
+              "bytes": "ff1500000000",
+              "declaration": "src/game/mactutil.c:call_compare"
+            },
+            {
+              "offset": 838,
+              "bytes": "ff1500000000",
+              "declaration": "src/game/mactutil.c:call_switch"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "a21a1600b6dfd1c0e88a16a29c220c2fb943d5992cf300e362d921c2b047929d",
+          "section": 1
+        },
+        "address": 626528,
+        "section": 1,
+        "bindings": {
+          "_ShutDown": [
+            3,
+            78592
+          ],
+          "@segment:_DATA": [
+            3,
+            78592
+          ],
+          "vprintf_": [
+            1,
+            597123
+          ],
+          "@segment:CONST": [
+            3,
+            25192
+          ],
+          "printf_": [
+            1,
+            588868
+          ],
+          "exit_": [
+            1,
+            589358
+          ],
+          "@segment:_TEXT": [
+            1,
+            560992
+          ],
+          "__argv": [
+            3,
+            82176
+          ],
+          "strtok_": [
+            1,
+            595530
+          ],
+          "stricmp_": [
+            1,
+            593880
+          ],
+          "__argc": [
+            3,
+            82172
+          ],
+          "Error_": [
+            1,
+            561004
+          ],
+          "ParseHex_": [
+            1,
+            561244
+          ],
+          "atol_": [
+            1,
+            589800
+          ],
+          "_Switch": [
+            3,
+            3221308
+          ],
+          "_Base": [
+            3,
+            3221296
+          ],
+          "@segment:_BSS": [
+            3,
+            3221296
+          ],
+          "_Width": [
+            3,
+            3221304
+          ],
+          "_Comp": [
+            3,
+            3221300
+          ],
+          "newsift_down_": [
+            1,
+            561744
+          ],
+          "malloc_": [
+            1,
+            593345
+          ],
+          "_msize_": [
+            1,
+            597140
+          ],
+          "realloc_": [
+            1,
+            597149
+          ],
+          "free_": [
+            1,
+            593572
+          ]
+        },
+        "instruction_ranges": [
+          [
+            4,
+            6
+          ],
+          [
+            12,
+            98
+          ],
+          [
+            112,
+            137
+          ],
+          [
+            252,
+            143
+          ],
+          [
+            396,
+            44
+          ],
+          [
+            440,
+            25
+          ],
+          [
+            468,
+            77
+          ],
+          [
+            548,
+            201
+          ],
+          [
+            752,
+            100
+          ],
+          [
+            852,
+            34
+          ],
+          [
+            888,
+            5
+          ],
+          [
+            896,
+            36
+          ],
+          [
+            932,
+            29
+          ]
+        ],
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          },
+          {
+            "section": 4,
+            "omf_section": 4
+          }
+        ],
+        "bss_sections": [
+          {
+            "section": 5,
+            "omf_section": 5
+          }
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/game/mactutil.c": "255181f3bc61db598dc3327b24c0cee427bd452931a68a8c4449cfcccf75151d"
+          },
+          "declarations": {
+            "src/game/mactutil.c:divide_width": "36fac54392297afdfc98a9e7d872f3521204f0bf8fece7834a0fa7d85ca22080",
+            "src/game/mactutil.c:call_compare": "a048870c5ae904fa7ba9c588b5769086cc9f7c9e5fea5f56d7fbab10ec2fba15",
+            "src/game/mactutil.c:call_switch": "8e6cf1a00d7da917729a0f535bd330b97ea873f6143905ea4a0db63ad656afe4"
+          },
+          "code_sha256": "acee03921fa616456cead41e1bdfac992b68cd0628f42a1125c1cfcdd58c6673",
+          "ranges": [
+            {
+              "offset": 581,
+              "bytes": "89d0c1fa1ff7fb",
+              "declaration": "src/game/mactutil.c:divide_width"
+            },
+            {
+              "offset": 692,
+              "bytes": "ff1500000000",
+              "declaration": "src/game/mactutil.c:call_switch"
+            },
+            {
+              "offset": 792,
+              "bytes": "ff1500000000",
+              "declaration": "src/game/mactutil.c:call_compare"
+            },
+            {
+              "offset": 818,
+              "bytes": "ff1500000000",
+              "declaration": "src/game/mactutil.c:call_compare"
+            },
+            {
+              "offset": 838,
+              "bytes": "ff1500000000",
+              "declaration": "src/game/mactutil.c:call_switch"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

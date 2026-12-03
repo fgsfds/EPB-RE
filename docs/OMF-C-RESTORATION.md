@@ -62,5 +62,6 @@ Counts below are instruction bytes per applicable release, not restored C. Exact
 | `gusirq` | 4 | Two DS-to-ES copies; compiler interrupt ABI supplies saved context and IRETD. |
 | [rtchip](../src/runtime/rtchip.c) | 17 | Cached x87 FDIV diagnostic, reading the actual compiler-allocated operand frame. |
 | [Substring search](../src/runtime/rtsearch.c) | 17 | Sequential comparison stops on a short suffix's NUL; no full-pattern C span is assumed. |
+| [MACT utilities](../src/game/mactutil.c) | 31 | Fault-preserving signed division and four indirect callback ABI handoffs. |
 
 Raw boundaries must preserve known returning/faulting continuations. A nullable machine store is not permission to dereference NULL in C. Paired stack operations require balanced paths and proof that no C stack access uses a stale ESP. Private getters are valid only after their actual initialized producer and while every consumed bit remains intact. Changed source requires re-auditing the complete context, not just refreshing hashes.
