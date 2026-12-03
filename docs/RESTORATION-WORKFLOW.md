@@ -2,6 +2,8 @@
 
 Restore on `c-restoration`. The existing production build must reproduce both pinned executables, including LE relocation sites, classes, targets and order. Watcom 10.5 is a research compiler; its startup provenance does not establish the compiler for every game object. See [reconstruction](reconstruction.md).
 
+Follow the repository [documentation policy](../AGENTS.md#documentation-policy) for note scope, brevity and evidence placement.
+
 ## Working loop
 
 1. Read `AGENTS.md`, the relevant repository skill, [stopped attempts](C-RESTORATION-ATTEMPTS.md), and the target's original callers/data consumers.

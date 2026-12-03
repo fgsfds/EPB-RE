@@ -11,11 +11,21 @@
 - The Watcom 10.5 compiler is a pinned research tool, not proof of the original compiler for all EPB game objects. Preserve the documented provenance and unknowns in [reconstruction](docs/reconstruction.md).
 - Run `python tools/restore.py validate --build work/restoration-build` for acceptance. It rebuilds current production sources and verifies both executables. Hashing old output alone is insufficient. Use `--full` for tooling changes and periodic regression checkpoints.
 - Use `context` and `probe` for bounded evidence. Focused probe success is not whole-image acceptance. See [workflow](docs/RESTORATION-WORKFLOW.md) for the current section-level registration format and limits.
-- Keep one concise unresolved blocker entry in `docs/C-RESTORATION-ATTEMPTS.md` when evidence changes the next probe: flags, first meaningful mismatch, next hypothesis. Remove resolved entries; keep full logs in ignored scratch.
-- Keep commits focused and include verification results. Update `docs/C-RESTORATION-PROGRESS.md` when measured coverage changes. Separate newly restored C, historical binary objects, standalone assembly, inline assembly and table data; do not infer C coverage from object provenance.
+- Follow the [documentation policy](#documentation-policy) when recording restoration evidence and progress.
+- Keep commits focused and include verification results.
 - Keep reusable skills under `.agents/skills/`. Use `epb-restoration-coordination` for delegation and `epb-compiler-research` for novel compiler/ABI hypotheses. Default to 0-2 useful children within host limits, with bounded fresh context and profile settings; no worker quota.
 - Serialize compiler sessions; run DOSBox windowlessly using DOSBox Staging and skip game smoke. Configuration work or bounded trials do not resume a paused open-ended restoration goal.
 - After an authorized push, observe CI for its exact SHA through paginated push-run/job APIs. Pending or absent required checks are unverified. Report additional failures and resolve unknown required/optional policy before claiming overall success.
+
+## Documentation policy
+
+- Keep only facts useful for the next restoration decision, reproducing a result, or understanding a correctness contract. Remove obsolete claims when replacing them.
+- Give each fact one home: module contracts beside source, identities/flags/ranges in the registry, process in the workflow. Link instead of copying code, tables or evidence between documents.
+- Update `docs/C-RESTORATION-PROGRESS.md` in place as one current snapshot when measured coverage changes. Distinguish C, standalone/inline assembly, opaque code and data; object provenance is not C credit. Do not append batch diaries, repeated test/CI reports, weekly usage or old estimates.
+- Keep one unresolved entry per target in `docs/C-RESTORATION-ATTEMPTS.md`, normally 2-4 sentences: relevant flags, best baseline path, meaningful mismatch and next hypothesis. Summarize findings rather than every variant; remove resolved blockers and success narratives.
+- Put full logs, generated AST inventories, disassembly and header-hash lists in ignored `work/`. Keep committed evidence compact while preserving necessary manual ABI/bounds/site/relocation proofs, pins and reproduction references.
+- Keep timing history to timestamps, C totals and pauses, with current metrics stored once. Do not repeat target tables or checkpoint prose in every sample.
+- Before committing, trim the documentation diff: replace existing notes rather than appending parallel reports, and ensure each addition supports future work. Do not create another document for information an existing one already owns.
 
 ## Historical source references
 
