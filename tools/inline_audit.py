@@ -1,4 +1,4 @@
-"""Pinned, manually reviewed authored-assembly spans in complete historical CODE.
+"""Pinned, manually reviewed authored-assembly spans in complete replacement CODE.
 
 Hashes freeze the reviewed source/declarations and compiler CODE. They do not
 infer instruction boundaries or prove that the human audit found every site.
@@ -66,9 +66,12 @@ def validate_schema(placement):
         if 'inline_assembly' in placement:
             raise ValueError('Invalid inline assembly audit')
         return
-    if ('omf' not in placement or not isinstance(audit, dict)
+    if (('omf' not in placement and not (isinstance(placement.get('source'), str)
+                                        and type(placement.get('address')) is int
+                                        and placement['address'] >= 0))
+            or not isinstance(audit, dict)
             or set(audit) != {'sources', 'declarations', 'code_sha256', 'ranges'}):
-        raise ValueError('Inline assembly audit requires a complete historical placement')
+        raise ValueError('Inline assembly audit requires a complete historical or addressed runtime placement')
     for field in ('sources', 'declarations'):
         values = audit[field]
         if (not isinstance(values, dict) or not values

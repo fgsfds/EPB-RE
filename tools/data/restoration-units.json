@@ -8454,5 +8454,110 @@
         ]
       }
     }
+  },
+  {
+    "name": "rtcommon",
+    "source": "runtime/rtcommon",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "source": "system_runtime",
+        "address": 691906,
+        "section": 1,
+        "bindings": {
+          "__Extender": [
+            3,
+            82962
+          ],
+          "_heap_growth_quantum": [
+            3,
+            83096
+          ],
+          "__DPMI_hosted_": [
+            1,
+            641908
+          ],
+          "_lock_end": [
+            1,
+            604103
+          ],
+          "_lock_begin": [
+            1,
+            604092
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            105
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtcommon.c": "9e1bddfa11e3e3ca3dd4318020e7b89bc48d2d8eeabb95eb9760e835d69293f5"
+          },
+          "declarations": {
+            "src/runtime/rtcommon.c:lock_region": "e0042c2516c6ba8387e81a978dcde0b7e003ea7481bd7e4120f2fe387b12758d"
+          },
+          "code_sha256": "ec209a9703227892b4008c63682761a2c4cbf84dfdc465bf62de55603bef564c",
+          "ranges": [
+            {
+              "offset": 66,
+              "bytes": "81ea000000006689d7c1ea106689d66689c3c1e8106689c166b80006cd316619c0",
+              "declaration": "src/runtime/rtcommon.c:lock_region"
+            }
+          ]
+        }
+      },
+      "update": {
+        "source": "system_runtime",
+        "address": 680834,
+        "section": 1,
+        "bindings": {
+          "__Extender": [
+            3,
+            83122
+          ],
+          "_heap_growth_quantum": [
+            3,
+            83256
+          ],
+          "__DPMI_hosted_": [
+            1,
+            630836
+          ],
+          "_lock_end": [
+            1,
+            593015
+          ],
+          "_lock_begin": [
+            1,
+            593004
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            105
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtcommon.c": "9e1bddfa11e3e3ca3dd4318020e7b89bc48d2d8eeabb95eb9760e835d69293f5"
+          },
+          "declarations": {
+            "src/runtime/rtcommon.c:lock_region": "e0042c2516c6ba8387e81a978dcde0b7e003ea7481bd7e4120f2fe387b12758d"
+          },
+          "code_sha256": "ec209a9703227892b4008c63682761a2c4cbf84dfdc465bf62de55603bef564c",
+          "ranges": [
+            {
+              "offset": 66,
+              "bytes": "81ea000000006689d7c1ea106689d66689c3c1e8106689c166b80006cd316619c0",
+              "declaration": "src/runtime/rtcommon.c:lock_region"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

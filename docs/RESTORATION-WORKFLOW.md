@@ -39,7 +39,7 @@ A referenced owned nonempty DATA/BSS section cannot bypass its ownership gate th
 
 ## Authored-instruction accounting
 
-For historical CODE, a placement's `inline_assembly` has exactly:
+For complete historical CODE or an explicitly addressed runtime section, a placement's `inline_assembly` has exactly:
 
 | Field | Meaning |
 | --- | --- |
@@ -48,7 +48,7 @@ For historical CODE, a placement's `inline_assembly` has exactly:
 | `code_sha256` | Complete unbound compiled CODE hash. |
 | `ranges` | Ordered `{offset,bytes,declaration}` records; include entire relocation operands. |
 
-Manually map every authored declaration/site and distinguish compiler routing from literal instructions. Pins must cover all declarations, stay inside instruction ranges and never cut an operand. Source/header/code changes require fresh review and pins. Unsupported/raw/computed assembly stays conservatively unqualified; native continued/semicolon-free pragmas are still detected. Runtime-source mixed replacements retain conservative whole-section accounting.
+Manually map every authored declaration/site and distinguish compiler routing from literal instructions. Pins must cover all declarations, stay inside instruction ranges and never cut an operand. Source/header/code changes require fresh review and pins. Unsupported/raw/computed assembly stays conservatively unqualified; native continued/semicolon-free pragmas are still detected. Runtime audits also require `instruction_ranges`; their instruction/data totals must agree with the native NASM listing. Unaudited mixed replacements retain conservative whole-section accounting.
 
 Coverage separates compiler C, standalone assembly, authored inline assembly, unaudited mixed risk, data/padding and opaque historical CODE. `c_from_omf` is already included in `c`. Neither original object provenance nor a partial research ledger grants C credit.
 

@@ -211,6 +211,8 @@ def bind_payload(row, placement, original, objects, build, original_module=None)
             or sections[placement['section']]['cls'] != 'CODE'):
         raise ValueError('Compiled historical replacement must be CODE')
     validate_data_sections(placement, original, module, original_module, objects)
+    if 'inline_assembly' in placement:
+        instruction_count(placement, original['size'])
     validate_inline_audit(row, placement, module, original['size'])
     linked_row = dict(original, section=placement['section'],
                       bindings=placement['bindings'], object=original.get('object', 1))
@@ -240,16 +242,16 @@ def instruction_count(placement, size):
     """Count independently audited instruction ranges; omitted bytes are data/padding."""
     ranges = placement.get('instruction_ranges')
     if not isinstance(ranges, list) or not ranges:
-        raise ValueError('OMF placement needs audited instruction ranges')
+        raise ValueError('Placement needs audited instruction ranges')
     end = 0
     total = 0
     for item in ranges:
         if (not isinstance(item, list) or len(item) != 2
                 or any(type(value) is not int for value in item)):
-            raise ValueError('Invalid OMF instruction range')
+            raise ValueError('Invalid instruction range')
         start, length = item
         if start < end or length <= 0 or start + length > size:
-            raise ValueError('Overlapping/out-of-bounds OMF instruction range')
+            raise ValueError('Overlapping/out-of-bounds instruction range')
         end = start + length
         total += length
     return total

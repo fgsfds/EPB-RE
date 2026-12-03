@@ -70,6 +70,23 @@ def omf_counts(placement, size, inline=False, audited_inline_bytes=None):
     return result
 
 
+def runtime_c_counts(row, placement, parts, build, inline):
+    """Audit complete runtime CODE; preserve the NASM instruction/data totals."""
+    if 'inline_assembly' in placement:
+        from omf_fixups import read_externals, read_fixups
+        blob = (Path(build)/(row['name']+'.obj')).read_bytes()
+        compiled = (*read_object(blob, include_locals=True), read_externals(blob), read_fixups(blob))
+        size = sum(parts.values())
+        authored = validate_inline_audit(row, placement, compiled, size)
+        result = omf_counts(placement, size, inline, authored)
+        if result['data_or_padding'] != parts.get('data_or_padding', 0):
+            raise ValueError('Runtime instruction/data ranges differ from the NASM baseline')
+        return result
+    result = Counter(data_or_padding=parts.get('data_or_padding', 0))
+    result['inline_or_mixed_upper_bound' if inline else 'c'] = parts.get('assembly', 0)
+    return result
+
+
 def audit(build=None):
     build = Path(build) if build is not None else ROOT/'work/restoration-build'
     runtime=json.loads((TOOLS/'inputs/runtime-layout.json').read_text())
@@ -90,23 +107,19 @@ def audit(build=None):
                         omf_replacements[omf_key(section)]=(row,placement)
                     else:
                         section=select_section(placement,runtime[target])
-                        replacements[(section['source'],section['address'])]=row
+                        replacements[(section['source'],section['address'])]=(row,placement)
             for section in runtime[target]:
                 if section.get('object',1) not in (1,2):
                     continue
                 parts=assemble_audit(nasm,scratch,section['source'],section['bindings'])
                 if sum(parts.values()) != section['size']:
                     raise ValueError('Runtime listing size differs: '+section['source'])
-                row=replacements.get((section['source'],section['address']))
-                if row:
+                replacement=replacements.get((section['source'],section['address']))
+                if replacement:
+                    row,placement=replacement
                     sources=dependencies(ROOT/'src'/(row['source']+'.c'), staged)
-                    if any(has_inline((ROOT/path).read_text()) for path in sources):
-                        # Runtime sections retain the conservative policy. Audited
-                        # inline ranges currently support historical CODE only.
-                        counts['inline_or_mixed_upper_bound']+=parts['assembly']
-                    else:
-                        counts['c']+=parts['assembly']
-                    counts['data_or_padding']+=parts['data_or_padding']
+                    inline=any(has_inline((ROOT/path).read_text()) for path in sources)
+                    counts.update(runtime_c_counts(row,placement,parts,build,inline))
                 else:
                     counts.update(parts)
             counts.update(assemble_audit(nasm,scratch,'hardware',

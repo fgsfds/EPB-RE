@@ -162,10 +162,55 @@ class InlineAuditTests(unittest.TestCase):
                     patch.object(cr, 'read_fixups', return_value=self.module[3]), \
                     patch.object(cr, 'validate_data_sections'), \
                     patch.object(cr, 'validate_inline_audit', side_effect=ValueError('audit gate')) as check:
-                with self.assertRaisesRegex(ValueError, 'audit gate'):
-                    cr.bind_payload({'name': 'unit'}, self.p,
-                                    {'size': 12}, [], directory)
-                check.assert_called_once()
+                runtime = deepcopy(self.p)
+                del runtime['omf']
+                runtime.update(source='oracle', address=65536)
+                for placement in (self.p, runtime):
+                    with self.subTest(placement=placement), self.assertRaisesRegex(ValueError, 'audit gate'):
+                        cr.bind_payload({'name': 'unit'}, placement,
+                                        {'size': 12}, [], directory)
+                self.assertEqual(check.call_count, 2)
+
+    def test_addressed_runtime_audit_keeps_all_existing_pins(self):
+        p = deepcopy(self.p)
+        del p['omf']
+        p.update(source='oracle', address=65536)
+        self.assertEqual(self.verify(p), 7)
+        for change in ('address', 'source'):
+            bad = deepcopy(p)
+            del bad[change]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.verify(bad)
+        module = deepcopy(self.module)
+        module[0][1]['data'] = self.code[:-1] + b'\xcc'
+        with self.assertRaisesRegex(ValueError, 'CODE differs'):
+            self.verify(p, module=module)
+        bad = deepcopy(p)
+        bad['inline_assembly']['ranges'][0]['bytes'] = self.code[2:7].hex()
+        with self.assertRaisesRegex(ValueError, 'relocation operand'):
+            self.verify(bad)
+
+    def test_runtime_coverage_checks_oracle_totals_and_keeps_fallback(self):
+        p = deepcopy(self.p)
+        del p['omf']
+        p.update(source='oracle', address=65536)
+        parts = {'assembly': 11, 'data_or_padding': 1}
+        with TemporaryDirectory() as directory:
+            Path(directory, 'unit.obj').write_bytes(b'fixture')
+            with patch.object(coverage, 'read_object', return_value=self.module[:2]), \
+                    patch('omf_fixups.read_externals', return_value=self.module[2]), \
+                    patch('omf_fixups.read_fixups', return_value=self.module[3]), \
+                    patch.object(coverage, 'validate_inline_audit', return_value=7) as gate:
+                result = coverage.runtime_c_counts({'name': 'unit'}, p, parts, directory, True)
+                self.assertEqual(result, {'c': 4, 'authored_inline_assembly': 7, 'data_or_padding': 1})
+                gate.assert_called_once_with({'name': 'unit'}, p, self.module, 12)
+                with self.assertRaisesRegex(ValueError, 'NASM baseline'):
+                    coverage.runtime_c_counts({'name': 'unit'}, p, {'assembly': 12}, directory, True)
+        del p['inline_assembly']
+        self.assertEqual(coverage.runtime_c_counts({}, p, parts, 'missing', True),
+                         {'inline_or_mixed_upper_bound': 11, 'data_or_padding': 1})
+        self.assertEqual(coverage.runtime_c_counts({}, p, parts, 'missing', False),
+                         {'c': 11, 'data_or_padding': 1})
 
     def test_coverage_reads_the_selected_build_directory(self):
         with TemporaryDirectory() as directory:

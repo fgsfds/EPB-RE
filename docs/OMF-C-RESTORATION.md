@@ -25,6 +25,7 @@ The [registry](../tools/data/restoration-units.json) is authoritative for origin
 | [GUS UART](../src/audio/gusuart.c), [DMA](../src/audio/gusdma.c), [mixer](../src/audio/gusmixer.c) | These are EPB reconstructions, not donor imports. Preserve packed controller state, native shared masks/port widths, bounded counters and implicit flag/port-helper contracts documented beside the functions. |
 | [Timer clients](../src/game/timedos.c), [Ultrasound parser](../src/audio/ultracfg.c) | Keep actual client record layout and callback publication/order; parser globals, environment string and original pointer ownership remain intact. Neither implies that the separate clock/DMA/keyboard candidates qualify. |
 | [CRT clock](../src/runtime/rtclock.c), [register blocks](../src/runtime/dosregs.h) | DOS time initializes AH only; retain raw unspecified input-field loads at the foreign boundary, then read fully produced outputs. Block28 bytes, ECX8/EDX12; normal centiseconds0..8639999 and single-midnight adjustment. Preserve both volatile start reads. |
+| [Common initialization](../src/runtime/rtcommon.c) | Retain unconditional growth-quantum publication, the exact hosted-result check and native CODE endpoint lock ordering. |
 | [C entry](../src/runtime/rtcmain.c) | Keep literal __CMain spelling, actual stackavail/CommonInit clobbers, both request loads, modulo32 alignment and null-allocation marker address formation. EBP restores ESP; a returning exit must reach the native epilogue. Startup remains separate/opaque. |
 | [Debugger entry](../src/runtime/rtdebug.c) | Far-pointer offset/selector extraction is C. Keep the WVIDEO marker and balanced breakpoint stack protocol together; the flag's original one-byte DATA is pinned in place. |
 | [Abort](../src/runtime/rtabort.c) | A returning indirect hook falls into terminate; explicit C helper call produces that fallthrough. Fatal status is int and the helper changes EAX/EDX. Terminate restores EDX. Original relocated callback DATA stays in remaining_runtime SECTION26; message CONST is pinned. |
@@ -32,7 +33,7 @@ The [registry](../tools/data/restoration-units.json) is authoritative for origin
 
 ## Remaining authored boundaries
 
-Counts below are instruction bytes per applicable release, not restored C. Exact source/declaration/CODE/range pins remain in the registry. Detailed failed replacement ideas are in [attempts](C-RESTORATION-ATTEMPTS.md).
+Counts below are instruction bytes per applicable release, not restored C. Exact source/declaration/CODE/range pins remain in the registry; runtime audits additionally retain NASM instruction/data totals. Detailed failed replacement ideas are in [attempts](C-RESTORATION-ATTEMPTS.md).
 
 | Unit(s) | Authored bytes | Boundary |
 | --- | ---: | --- |
@@ -53,5 +54,6 @@ Counts below are instruction bytes per applicable release, not restored C. Exact
 | `rtcmain` | 2 | SUB ESP,EAX from pinned MALLOC.H __doalloca; truthful ESP effect and EBP restoration. |
 | `rtdfile` | 33 | BX partial transfers, XCHG, INT/carry CALLs, commit CLC and conditional raw store. |
 | `rtdebug` | 13 | Breakpoint message pushes/INT3/marker jump and returning stack cleanup; marker6 bytes is data. |
+| `rtcommon` | 33 | Relocated immediate range subtraction, native register packing and DPMI lock/carry boundary. |
 
 Raw boundaries must preserve known returning/faulting continuations. A nullable machine store is not permission to dereference NULL in C. Paired stack operations require balanced paths and proof that no C stack access uses a stale ESP. Private getters are valid only after their actual initialized producer and while every consumed bit remains intact. Changed source requires re-auditing the complete context, not just refreshing hashes.
