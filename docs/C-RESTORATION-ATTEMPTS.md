@@ -49,6 +49,10 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## Game
 
+- **Pentium timing,527 bytes** - `work/omf-penttime/`; trials503/563/527, with the final `/omaxnet /oe=1 /zp4 /5r` source retaining native calls and matching all entry offsets, five trailing functions, CONST82 and BSS24. Init still changes total/conversion/work homes and EAX setup around Start/Stop; reconcile default public ABI versus stronger `exact []` guarantees before changing declarations. Need actual scalar lifetimes; no partial registration or dummy locals.
+
+- **MACT utilities,961 bytes** - The Duke utility reconstruction is a source lead; no EPB compile is qualified. Before probing, resolve the128-byte unbounded argument copy/narrow counter, signed parser/endian wrap and the heapsort pointer formed before its array; integer address arithmetic still requires bounds for every eventual pointer.
+
 - **Update sound-sprite scan,395 instruction bytes** - G; `work/round5/variants/`. Hidden owner overwrites ECX counter or a flag load overwrites EDX owner. 396-byte volatile variant uses MOV/TEST instead of memory CMP; ordinary locals give361 with different frame. Need actual owner/counter/flag liveness, not register getters treated as storage.
 - **Player sound dispatch,196 bytes** - G; `work/player-sound/`, `work/player-arms/`. Switch158 prunes no-sound tiles;186 starts comparison0xa46 instead of0x7fd; ordered guards221 add comparisons. Need original comparison-tree selection without artificial side effects.
 - **Sprite draw wrapper,164 bytes** - G; `work/draw-sprite/`. Same-size candidate reads AH flag/sign-extends angle too early; branch-local ECX form161 swaps saved x/y at+7. Need genuine input/angle-call lifetimes without an addressable temporary.
