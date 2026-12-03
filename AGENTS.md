@@ -19,13 +19,13 @@
 
 ## Documentation policy
 
-- Keep only facts useful for the next restoration decision, reproducing a result, or understanding a correctness contract. Remove obsolete claims when replacing them.
+- Keep only facts useful for the next restoration decision, reproducing a result, or understanding a correctness contract. If an addition changes none of these, omit it. Remove obsolete claims when replacing them; do not retain task narration, generic advice or exhaustive inventories.
 - Give each fact one home: module contracts beside source, identities/flags/ranges in the registry, process in the workflow. Link instead of copying code, tables or evidence between documents.
 - Update `docs/C-RESTORATION-PROGRESS.md` in place as one current snapshot when measured coverage changes. Distinguish C, standalone/inline assembly, opaque code and data; object provenance is not C credit. Do not append batch diaries, repeated test/CI reports, weekly usage or old estimates.
-- Keep one unresolved entry per target in `docs/C-RESTORATION-ATTEMPTS.md`, normally 2-4 sentences: relevant flags, best baseline path, meaningful mismatch and next hypothesis. Summarize findings rather than every variant; remove resolved blockers and success narratives.
+- Keep one unresolved entry per target in `docs/C-RESTORATION-ATTEMPTS.md`, normally 2-4 sentences: relevant flags, best baseline path, meaningful mismatch and next hypothesis. Summarize findings rather than every variant; remove resolved blockers and success narratives. Label unverified ideas as hypotheses and state the evidence needed to resolve them.
 - Put full logs, generated AST inventories, disassembly and header-hash lists in ignored `work/`. Keep committed evidence compact while preserving necessary manual ABI/bounds/site/relocation proofs, pins and reproduction references.
 - Keep timing history to timestamps, C totals and pauses, with current metrics stored once. Do not repeat target tables or checkpoint prose in every sample.
-- Before committing, trim the documentation diff: replace existing notes rather than appending parallel reports, and ensure each addition supports future work. Do not create another document for information an existing one already owns.
+- Before committing, trim the documentation diff: replace existing notes rather than appending parallel reports, and ensure each addition supports future work and cannot be shortened without losing actionable evidence. Do not create another document for information an existing one already owns.
 
 ## Historical source references
 
