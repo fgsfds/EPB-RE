@@ -185,6 +185,47 @@ class LiteralDataTests(unittest.TestCase):
                 return cr.bind_payload({'name': 'unit'}, target, self.original,
                                        self.objects, build, native)
 
+    def test_historical_data_base_can_be_proved_by_private_definition(self):
+        def record(kind, data):
+            prefix = bytes([kind]) + (len(data) + 1).to_bytes(2, 'little') + data
+            return prefix + bytes([-sum(prefix) & 255])
+
+        for kind, width in [(0xb6, 2), (0xb7, 4)]:
+            with self.subTest(kind=kind), TemporaryDirectory() as directory:
+                blob = b''.join([
+                    record(0x96, b'\x05_TEXT\x04CODE\x05CONST\x04DATA'),
+                    record(0x99, b'\x69\x08\x00\x00\x00\x01\x02\x00'),
+                    record(0x99, b'\x69\x08\x00\x00\x00\x03\x04\x00'),
+                    record(0xa1, b'\x01\x00\x00\x00\x00' + self.code),
+                    record(0xa1, b'\x02\x00\x00\x00\x00inf\x00nan\x00'),
+                    record(kind, b'\x00\x02\x06owned0' + bytes(width) + b'\x00'),
+                    record(0x8a, b'\x00'),
+                ])
+                digest = sha256(blob).hexdigest()
+                inputs = Path(directory)
+                (inputs / 'omf').mkdir()
+                (inputs / 'omf/native.obj').write_bytes(blob)
+                target = deepcopy(self.placement)
+                target['omf']['sha256'] = digest
+                self.original.update(sha256=digest, bindings={'owned0': [3, 64]})
+                manifest = dict(inputs={digest: {'file': 'native.obj'}},
+                                targets={'update': [self.original]})
+                self.assertEqual(read_object(blob)[1], [])
+                with patch.object(cr, 'INPUTS', inputs):
+                    original, native = cr.omf_original(target, manifest, 'update')
+                self.assertEqual(native[1], [(2, 0, 'owned0')])
+                self.assertEqual(self.bind(target=target, native=native)[0],
+                                 b'\xb8\x40\x00\x00\x00\xc3\x90\x90')
+                # Identity and base checks still apply to the newly visible local.
+                changed = deepcopy(self.module)
+                changed[0][2]['data'][0] ^= 1
+                with self.assertRaisesRegex(ValueError, 'literal DATA differs'):
+                    self.bind(module=changed, target=target, native=native)
+                wrong = deepcopy(target)
+                wrong['bindings']['@segment:CONST'] = [3, 65]
+                with self.assertRaisesRegex(ValueError, 'DATA binding differs'):
+                    self.bind(target=wrong, native=native)
+
     def test_literal_mutation_rejected_with_identical_code(self):
         payload, fixups = self.bind()
         self.assertEqual(payload, b'\xb8\x40\x00\x00\x00\xc3\x90\x90')

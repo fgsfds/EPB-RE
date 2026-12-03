@@ -58,5 +58,6 @@ Counts below are instruction bytes per applicable release, not restored C. Exact
 | `rtcommon` | 33 | Relocated immediate range subtraction, native register packing and DPMI lock/carry boundary. |
 | `rtenable` | 1 | STI only; preserve native direction flag and delayed interrupt recognition through RET. |
 | `gustimer` | 92 | Four20-byte FLAGS/semaphore/handler handoffs and six2-byte POPF16 restores. |
+| `gusirq` | 4 | Two DS-to-ES copies; compiler interrupt ABI supplies saved context and IRETD. |
 
 Raw boundaries must preserve known returning/faulting continuations. A nullable machine store is not permission to dereference NULL in C. Paired stack operations require balanced paths and proof that no C stack access uses a stale ESP. Private getters are valid only after their actual initialized producer and while every consumed bit remains intact. Changed source requires re-auditing the complete context, not just refreshing hashes.

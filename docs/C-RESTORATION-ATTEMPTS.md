@@ -58,7 +58,7 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## Audio and shared utilities
 
-- **GUS interrupt services,250 bytes** - A +`/of+`; valid235-byte baseline in `work/omf-gusirq/variants/first/` reproduces the interrupt frames and semaphore loops. IRQ AX-to-EAX promotion plus ES=DS setup reports250 bytes but fails E1122 for an ES clobber; a third trial confirms Watcom10.5 rejects `__asm` blocks. Need a supported truthful segment contract; the failed compile is not an exact object.
+- **GUS ISR ES setup,4 authored bytes** - Accepted `gusirq` retains two DS-to-ES copies; probes are in `work/omf-gusirq/`. Flat-model ES clobbers fail E1122, while the small model accepts the truthful contract; Watcom10.5 rejects `__asm` blocks. Need a compiler-supported segment assignment before replacing these copies.
 
 - **Digital position,331 bytes** - A +`/of+`; `work/omf-digpos/variants/first/` retains the317-byte baseline; lifetime/port refinements emit357/357. Native EDI voice pointer, EBX/ESI read copies and command scheduling still differ; voice and selected-buffer producer bounds remain open. Need natural register lifetimes and verified index producers before registration.
 

@@ -6,7 +6,7 @@ Pinned source: [MPU401.C](https://github.com/videogamepreservation/dukenukem3d/b
 
 The EPB adaptation supplies the exact compiler intrinsic declarations instead of redistributing compiler headers, uses unsigned port arithmetic to define wrap for all addresses, and spells out the existing memory-unlock rollback calls. It adds target-width checks and strict original CONST/DATA identity registration. There are no authored assembly instructions. Complete code, data, entry and relocation acceptance is documented in [the OMF restoration audit](../../docs/OMF-C-RESTORATION.md).
 
-The GUS wrappers `gusuart.c`, `gusdma.c` and `gustimer.c` are reconstructed directly from the pinned EPB object modules, with original runtime helpers retained. They do not import a Duke implementation. Their complete section, ABI, packed-state and implicit flag contracts are recorded in the same restoration audit.
+The GUS wrappers `gusuart.c`, `gusdma.c`, `gustimer.c` and `gusirq.c` are reconstructed directly from the pinned EPB object modules, with original runtime helpers retained. They do not import a Duke implementation. Their complete section, ABI, packed-state and implicit flag contracts are recorded in the same restoration audit.
 
 `ultracfg.c` likewise reconstructs the complete native `gf1utils.c` parser directly from pinned EPB OMF bytes. Its environment string, relocated pointer and cursor remain original objects; no upstream implementation is imported.
 

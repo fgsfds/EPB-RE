@@ -8923,5 +8923,202 @@
         ]
       }
     }
+  },
+  {
+    "name": "gusirq",
+    "source": "audio/gusirq",
+    "flags": "/5r /s /of+ /ot /ol /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "bb9a900c63a9984d71da82433622a29d868724306e6fb22e989224ac7e63ca70",
+          "section": 1
+        },
+        "address": 556816,
+        "section": 1,
+        "bindings": {
+          "__GETDS": [
+            1,
+            604092
+          ],
+          "_gf1_irq": [
+            3,
+            2504720
+          ],
+          "os_eoi_": [
+            1,
+            461720
+          ],
+          "_gf1_semaphore": [
+            3,
+            2504712
+          ],
+          "_gf1_flags": [
+            3,
+            2504710
+          ],
+          "process_interrupt_": [
+            1,
+            488144
+          ],
+          "_midi_irq": [
+            3,
+            2504719
+          ],
+          "_midi_semaphore": [
+            3,
+            68484
+          ],
+          "process_midi_interrupt_": [
+            1,
+            487960
+          ],
+          "@segment:_DATA": [
+            3,
+            68484
+          ],
+          "gf1_irq_service_": [
+            1,
+            491280
+          ],
+          "midi_irq_service_": [
+            1,
+            491404
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            121
+          ],
+          [
+            124,
+            126
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/audio/gusirq.c": "020dbb2dc876719a3b755c82b8afeeae9e53c19f762c9ba83f42ef5a065e257c"
+          },
+          "declarations": {
+            "src/audio/gusirq.c:synchronize_es": "57dc134893a2ea51be7492fd997725eb78f885f866224b8024a40cdc5d74295d"
+          },
+          "code_sha256": "64d11ae6138fe54317b33c4ee07333f53f93c7d1e4526cedb373c44699a30442",
+          "ranges": [
+            {
+              "offset": 74,
+              "bytes": "1e07",
+              "declaration": "src/audio/gusirq.c:synchronize_es"
+            },
+            {
+              "offset": 195,
+              "bytes": "1e07",
+              "declaration": "src/audio/gusirq.c:synchronize_es"
+            }
+          ]
+        },
+        "data_sections": [
+          {
+            "section": 4,
+            "omf_section": 4
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "bb9a900c63a9984d71da82433622a29d868724306e6fb22e989224ac7e63ca70",
+          "section": 1
+        },
+        "address": 545744,
+        "section": 1,
+        "bindings": {
+          "__GETDS": [
+            1,
+            593004
+          ],
+          "_gf1_irq": [
+            3,
+            3100448
+          ],
+          "os_eoi_": [
+            1,
+            450648
+          ],
+          "_gf1_semaphore": [
+            3,
+            3100440
+          ],
+          "_gf1_flags": [
+            3,
+            3100438
+          ],
+          "process_interrupt_": [
+            1,
+            477072
+          ],
+          "_midi_irq": [
+            3,
+            3100447
+          ],
+          "_midi_semaphore": [
+            3,
+            68644
+          ],
+          "process_midi_interrupt_": [
+            1,
+            476888
+          ],
+          "@segment:_DATA": [
+            3,
+            68644
+          ],
+          "gf1_irq_service_": [
+            1,
+            480208
+          ],
+          "midi_irq_service_": [
+            1,
+            480332
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            121
+          ],
+          [
+            124,
+            126
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/audio/gusirq.c": "020dbb2dc876719a3b755c82b8afeeae9e53c19f762c9ba83f42ef5a065e257c"
+          },
+          "declarations": {
+            "src/audio/gusirq.c:synchronize_es": "57dc134893a2ea51be7492fd997725eb78f885f866224b8024a40cdc5d74295d"
+          },
+          "code_sha256": "64d11ae6138fe54317b33c4ee07333f53f93c7d1e4526cedb373c44699a30442",
+          "ranges": [
+            {
+              "offset": 74,
+              "bytes": "1e07",
+              "declaration": "src/audio/gusirq.c:synchronize_es"
+            },
+            {
+              "offset": 195,
+              "bytes": "1e07",
+              "declaration": "src/audio/gusirq.c:synchronize_es"
+            }
+          ]
+        },
+        "data_sections": [
+          {
+            "section": 4,
+            "omf_section": 4
+          }
+        ]
+      }
+    }
   }
 ]

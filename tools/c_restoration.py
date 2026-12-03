@@ -262,7 +262,7 @@ def omf_original(placement, manifest, target):
     digest = original['sha256']
     entry = manifest['inputs'][digest]
     module = load_module(INPUTS / 'omf' / entry['file'], digest,
-                         include_locals=bool(placement.get('bss_sections')))
+                         include_locals=bool(placement.get('bss_sections') or placement.get('data_sections')))
     if original['object'] not in (1, 2) or module[0][original['section']]['cls'] != 'CODE':
         raise ValueError('Historical C replacement requires a complete CODE section')
     instruction_count(placement, original['size'])

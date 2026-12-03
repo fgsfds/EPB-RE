@@ -5,38 +5,38 @@
   "current_targets": {
     "retail-1.0": {
       "assembly": 317069,
-      "data_or_padding": 5316,
-      "c": 12231,
-      "authored_inline_assembly": 406,
-      "opaque_code": 317704,
-      "c_from_omf": 9975,
-      "source_owned_instruction_bytes": 329706,
-      "code_and_opaque_bytes": 647410,
-      "assembly_percent_of_source_owned": 96.290331,
-      "assembly_percent_of_code_and_opaque": 49.037704,
-      "opaque_percent": 49.073076
+      "data_or_padding": 5319,
+      "c": 12474,
+      "authored_inline_assembly": 410,
+      "opaque_code": 317454,
+      "c_from_omf": 10218,
+      "source_owned_instruction_bytes": 329953,
+      "code_and_opaque_bytes": 647407,
+      "assembly_percent_of_source_owned": 96.219462,
+      "assembly_percent_of_code_and_opaque": 49.038549,
+      "opaque_percent": 49.034688
     },
     "update": {
       "assembly": 306192,
-      "data_or_padding": 5151,
-      "c": 12228,
-      "authored_inline_assembly": 408,
-      "opaque_code": 317704,
-      "c_from_omf": 10002,
-      "source_owned_instruction_bytes": 318828,
-      "code_and_opaque_bytes": 636532,
-      "assembly_percent_of_source_owned": 96.164703,
-      "assembly_percent_of_code_and_opaque": 48.167256,
-      "opaque_percent": 49.911709
+      "data_or_padding": 5154,
+      "c": 12471,
+      "authored_inline_assembly": 412,
+      "opaque_code": 317454,
+      "c_from_omf": 10245,
+      "source_owned_instruction_bytes": 319075,
+      "code_and_opaque_bytes": 636529,
+      "assembly_percent_of_source_owned": 96.091515,
+      "assembly_percent_of_code_and_opaque": 48.168112,
+      "opaque_percent": 49.872669
     }
   },
   "last_estimate": {
-    "rolling_whole_code_projection_active_days": 50.9,
+    "rolling_whole_code_projection_active_days": 34.0,
     "eta_window_intervals": 3,
-    "eta_anchor_utc": "2026-12-03T01:45:55+00:00",
-    "eta_window_seconds": 3808.0,
+    "eta_anchor_utc": "2026-12-03T01:54:56+00:00",
+    "eta_window_seconds": 3677.0,
     "eta_window_excluded_pause_seconds": 0,
-    "eta_window_c_bytes_both_releases": 1090
+    "eta_window_c_bytes_both_releases": 1574
   },
   "eta_limit": "Use three recent completed intervals, including zero-credit research checkpoints. If that window has zero C gain, expand backward through the most recent positive conversion interval. Subtract documented goal pause overlap. Research, integration, exact verification and publication overhead count as active time. Latest zero-throughput intervals have no finite estimate; rolling linear estimates are uncertain and hardware/ABI assembly may be irreducible.",
   "pauses": [
@@ -135,6 +135,7 @@
     {"observed_utc": "2026-12-03T01:45:55+00:00","kind": "research_checkpoint","c_bytes_both_releases": 23369},
     {"observed_utc": "2026-12-03T01:54:56+00:00","kind": "production_conversion","c_bytes_both_releases": 23371},
     {"observed_utc": "2026-12-03T02:14:12+00:00","kind": "production_conversion","c_bytes_both_releases": 24459},
-    {"observed_utc": "2026-12-03T02:49:23+00:00","kind": "research_checkpoint","c_bytes_both_releases": 24459}
+    {"observed_utc": "2026-12-03T02:49:23+00:00","kind": "research_checkpoint","c_bytes_both_releases": 24459},
+    {"observed_utc": "2026-12-03T02:56:13+00:00","kind": "production_conversion","c_bytes_both_releases": 24945}
   ]
 }
