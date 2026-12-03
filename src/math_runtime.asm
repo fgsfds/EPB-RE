@@ -2,6 +2,11 @@
 bits 32
 org START_ADDRESS
 
+%ifndef PART
+%define PART 0
+%endif
+
+%if PART = 0 || PART = 1
 run_exit_handlers:
     push ebx
     push edx
@@ -26,6 +31,8 @@ local_035:
     pop edx
     pop ebx
     ret
+%endif
+%if PART = 0 || PART = 2
 atexit:
     push ebx
     push ecx
@@ -51,3 +58,4 @@ local_06e:
     pop ecx
     pop ebx
     ret
+%endif

@@ -2,6 +2,15 @@
 bits 32
 org START_ADDRESS
 
+%ifndef PART
+%define PART 0
+%endif
+
+%if PART = 0 || PART = 1
+
+%if PART = 1
+local_0ea equ START_ADDRESS + 234
+%endif
     push ecx
     push esi
     push edi
@@ -98,6 +107,8 @@ local_0de:
     pop esi
     pop ecx
     ret
+%endif
+%if PART = 0 || PART = 2
 local_0ea:
     push ebx
     mov ebx, edx
@@ -148,3 +159,4 @@ local_13d:
 local_147:
     pop ebx
     ret
+%endif

@@ -37,7 +37,8 @@ def index(data, offset):
     return value, offset+1
 
 
-def read_object(blob):
+def read_object(blob, *, include_locals=False):
+    """Read global entries, optionally including LPUBDEF entries for C binding."""
     names = ['']
     segments = [None]
     publics = []
@@ -81,7 +82,7 @@ def read_object(blob):
             if start+len(payload) > len(segments[seg]['data']):
                 raise ValueError('LEDATA exceeds segment')
             segments[seg]['data'][start:start+len(payload)] = payload
-        elif kind in (0x90, 0x91):
+        elif kind in (0x90, 0x91) or (include_locals and kind in (0xb6, 0xb7)):
             group, cursor = index(data, 0)
             seg, cursor = index(data, cursor)
             if seg == 0:

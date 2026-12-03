@@ -1,0 +1,259 @@
+{
+  "schema": 2,
+  "observed_utc": "2026-12-02T23:09:56.960523+00:00",
+  "status": "partial_manual_site_review",
+  "production_replacement": false,
+  "c_coverage_credit": 0,
+  "production_authored_byte_credit": 0,
+  "reviewed_authored_bytes_unregistered": 652,
+  "code_sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b",
+  "compiled_object_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
+  "source_sha256": {
+    "engine.c": "296e7fbda5aa655dc18b467f9c4a477fb2eb88a8f21ffb7a896e47ae4fbc68e4",
+    "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
+  },
+  "declarations": {
+    "pragmas.h:14:scale": "418f1d8b45810d9256045267a26f0ad7481209a9e59e98ca112131d2719b9e7d",
+    "pragmas.h:254:dmulscale3": "0334f5bb8250b739f5c8823df817e068cc3635455b07e1f198eaa5f52c0aad2d",
+    "engine.c:335:nsqrtasm": "5bbe4ecc6a238f047f0bece955efe7d4e6b27d040d71e0e93d3da3d140bdcd3c",
+    "pragmas.h:1305:divscale24": "ca12f9fcf2a070a45ec68580d738086e27da5445c876344a9db31e31d705b498",
+    "pragmas.h:164:mulscale24": "5273a91f29fce829875fc63f18879e81ad31c43dbf147b154aa7541935f4067d",
+    "pragmas.h:1241:divscale16": "36761ac41ed0e990a0c28e56da0266731ad0525c7d2995bc77a7fc7dda5788c9",
+    "pragmas.h:116:mulscale16": "1eb294fbe9cd3ead5c8b172c37a0b1824ec885f6bd3d09ca0c4a2179ab2b0187",
+    "pragmas.h:386:dmulscale14": "7ebdd86229c5b6fdc6803b282ee3697d5a76a93877a256d3ce55a432e2925fd6",
+    "engine.c:351:msqrtasm": "9492bdbd5729131ce375c8957e8b2029b27061691078a98b42d12c82286338f0",
+    "pragmas.h:1689:ksgn": "57b5502934fde91c93ff81cc0f9da9bfbb041123ac496476bb71f46566788d68",
+    "pragmas.h:1682:klabs": "5ed1d04032ed2f0c939213f754a8e57d26ccb79a6a35fbf14603ca23a1720276",
+    "pragmas.h:1428:clearbufbyte": "76ecbbe22ce32070a8c1568b1faa4337b2dddbdd0305eafae086f5b52d67b4c6",
+    "pragmas.h:1369:divscale32": "6e76bc5ce00d17158c38ef90d92e31aa22762f247e88dbf97bbed3b9fe5cc06f",
+    "pragmas.h:1321:divscale26": "8627d3ed1332e84312ea6eb956064417f3ee7778c0f24a5906649ee9f8e35fe6",
+    "pragmas.h:1337:divscale28": "cedb2e3293424c77418fb14a406347ca0b239c58db8510585f737ae36edeae24",
+    "pragmas.h:1225:divscale14": "5d916361a4fc1bef2b7c3270f2bfb8ca4f0cff271b233b014ae334bd930940b5",
+    "pragmas.h:212:mulscale32": "d94b7718a26d0411572874b9397550e2886d89a8bd3c2f8302c659602ff0b717",
+    "pragmas.h:26:mulscale1": "e384071e0fe2a3012fb685a1bd5aeaeb39394cdaee4f75f3b6ed10cd397a4d98",
+    "pragmas.h:1273:divscale20": "399bf3e96b182fecd917569fafb4110abebb026c74b395d6fc5210eadee12dbe"
+  },
+  "functions": [
+    {"name": "getceilzofslope","offset": 108211,"bytes": 222,"code_sha256": "8c3ff161b4afb82d171c512a65fc28e805c5740bac6fd59ae1beb992af6a137e","semantic_acceptance": false,"shared_epilogue_offset": 73273,"prologue_hex": "5156575583ec0452","frame": "24 bytes below entry ESP: saved ECX/ESI/EDI/EBP, four-byte local dx, four-byte saved dax. Every exit jumps to the same add-ESP-8/pop-four/RET epilogue; EBP is a sector offset, not a frame pointer."},
+    {"name": "getflorzofslope","offset": 108433,"bytes": 222,"code_sha256": "a77a26d8edf566ae5cb50429d7c5e3d42994944212fdcc9bfc6895c92e577526","semantic_acceptance": false,"shared_epilogue_offset": 73273,"prologue_hex": "5156575583ec0452","frame": "24 bytes below entry ESP: saved ECX/ESI/EDI/EBP, four-byte local dx, four-byte saved dax. Every exit jumps to the same add-ESP-8/pop-four/RET epilogue; EBP is a sector offset, not a frame pointer."},
+    {"name": "lintersect","offset": 64583,"bytes": 291,"code_sha256": "3a6ff802852aa3da38b5422651b9040a24b6eb31532e24884933be0038003898","source_body_sha256": "4645000b2aa8cf80b42de9c092b4e177e738215aacede2633665189e9750f6e5","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations","shared_epilogue_offset": 64865,"frame": "48 bytes below entry ESP: saved ESI/EDI/EBP plus36 locals. Local epilogue adds36, pops three and RET36 consumes nine stack arguments."},
+    {"name": "rintersect","offset": 64874,"bytes": 256,"code_sha256": "a8b5822f7d471d11fe75b289b540c355445a6980cb5cf0e37e25429bd4df01c3","source_body_sha256": "53d2889ab131129a11a906a7d81822b5d77bcff8b45f679e37eecc6334a4ee3e","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations","shared_epilogue_offset": 64868,"frame": "36 bytes below entry ESP: saved ESI/EDI/EBP plus24 locals. Local ADD ESP,24 then shared pop-three/RET36 at lintersect+285."},
+    {"name": "rotatepoint","offset": 73281,"bytes": 152,"code_sha256": "e88a993d311d9ff193fda6cbbeaa6d0d872d555cfa95de945c5a58f03b807820","source_body_sha256": "2204372a1f70d6462ddc37f819b381327f90794dd9f1e50d75d3c2dacffad274","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations","shared_epilogue_offset": 33782,"frame": "24 bytes below entry ESP: saved ESI/EDI/EBP, four-byte local and two saved pivots. Shared ADD ESP,12/pop-three/RET12 balances frame and three stack arguments."},
+    {"name": "clipinsidebox","offset": 33331,"bytes": 235,"code_sha256": "ce81e84d4453f9d5f6b0a7671f2822742a70322c846241dfb10f472f91e47f2b","source_body_sha256": "800d1cb69dcc895af95ebe7ec0036937dbff9ee997f54de755ab69f124dd2140","authored_site_count": 0,"authored_bytes": 0,"semantic_acceptance": false,"local_body_review": "arithmetic complete; wall-index caller/integration proof remains open","frame": "24 bytes: push ESI/EDI/EBP plus12 locals; local ADD ESP,12/pop-three/RET balances every path.","decoded_instruction_count": 98,"decoded_bytes": 235,"native_fixup_count": 2,"review_scope": "Exact function body only; not a production section acceptance or C-byte credit."},
+    {"name": "clipinsideboxline","offset": 33566,"bytes": 225,"code_sha256": "0061274d37723e8ce92d7fcf4436fd5f2d5914310ab10d1078c926a96ea16123","source_body_sha256": "3624865de6b54f6ed93729ec086b5bb7e24068ecd893a04262ff1ff98e15908a","authored_site_count": 0,"authored_bytes": 0,"semantic_acceptance": false,"local_body_review": "all32-bit input words; no external memory or helper boundaries","frame": "24 bytes: push ESI/EDI/EBP,8 locals and saved x. Shared tail at0x83f6 adds12,pops three and RET12 consumes the three caller stack arguments; rotatepoint also uses this identical tail.","decoded_instruction_count": 93,"decoded_bytes": 225,"native_fixup_count": 0,"review_scope": "Exact function body only; not a production section acceptance or C-byte credit."},
+    {"name": "initksqrt","offset": 35807,"bytes": 174,"code_sha256": "1de8d28f3a213f5db5352bf6209bb1a018a1f67988cac87ede4ebcb4b6594a5b","source_body_sha256": "50286db1be8dafc420e08ea87afa4229e7b0cb5a8d9cecda87d021f354da599e","authored_site_count": 1,"authored_bytes": 35,"semantic_acceptance": false,"local_body_review": "All counters, shifts, array writes and the native primitive result range proved for the4096 actual initializer inputs; loadtables direct call ignores the implicit return. Other API/caller ordering remains open.","shared_epilogue_offset": 29474,"frame": "24 bytes below entry ESP: saved EBX/ECX/EDX/ESI/EDI and four-byte local. Local ADD ESP,4 then shared POP EDI/ESI/EDX/ECX/EBX/RET at0x7322 restores both loop exit and caller stack."},
+    {"name": "keepaway","offset": 71477,"bytes": 163,"code_sha256": "95f133533b21d1e75c83411002d741ab4a7b1aacaaf3c57d49497c8473980cfa","source_body_sha256": "253b5290f487f3f64979f1040a3cc5288620a88ec6be8561fe1ebfb32934ff73","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations","shared_epilogue_offset": 17990,"frame": "36 bytes below entry ESP: saved ECX/ESI/EDI/EBP plus20 locals; the successful side test jumps to shared ADD ESP,20/pop-four/RET."},
+    {"name": "raytrace","offset": 71640,"bytes": 510,"code_sha256": "c2c1499fb32a499ddbcb0d920d9d65ead1ce588efd355455310b676499df4707","source_body_sha256": "0334e512f71827372ca7954fe4fc60913a3b462bb8976d07e455888c0902a7fa","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations","shared_epilogue_offset": 72143,"frame": "60 bytes below entry ESP: saved ESI/EDI/EBP plus32 locals and four saved register arguments. ADD ESP,48/pop-three/RET restores every returning path."},
+    {"name": "cansee","offset": 57919,"bytes": 628,"code_sha256": "fe49ac9bc4056362a3fae796190c4a94b231f0eead150f72f1c4834d6a4170db","source_body_sha256": "a5b204fdc03552a539503d77bca774719e255082bc42b2a84fc4eb29cfc51467","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations","shared_epilogue_offset": 58538,"frame": "76 bytes below entry ESP: saved ESI/EDI/EBP,52 locals and three saved register arguments. ADD ESP,64/pop-three/RET16 restores every path. Two getzsofslope calls use valid local long output slots and balance their own fifth-argument stack word."},
+    {"name": "krand","offset": 80785,"bytes": 20,"code_sha256": "83f3c4b0c44e081d7188e6efb9827784aafc9c3a1bad4bdaac22369f3ffbf29d","source_body_sha256": "af555e81b24032556fb50dd5170c5cf4ca8817ef1a3c9980b2c2c0069fe33a3a","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations","frame": "No frame, leaf RET."},
+    {"name": "getpalookup","offset": 116154,"bytes": 46,"code_sha256": "3b7d0e1e645fea8d90fc53f68acdd0a513b5988b1fd2316ee2e666b3023f3660","source_body_sha256": "034ce9121369e83c9b1e6afa77dcc33223b0a01f389323e74c8e0713b9c41d5b","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations","frame": "PUSH EBX/ECX8; both local returns POP ECX/EBX; no stack arguments."},
+    {"name": "preparemirror","offset": 107010,"bytes": 529,"code_sha256": "358434802fa68684bcaa4f98f84416070f954a221f96bf1cf9c8b5c0b1f45447","source_body_sha256": "9aec782aa9b20b888181d37312036f40935c5be72fbe7a4dd35519117e02177f","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations","shared_epilogue_offset": 71471,"frame": "36 bytes below entry ESP: ESI/EDI/EBP12, locals16, saved EAX/EDX8. ADD ESP24 then shared POP EBP/EDI/ESI/RET24 consumes six stack arguments. All local exits use this tail; no invented C return value."},
+    {"name": "initfastcolorlookup","offset": 94020,"bytes": 490,"code_sha256": "ae0b38d26b4537de9f5067a2bfb6f217c68dd291f9dbb4d3c9fb305e5985a32d","source_body_sha256": "56dbf5e6108f10aec608adcf115fd2e9da1c6915e54388ee10302b6591f6b865","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations_and_reverse_cursor","shared_epilogue_offset": 32376,"frame": "20 bytes below entry ESP: ECX/ESI/EDI/EBP16 plus saved EAX4. Shared ADD ESP4/POP4/RET restores all saves."},
+    {"name": "getclosestcol","offset": 94510,"bytes": 478,"code_sha256": "8c6243158fa5a9a9fd28aa08c52a061fe4dea5c50ffabb6b491e8b16aa5b27ea","source_body_sha256": "89d5718d0f45607ce8ab535062850335875a27989aeb9aaf0406b849af3ae75c","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations_and_reverse_cursor","shared_epilogue_offset": 17990,"frame": "36 bytes below entry ESP: ECX/ESI/EDI/EBP16, locals16, saved EAX4. Both exits share ADD ESP20/POP4/RET."},
+    {"name": "setview","offset": 83637,"bytes": 455,"code_sha256": "63dca96760015d8bf0d47905628f73f4ec22d311d60a85beb8f6f67d35fffd62","source_body_sha256": "1b64a949d336a29a83e93115934e181a4c9ef9a1820746deebb213cbb0662566","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations_or_no_ordinary_arithmetic","shared_epilogue_offset": 84088,"frame": "12 bytes below entry ESP: ESI/EDI/EBP saves, no locals/stack arguments. All exits POP EBP/EDI/ESI/RET locally."},
+    {"name": "setaspect","offset": 84092,"bytes": 101,"code_sha256": "9460a592a06f076ca6080a17d3450d827c580f03b0444b1b81797ed9ac2ae8b8","source_body_sha256": "38e8cc63d02e31bd4e6b69c6469001b2f2a86c85649dff43f71a6d359b60ea63","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations_or_no_ordinary_arithmetic","shared_epilogue_offset": 84190,"frame": "8 bytes below entry ESP: EBX/ECX saves, no locals/stack arguments. POP ECX/EBX/RET."},
+    {"name": "dosetaspect","offset": 84193,"bytes": 414,"code_sha256": "2b6fedaea545c4cf6d71e5416581ed65d15f07ec559061f4562fa9d186b1a294","source_body_sha256": "e6a321814cc2da485a73de18b09739f85f06a973a831f87573a0b7b40c306bd9","semantic_acceptance": false,"arithmetic_status": "normalized_wrapped_word_operations_or_no_ordinary_arithmetic","shared_epilogue_offset": 27890,"frame": "28 bytes below entry ESP: EBX/ECX/EDX/ESI/EDI/EBP24 plus local4. Both exits branch to ADD ESP4/JMP then POP EBP/EDI/ESI/EDX/ECX/EBX/RET at0x7321."}
+  ],
+  "spans": [
+    {"function": "getceilzofslope","offset": 108310,"bytes": "a9000000ff89c3750dc1eb0c668b0c5d00000000eb0bc1eb18668b0c5d00200000d3e888e9668b044500000000d3e8","length": 47,"declaration": "engine.c:335:nsqrtasm","source_call": {"file": "engine.c","line": 7901,"column": 7},"internal_branches": [{"from_offset": 108317,"to_offset": 108332},{"from_offset": 108330,"to_offset": 108343}],"relocations": [{"relative_offset": 16,"width": 4,"location": 9,"relative": false,"frame": [1,2],"target_method": 2,"target_name": "_shlookup","displacement": 0},{"relative_offset": 29,"width": 4,"location": 9,"relative": false,"frame": [1,2],"target_method": 2,"target_name": "_shlookup","displacement": 0},{"relative_offset": 41,"width": 4,"location": 9,"relative": false,"frame": [1,2],"target_method": 2,"target_name": "_sqrtable","displacement": 0}]},
+    {"function": "getceilzofslope","offset": 108388,"bytes": "f7ea89c389f089d6f7ef01d811f20facd003","length": 18,"declaration": "pragmas.h:254:dmulscale3","source_call": {"file": "engine.c","line": 7902,"column": 6},"internal_branches": [],"relocations": []},
+    {"function": "getceilzofslope","offset": 108418,"bytes": "f7eaf7f9","length": 4,"declaration": "pragmas.h:14:scale","source_call": {"file": "engine.c","line": 7903,"column": 34},"internal_branches": [],"relocations": []},
+    {"function": "getflorzofslope","offset": 108532,"bytes": "a9000000ff89c3750dc1eb0c668b0c5d00000000eb0bc1eb18668b0c5d00200000d3e888e9668b044500000000d3e8","length": 47,"declaration": "engine.c:335:nsqrtasm","source_call": {"file": "engine.c","line": 7914,"column": 7},"internal_branches": [{"from_offset": 108539,"to_offset": 108554},{"from_offset": 108552,"to_offset": 108565}],"relocations": [{"relative_offset": 16,"width": 4,"location": 9,"relative": false,"frame": [1,2],"target_method": 2,"target_name": "_shlookup","displacement": 0},{"relative_offset": 29,"width": 4,"location": 9,"relative": false,"frame": [1,2],"target_method": 2,"target_name": "_shlookup","displacement": 0},{"relative_offset": 41,"width": 4,"location": 9,"relative": false,"frame": [1,2],"target_method": 2,"target_name": "_sqrtable","displacement": 0}]},
+    {"function": "getflorzofslope","offset": 108610,"bytes": "f7ea89c389f089d6f7ef01d811f20facd003","length": 18,"declaration": "pragmas.h:254:dmulscale3","source_call": {"file": "engine.c","line": 7915,"column": 6},"internal_branches": [],"relocations": []},
+    {"function": "getflorzofslope","offset": 108640,"bytes": "f7eaf7f9","length": 4,"declaration": "pragmas.h:14:scale","source_call": {"file": "engine.c","line": 7916,"column": 32},"internal_branches": [],"relocations": []},
+    {"function": "lintersect","offset": 64782,"bytes": "89c2c1fa08c1e018f7fb","length": 10,"declaration": "pragmas.h:1305:divscale24","source_call": {"file": "engine.c","line": 4891,"column": 6},"internal_branches": [],"relocations": []},
+    {"function": "lintersect","offset": 64798,"bytes": "f7ea0facd018","length": 6,"declaration": "pragmas.h:164:mulscale24","source_call": {"file": "engine.c","line": 4892,"column": 50},"internal_branches": [],"relocations": []},
+    {"function": "lintersect","offset": 64816,"bytes": "f7ea0facd018","length": 6,"declaration": "pragmas.h:164:mulscale24","source_call": {"file": "engine.c","line": 4893,"column": 50},"internal_branches": [],"relocations": []},
+    {"function": "lintersect","offset": 64842,"bytes": "f7ea0facd018","length": 6,"declaration": "pragmas.h:164:mulscale24","source_call": {"file": "engine.c","line": 4894,"column": 50},"internal_branches": [],"relocations": []},
+    {"function": "rintersect","offset": 65044,"bytes": "89c2c1fa10c1e010f7fb","length": 10,"declaration": "pragmas.h:1241:divscale16","source_call": {"file": "engine.c","line": 4918,"column": 6},"internal_branches": [],"relocations": []},
+    {"function": "rintersect","offset": 65060,"bytes": "f7ea0facd010","length": 6,"declaration": "pragmas.h:116:mulscale16","source_call": {"file": "engine.c","line": 4919,"column": 50},"internal_branches": [],"relocations": []},
+    {"function": "rintersect","offset": 65080,"bytes": "f7ea0facd010","length": 6,"declaration": "pragmas.h:116:mulscale16","source_call": {"file": "engine.c","line": 4920,"column": 50},"internal_branches": [],"relocations": []},
+    {"function": "rintersect","offset": 65100,"bytes": "f7ea0facd010","length": 6,"declaration": "pragmas.h:116:mulscale16","source_call": {"file": "engine.c","line": 4921,"column": 50},"internal_branches": [],"relocations": []},
+    {"function": "rotatepoint","offset": 73361,"bytes": "f7ea89c389f089d6f7ef01d811f20facd00e","length": 18,"declaration": "pragmas.h:386:dmulscale14","source_call": {"file": "engine.c","line": 5538,"column": 30},"internal_branches": [],"relocations": []},
+    {"function": "rotatepoint","offset": 73402,"bytes": "f7ea89c389f089d6f7ef01d811f20facd00e","length": 18,"declaration": "pragmas.h:386:dmulscale14","source_call": {"file": "engine.c","line": 5539,"column": 30},"internal_branches": [],"relocations": []},
+    {"function": "initksqrt","offset": 35848,"bytes": "b800000040bb0000002039c17c0529c18d049829d8d1e8c1eb0275ee39c183d8ffd1e8","length": 35,"declaration": "engine.c:351:msqrtasm","source_call": {"file": "engine.c","line": 2752,"column": 34},"internal_branches": [{"offset": 35860,"target": 35867},{"offset": 35874,"target": 35858}],"relocations": []},
+    {"function": "keepaway","offset": 71537,"bytes": "01db19c039d81400","length": 8,"declaration": "pragmas.h:1689:ksgn","source_call": {"file": "engine.c","line": 5319,"column": 7},"internal_branches": [],"relocations": []},
+    {"function": "keepaway","offset": 71551,"bytes": "01db19c039d81400","length": 8,"declaration": "pragmas.h:1689:ksgn","source_call": {"file": "engine.c","line": 5319,"column": 49},"internal_branches": [],"relocations": []},
+    {"function": "keepaway","offset": 71564,"bytes": "85c07902f7d8","length": 6,"declaration": "pragmas.h:1682:klabs","source_call": {"file": "engine.c","line": 5320,"column": 11},"internal_branches": [{"offset": 71566,"target": 71570}],"relocations": []},
+    {"function": "keepaway","offset": 71576,"bytes": "85c07902f7d8","length": 6,"declaration": "pragmas.h:1682:klabs","source_call": {"file": "engine.c","line": 5320,"column": 24},"internal_branches": [{"offset": 71578,"target": 71582}],"relocations": []},
+    {"function": "raytrace","offset": 71972,"bytes": "f7eaf7f9","length": 4,"declaration": "pragmas.h:14:scale","source_call": {"file": "engine.c","line": 5351,"column": 52},"internal_branches": [],"relocations": []},
+    {"function": "raytrace","offset": 71990,"bytes": "f7eaf7f9","length": 4,"declaration": "pragmas.h:14:scale","source_call": {"file": "engine.c","line": 5352,"column": 52},"internal_branches": [],"relocations": []},
+    {"function": "raytrace","offset": 72039,"bytes": "85c07902f7d8","length": 6,"declaration": "pragmas.h:1682:klabs","source_call": {"file": "engine.c","line": 5356,"column": 29},"internal_branches": [{"offset": 72041,"target": 72045}],"relocations": []},
+    {"function": "raytrace","offset": 72053,"bytes": "85c07902f7d8","length": 6,"declaration": "pragmas.h:1682:klabs","source_call": {"file": "engine.c","line": 5356,"column": 98},"internal_branches": [{"offset": 72055,"target": 72059}],"relocations": []},
+    {"function": "raytrace","offset": 72075,"bytes": "85c07902f7d8","length": 6,"declaration": "pragmas.h:1682:klabs","source_call": {"file": "engine.c","line": 5356,"column": 177},"internal_branches": [{"offset": 72077,"target": 72081}],"relocations": []},
+    {"function": "raytrace","offset": 72091,"bytes": "85c07902f7d8","length": 6,"declaration": "pragmas.h:1682:klabs","source_call": {"file": "engine.c","line": 5356,"column": 244},"internal_branches": [{"offset": 72093,"target": 72097}],"relocations": []},
+    {"function": "cansee","offset": 58247,"bytes": "89c2c1fa08c1e018f7fb","length": 10,"declaration": "pragmas.h:1305:divscale24","source_call": {"file": "engine.c","line": 4465,"column": 8},"internal_branches": [],"relocations": []},
+    {"function": "cansee","offset": 58265,"bytes": "f7ea0facd018","length": 6,"declaration": "pragmas.h:164:mulscale24","source_call": {"file": "engine.c","line": 4466,"column": 48},"internal_branches": [],"relocations": []},
+    {"function": "cansee","offset": 58291,"bytes": "f7ea0facd018","length": 6,"declaration": "pragmas.h:164:mulscale24","source_call": {"file": "engine.c","line": 4467,"column": 48},"internal_branches": [],"relocations": []},
+    {"function": "cansee","offset": 58309,"bytes": "f7ea0facd018","length": 6,"declaration": "pragmas.h:164:mulscale24","source_call": {"file": "engine.c","line": 4468,"column": 48},"internal_branches": [],"relocations": []},
+    {"function": "preparemirror","offset": 107139,"bytes": "f7eaf7f9","length": 4,"declaration": "pragmas.h:14:scale","source_call": {"file": "engine.c","line": 7824,"column": 57},"internal_branches": [],"relocations": []},
+    {"function": "preparemirror","offset": 107183,"bytes": "f7eaf7f9","length": 4,"declaration": "pragmas.h:14:scale","source_call": {"file": "engine.c","line": 7825,"column": 57},"internal_branches": [],"relocations": []},
+    {"function": "preparemirror","offset": 107323,"bytes": "f7eaf7f9","length": 4,"declaration": "pragmas.h:14:scale","source_call": {"file": "engine.c","line": 7832,"column": 37},"internal_branches": [],"relocations": []},
+    {"function": "preparemirror","offset": 107470,"bytes": "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa","length": 61,"declaration": "pragmas.h:1428:clearbufbyte","source_call": {"file": "engine.c","line": 7836,"column": 3},"internal_branches": [{"from_offset": 107473,"to_offset": 107488},{"from_offset": 107478,"to_offset": 107481},{"from_offset": 107486,"to_offset": 107531},{"from_offset": 107494,"to_offset": 107498},{"from_offset": 107504,"to_offset": 107511},{"from_offset": 107521,"to_offset": 107525},{"from_offset": 107528,"to_offset": 107531}],"relocations": []},
+    {"function": "initfastcolorlookup","offset": 94132,"bytes": "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa","length": 61,"declaration": "pragmas.h:1428:clearbufbyte","source_call": {"file": "engine.c","line": 7022,"column": 2},"internal_branches": [{"from_offset": 94135,"to_offset": 94150},{"from_offset": 94140,"to_offset": 94143},{"from_offset": 94148,"to_offset": 94193},{"from_offset": 94156,"to_offset": 94160},{"from_offset": 94166,"to_offset": 94173},{"from_offset": 94183,"to_offset": 94187},{"from_offset": 94190,"to_offset": 94193}],"relocations": []},
+    {"function": "initfastcolorlookup","offset": 94210,"bytes": "83f904730df6c1017401aad1e9f366abeb2bf7c7010000007402aa49f7c702000000740566ab83e90289cbc1e902f3abf6c302740266abf6c3017401aa","length": 61,"declaration": "pragmas.h:1428:clearbufbyte","source_call": {"file": "engine.c","line": 7023,"column": 2},"internal_branches": [{"from_offset": 94213,"to_offset": 94228},{"from_offset": 94218,"to_offset": 94221},{"from_offset": 94226,"to_offset": 94271},{"from_offset": 94234,"to_offset": 94238},{"from_offset": 94244,"to_offset": 94251},{"from_offset": 94261,"to_offset": 94265},{"from_offset": 94268,"to_offset": 94271}],"relocations": []},
+    {"function": "setview","helper_name": "divscale32","offset": 83734,"bytes": "31c0f7fb","length": 4,"declaration": "pragmas.h:1369:divscale32","source_call": {"file": "engine.c","line": 6367,"column": 16},"internal_branches": [],"relocations": []},
+    {"function": "setview","helper_name": "divscale16","offset": 83789,"bytes": "89c2c1fa10c1e010f7fb","length": 10,"declaration": "pragmas.h:1241:divscale16","source_call": {"file": "engine.c","line": 6370,"column": 25},"internal_branches": [],"relocations": []},
+    {"function": "setview","helper_name": "divscale32","offset": 84035,"bytes": "31c0f7fb","length": 4,"declaration": "pragmas.h:1369:divscale32","source_call": {"file": "engine.c","line": 6383,"column": 17},"internal_branches": [],"relocations": []},
+    {"function": "setview","helper_name": "divscale16","offset": 84071,"bytes": "89c2c1fa10c1e010f7fb","length": 10,"declaration": "pragmas.h:1241:divscale16","source_call": {"file": "engine.c","line": 6384,"column": 19},"internal_branches": [],"relocations": []},
+    {"function": "setaspect","helper_name": "divscale32","offset": 84108,"bytes": "31c0f7fb","length": 4,"declaration": "pragmas.h:1369:divscale32","source_call": {"file": "engine.c","line": 6391,"column": 22},"internal_branches": [],"relocations": []},
+    {"function": "setaspect","helper_name": "divscale32","offset": 84130,"bytes": "31c0f7fb","length": 4,"declaration": "pragmas.h:1369:divscale32","source_call": {"file": "engine.c","line": 6394,"column": 13},"internal_branches": [],"relocations": []},
+    {"function": "setaspect","helper_name": "scale","offset": 84155,"bytes": "f7eaf7f9","length": 4,"declaration": "pragmas.h:14:scale","source_call": {"file": "engine.c","line": 6395,"column": 16},"internal_branches": [],"relocations": []},
+    {"function": "setaspect","helper_name": "scale","offset": 84181,"bytes": "f7eaf7f9","length": 4,"declaration": "pragmas.h:14:scale","source_call": {"file": "engine.c","line": 6396,"column": 14},"internal_branches": [],"relocations": []},
+    {"function": "dosetaspect","helper_name": "divscale26","offset": 84241,"bytes": "89c2c1fa06c1e01af7fb","length": 10,"declaration": "pragmas.h:1321:divscale26","source_call": {"file": "engine.c","line": 6407,"column": 57},"internal_branches": [],"relocations": []},
+    {"function": "dosetaspect","helper_name": "divscale28","offset": 84299,"bytes": "89c2c1fa04c1e01cf7fb","length": 10,"declaration": "pragmas.h:1337:divscale28","source_call": {"file": "engine.c","line": 6411,"column": 22},"internal_branches": [],"relocations": []},
+    {"function": "dosetaspect","helper_name": "klabs","offset": 84328,"bytes": "85c07902f7d8","length": 6,"declaration": "pragmas.h:1682:klabs","source_call": {"file": "engine.c","line": 6412,"column": 34},"internal_branches": [{"from_offset": 84330,"to_offset": 84334}],"relocations": []},
+    {"function": "dosetaspect","helper_name": "divscale14","offset": 84334,"bytes": "89c2c1fa12c1e00ef7fb","length": 10,"declaration": "pragmas.h:1225:divscale14","source_call": {"file": "engine.c","line": 6412,"column": 23},"internal_branches": [],"relocations": []},
+    {"function": "dosetaspect","helper_name": "mulscale32","offset": 84431,"bytes": "f7ea","length": 2,"declaration": "pragmas.h:212:mulscale32","source_call": {"file": "engine.c","line": 6419,"column": 10},"internal_branches": [],"relocations": []},
+    {"function": "dosetaspect","helper_name": "mulscale1","offset": 84447,"bytes": "f7ea0facd001","length": 6,"declaration": "pragmas.h:26:mulscale1","source_call": {"file": "engine.c","line": 6420,"column": 41},"internal_branches": [],"relocations": []},
+    {"function": "dosetaspect","helper_name": "mulscale16","offset": 84498,"bytes": "f7ea0facd010","length": 6,"declaration": "pragmas.h:116:mulscale16","source_call": {"file": "engine.c","line": 6424,"column": 20},"internal_branches": [],"relocations": []},
+    {"function": "dosetaspect","helper_name": "divscale20","offset": 84551,"bytes": "89c2c1fa0cc1e014f7fb","length": 10,"declaration": "pragmas.h:1273:divscale20","source_call": {"file": "engine.c","line": 6428,"column": 39},"internal_branches": [],"relocations": []}
+  ],
+  "shared_epilogue": {
+    "offset": 73273,
+    "bytes": "83c4085d5f5e59c3"
+  },
+  "helper_contracts": {
+    "nsqrtasm": {
+      "inputs": "Full initialized EAX word; shlookup must have the values established by initksqrt.",
+      "bounds_proof": "For low-24-bit inputs, EBX=input>>12 is 0..4095. For high inputs EBX=input>>24 is 1..255 and the second lookup adds 4096 entries. With k=0 for index 0 and floor(log4(index))+1 otherwise, low table CL=2*k, CH=10-k; high table CL=2*(k+6), CH=10-(k+6). First shifted EAX is at most 4095 on both paths, so sqrtable[4096] stays in bounds and EAX high 16 bits are zero. MOV AX therefore initializes the full result, then final SHR returns 0..65535. All hardware counts are 0..20 (first) and 0..10 (last).",
+      "clobbers": "EAX/EBX/ECX exactly as declared; EDX/ESI/EDI/EBP and ESP unchanged. Three complete table fixups lie inside each 47-byte span; both branch targets remain inside the span.",
+      "caller_status": "Pinned loadtables calls the fully reviewed initksqrt before attempting tables.dat and then sets tablesloaded=1. The independent local reviewer proves all4352 shift entries,4096 roots and complete unsigned32 lookup-index bounds. Public API/caller ordering before loadtables remains an integration gate; no universal initialization claim."
+    },
+    "dmulscale3": {
+      "inputs": "Initialized EAX=dx, EDX=wrapped(day-wall.y), ESI=wrapped(-dy), EDI=wrapped(dax-wall.x).",
+      "operation": "Two signed 32x32 products; ADD/ADC combine their 64-bit words modulo 2^64, then SHRD returns bits 3..34 in EAX. EBX/EDX/ESI are clobbered, ECX/EDI/EBP/ESP preserved. ECX retains the square-root result shifted by five."
+    },
+    "scale": {
+      "inputs": "EAX is sign-extended heinum, EDX the initialized determinant result, ECX the nonzero shifted square-root result.",
+      "operation": "Signed IMUL followed by IDIV; normal-path EAX quotient/EDX remainder are initialized. Original nonzero-divisor and representable-quotient domain is retained; geometry/caller proof of the quotient bound remains open.",
+      "machine_fault_contract": "No C division is evaluated. The native IMUL/IDIV boundary preserves hardware division faults. Raytrace filters zero bot but does not clamp quotient overflow. A mathematical quotient bound would be required before replacing this boundary with ordinary C; it is not assumed here.",
+      "mirror_inputs": "First two sites: EAX=dx/dy, EDX=wrapped doubled projection, ECX=nonzero wrapped squared length j. Third: EAX=wrapped(dahoriz-100), EDX=wrapped(windowx2-windowx1), ECX320. Full signed32 products fit signed64, but signed quotient overflow is not excluded; native IDIV fault remains.",
+      "aspect_inputs": "setaspect first EAX=xdimen, EDX=yxaspect, ECX320; second EAX320, EDX=xyaspect, ECXxdimen. Signed64 products are exact, native zero/quotient-overflow faults remain. All setup/result stores stay compiler C."
+    },
+    "divscale24": {
+      "operation": "EDX:EAX is the exact signed64 numerator topt*2^24, formed by MOV/SAR8/SHL24; IDIV EBX truncates toward zero. EAX/EDX modified; EBX/ECX/ESI/EDI/EBP/ESP preserved.",
+      "caller_bound": "Signed bot !=0; accepted branches imply same signs, |topt|<|bot|, so 0<=quotient<2^24 even for bot=LONG_MIN. No quotient overflow can reach this IDIV through these branches."
+    },
+    "divscale16": {
+      "operation": "MOV/SAR16/SHL16 forms signed64 topt*2^16; IDIV EBX returns signed quotient/remainder and modifies EAX/EDX only.",
+      "caller_bound": "Signed bot !=0 and topt has same sign or is zero. Quotient overflow is possible and remains the original hardware fault. Example vx=1,vy=0,x1=y1=y3=0,x3=x4=LONG_MAX,y4=-1 gives bot1,topt LONG_MAX,topu0 and passes branch tests. No guard, clamp, helper replacement or new domain exclusion is introduced."
+    },
+    "mulscale16/mulscale24": {
+      "operation": "One-operand signed IMUL EDX forms exact64-bit product; SHRD returns bits16..47 or24..55 as a32-bit result. Full signed32 products fit signed64. EAX/EDX modified; other GP and ESP preserved. No C signed multiply/shift evaluates these helpers."
+    },
+    "dmulscale14": {
+      "operation": "Two signed32 products added by ADD/ADC modulo64, then SHRD returns bits14..45. EAX/EDX/EBX/ESI modified; ECX/EDI/EBP/ESP preserved.",
+      "caller_bound": "rotatepoint EDX=dacos and EDI=dasin come from signed16 sintable entries; both magnitudes <=32768 without relying on ideal trigonometry. Other inputs signed32, so absolute sum <=2^47, well inside signed64. Wrapped NEG of y is defined before helper entry."
+    },
+    "msqrtasm": {
+      "inputs": "ECX=(i<<18)+131072, i0..4095:4096 positive values131072..1073610752.",
+      "operation": "Exactly pinned35 bytes: MOV seeds, signed CMP/JL, wrapped SUB/LEA and logical shifts, unsigned CMP carry into SBB EAX,-1, final SHR. Fifteen iterations per input; independent math.isqrt agrees for every initializer input.",
+      "result": "EAX362..32765 on this input set, doubled in C to724..65530; other possible msqrtasm inputs are not qualified here.",
+      "clobbers": "EAX/EBX/ECX and flags genuinely change; EDX i, ESI k, EDI j, EBP and ESP remain unchanged; no memory/fixups in the primitive."
+    },
+    "ksgn": {
+      "inputs": "Initialized signed32 EBX; keepaway passes wrapped -dy or dx.",
+      "operation": "ADD EBX,EBX sets carry from the input sign; SBB EAX,EAX initializes the complete result. CMP unsigned EAX,EBX and ADC AL,0 yield exactly -1/0/+1 for negative/zero/positive input words, including INT_MIN. EAX/EBX/flags change; other GP and ESP remain unchanged."
+    },
+    "klabs": {
+      "inputs": "Initialized signed32 EAX.",
+      "operation": "TEST/JNS/NEG returns the native low word. INT_MIN remains INT_MIN (negative), not a mathematical nonnegative magnitude. EAX/flags change; other GP and ESP are unchanged. Every six-byte branch targets its exact span end."
+    },
+    "clearbufbyte": {
+      "inputs": "EDI=initialized wrapped screen address, ECX=unsigned byte-count word, EAX=0xffffffff.",
+      "operation": "All61 bytes retained, including both length/alignment paths and 7 branches to internal boundaries/span end. STOS consumes ES:EDI and original DF; EDI/ECX and the long-path EBX remainder change, EAX/EDX/ESI/EBP/ESP stay unchanged. No stack or fixups in this span. Rendering ES/DF and storage validity remain open; negative C count words are not capped or silently reinterpreted as a smaller request.",
+      "palette_inputs": "Two additional sites initialize EDI=colhere/colhead, ECX125/1000 and EAX0; same61-byte instruction body, no relocations within either span. Native flat ES/DF0 integration remains required."
+    },
+    "divscale32": {
+      "inputs": "Initialized signed32 high numerator in EDX, divisor in EBX. Every reviewed view/aspect site supplies EDX1.",
+      "operation": "Four authored bytes XOR EAX,EAX/IDIV EBX form signed64 top*2^32 and divide by signed32 EBX. EAX quotient/EDX remainder initialized on return, EBX and other GP/ESP preserved; flags not promised. Zero or unrepresentable quotients fault natively. With top1: divisors0,1,2,-1 fault, while-2 returns INT_MIN. No unsigned-quotient or positive-only substitution."
+    },
+    "divscale14/20/26/28": {
+      "operation": "Ten authored bytes MOV EDX,EAX/SAR(32-n)/SHL n/IDIV EBX form exact signed64 top*2^n, then native signed quotient/remainder. EAX/EDX and flags change, other GP/ESP preserved. No C division is evaluated.",
+      "local_bounds": "dosetaspect divscale28 top1 and comparison-excluded zero denominator imply |quotient|<=2^28, so no quotient overflow at that site. This does not prove table bounds or eliminate faults from other divide sites."
+    },
+    "mulscale32": {
+      "operation": "Exactly two authored bytes IMUL EDX, with signed32 EAX/EDX inputs, result high32 in EDX; EAX is genuine low32 clobber. The following MOV EAX,EDX is compiler C result routing and is excluded. Other GP/ESP preserved; flags not promised."
+    },
+    "mulscale1": {
+      "operation": "Six authored bytes IMUL EDX/SHRD EAX,EDX,1 return product bits1..32 in EAX; EDX high-product clobber. Full signed32 products fit signed64. Other GP/ESP preserved; flags not promised."
+    }
+  },
+  "limitations": [
+    "Fifty-three authored spans in fourteen functions total652 bytes; five additional bodies have zero authored sites. Other bodies/sites and returning native memory-overflow representation remain unreviewed.",
+    "This is not the production inline_assembly schema and cannot grant C or authored-byte attribution.",
+    "Complete original sections, globals, BSS and both linked placements are separately qualified.",
+    "Native line candidates include surrounding C setup and are not used as authored boundaries."
+  ],
+  "shared_epilogues": [
+    {"offset": 64865,"bytes": "83c4245d5f5ec22400","functions": ["lintersect"]},
+    {"offset": 64868,"bytes": "5d5f5ec22400","functions": ["rintersect"]},
+    {"offset": 33782,"bytes": "83c40c5d5f5ec20c00","functions": ["rotatepoint"]},
+    {"offset": 29474,"bytes": "5f5e5a595bc3","functions": ["initksqrt"]},
+    {"offset": 17990,"bytes": "83c4145d5f5e59c3","functions": ["keepaway","getclosestcol"]},
+    {"offset": 72143,"bytes": "83c4305d5f5ec3","functions": ["raytrace"]},
+    {"offset": 58538,"bytes": "83c4405d5f5ec21000","functions": ["cansee"]},
+    {"offset": 71471,"bytes": "5d5f5ec21800","functions": ["preparemirror"]},
+    {"offset": 32376,"bytes": "83c4045d5f5e59c3","functions": ["initfastcolorlookup"]},
+    {"offset": 84088,"bytes": "5d5f5ec3","functions": ["setview"]},
+    {"offset": 84190,"bytes": "595bc3","functions": ["setaspect"]},
+    {"offset": 27890,"bytes": "83c404e927060000","functions": ["dosetaspect"]},
+    {"offset": 29473,"bytes": "5d5f5e5a595bc3","functions": ["dosetaspect"]}
+  ],
+  "function_arithmetic_contracts": {
+    "lintersect": "All coordinate differences, three determinants and three result additions are normalized. Branches remain signed after pinned word reinterpretation. Zero denominator returns0 before helper; accepted fixed quotient is bounded. intx/inty/intz each require a writable four-byte long on the success path; they may alias each other, and ordered stores retain final-write behavior. Full caller/integration and API-return declaration review remains open.",
+    "rintersect": "All coordinate differences/determinants/result additions normalized. Signed filtering preserved; zero bot returns0 and an overflowing IDIV still faults. Three output pointers require writable four-byte storage on successful return and may alias. Caller/integration/API-return review remains open.",
+    "rotatepoint": "Short angle promotions with additions2048/2560 fit signed32; mask2047 bounds both indices within sintable[2048]. Signed16 coefficient promotion is defined. Wrapped x/y differences, NEG and two result sums normalized. x2/y2 may alias; no restrict introduced. Table initialization, caller output-storage and ignored/void return ABI remain integration review requirements.",
+    "clipinsideboxline": "Every input is a defined signed32 word. All translation differences/sums, edge differences, distance doubling, front-test and branch products are unsigned32 modulo operations before target signed32 interpretation. Each product is separately converted before signed comparison. Every branch returns0,1 or2; final boolean<<1 is defined. No division, external pointer/array access, calls or authored declarations occur. All native memory operands are frame/argument ESP-relative, frame/restoration and RET12 match. This closes local arithmetic/ABI/memory-body review for arbitrary input words under the pinned model, without full-engine production acceptance.",
+    "clipinsidebox": "Same complete modulo-word arithmetic and signed comparisons as the line routine. The packed32-byte wall record has x0,y4,point2 8; MAXWALLS8192 and the original wall array extent262144 belong to the independently owned BSS. Both wallnum and loaded point2 must index0..8191 for these C object accesses. The routine reads wall data and writes only its own frame. No new wall/distance guard, narrowing or recovery was added. Caller/map invariants remain an open integration gate.",
+    "initksqrt": "i iterates0..4095 then exits at4096; j is1,4,16,64,256,1024,4096 and k0..6. All signed shifts/additions remain nonnegative and below signed32 limits. The4096 msqrt inputs are exhaustively checked against independent exact isqrt; result<=32765 makes signed doubling<=65530. Root stores cover4096 unsigned-short entries; low shift stores cover0..4095 and high stores4096..4351, with nonnegative count fields. loadtables initialization precedes file I/O and does not depend on file success; other caller/return-use integration remains open.",
+    "keepaway": "All coordinate differences, wrapped -dy, side products and pointed-to additions normalized. first is0/1 and XOR1 stays0/1; ksgn increments are-1/0/+1. Two writable long pointers may alias; no restrict qualifier or cap is added. Degenerate geometry may loop indefinitely, as before. w must index clipit[512]; producer/map proof and return-value-use integration remain open.",
+    "raytrace": "clipnum is signed16, so initial clipnum-1 fits signed32, including negative values; valid positive lists need clipnum<=512. cnt walks256..-1, returning before a257th pair of scale calls. Positive topu is decremented at most256 times and remains >=-255, so its original decrement is defined. bot==0 is filtered; IDIV quotient overflow remains the original machine fault. Wrapped abs arguments and both Manhattan sums are reinterpreted signed before comparison, preserving INT_MIN behavior. Two writable long outputs may alias; fallback stores x3 then y3 and successful stores retain order. addclipline has no local capacity guard; the producer bound remains an explicit integration gate. If clipnum<=0, it returns -1 without accessing clipit or either output pointer; no non-null precondition is added to that path.",
+    "cansee": "Nine rows normalize all ray/wall coordinate differences, three determinants and three interpolated sums. Signed bot>0 and0<=t<bot tests bound divscale24 to0..2^24-1; signed32 products in mulscale24 fit signed64 before bit extraction. Coincident x/y returns sect1==sect2 before any sector/worklist access, including otherwise invalid sector numbers; no new sector-index precondition is added there. On traversal paths, valid sector/wall links and writable local slope outputs are separate memory requirements. Deduplication bounds worklist length by reachable sectors, not by512: a native513-sector witness returns1 after overwriting colnext[0] low16. Complete registration requires a faithful raw-memory access representation ; a new cap/widened array cannot silently replace this continuation.",
+    "krand": "Unsigned32 multiplication by27584621 and increment model all2^32 input seed words; signed32 cast stores the same representation. The logical16-bit shift returns0..65535. Five decoded native instructions, no authored helper, two randomseed fixups, no frame; EAX result, other GP and ESP preserved. Global seed object is owned; no game-seed selection restriction. Full engine remains unregistered.",
+    "getpalookup": "Signed SAR8 follows the pinned native implementation. Sum wraps unsigned32 and is interpreted signed32 before max0/min(numpalookups-1); both repeated macro evaluations are pure under the original single-threaded/no-signal contract. Short count minus1 always fits signed32, including nonpositive counts: original possibly negative return is retained. No table access or authored helper. Eight-byte EBX/ECX save frame restored on both RET paths; EAX result. No new initialization or positive-count precondition.",
+    "preparemirror": "All coordinate/projection/angle/horizon/address/count arithmetic normalized modulo32, retaining signed comparisons and SAR. j==0 returns before outputs; nonzero negative j and possible scale IDIV overflow still reach native helpers. Stores remain tposx,tposy,tang then mirror globals; long output aliases retain their order. Three scale spans and one61-byte clearbufbyte span remain authored. Valid wall/point2/sector/output objects, ES/DF rendering context, ylookup/screen extent, public return/caller use and broader initialization remain open integration gates. No worklist capacity assumption or new bounds guard.",
+    "initfastcolorlookup": "Three distance-table products wrap unsigned32 for all scale words. i64..0 gives j=(64-i)^2 before each store,0..4096; final unused update j4225, so recurrence itself is representable. Both symmetric indexes cover0..128. The reverse palette cursor forms its final before-base value by checked flat32 address subtraction, never by out-of-bounds C pointer arithmetic. All256 reads use offsets765,762,...0 and three-byte records. Declared char is unsigned8 under the pinned model. For palette components0..63 the bucket index is73..584, within colhead[1000]/colhere[125]; range/initialization and ES/DF are caller integration gates, not newly enforced restrictions. colnext links point to a previously visited higher index or -1. Full memory/API return/caller acceptance remains open.",
+    "getclosestcol": "Signed SAR3, grid/index arithmetic, mindist increment, component complements and four accumulated distance additions retain low32 words with explicit unsigned operations. Fixed k26..-1 and fallback i255..-1 do not overflow; fallback final pointer update uses integer address subtraction without dereference. Under separately stated6-bit palette/query and unchanged initialized lookup graph, bucket/neighbor/table indexes and finite chains are locally bounded. That conditional proof does not exclude the known cansee mutation or establish all native public inputs. No chain cap, scale restriction or new component clamp. No authored helpers; EAX result with ECX/ESI/EDI/EBP restored through shared tail. Whole-engine memory/initialization/return integration remains open.",
+    "setview": "Four viewport shifts, dimensions, screen products, column end/start, middle counter, offset and stereo calculations wrap unsigned32 before signed32 interpretation. First and last strict-less-than counters cannot overflow on a returning valid-object path; middle <= counter now wraps explicitly. Short column stores preserve native low16 target conversion; no new height clamp. Four authored divscale spans and two C setaspect calls retain order and all native divide faults. x/y and1600-entry column-array bounds, short conversion model, callers, initialization and ignored/void public return use remain integration gates. No new dimension/denominator guard.",
+    "setaspect": "No ordinary C arithmetic requires normalization here: ordered assignments and four original hardware helpers remain. First two divscale32 use EDX1, forming signed64 numerator2^32. Zero denominator and unrepresentable signed quotients still fault. Two scale sites retain full signed products and original denominators320/xdimen. Stored globals can already change before a fault, exactly as native. No fake return or positive-only dimension assumption; callers/global/API-return integration remains open.",
+    "dosetaspect": "Eight base view/aspect arithmetic rows plus active SUPERBUILD near-threshold product wrap modulo32. Signed SAR and fixed helper calls are unchanged. The down-counter starts from wrapped(ydim*4-1) and terminates at-1 if memory operations return. The forward counter is bounded by signed xdimen and the reciprocal loop covers1..16383 within distrecip[16384], leaving slot0 untouched. k=SAR16(x) lies-32768..32767, so k+1 fits signed32. Each radarang value is signed16; delta fits[-65535,65535], fractional weight0..65535 and mulscale16 result[-65535,65534], so the final addition fits[-98303,98301]. Radar/table/column/horizon pointer bounds and initialization remain open; no angle index clamp. Comparison i!=wrapped(horizycent-1) excludes zero divscale28 denominator and bounds its quotient magnitude by2^28; other divides retain their native faults. INT_MIN abs behavior remains in the authored primitive. Complete28-byte frame is restored through two shared tails; public return/caller review remains open."
+  },
+  "reviewed_zero_authored_function_bodies": 5,
+  "lookup_review": {
+    "ledger": "SHARED-ENGINE-LOOKUPS.json",
+    "sha256": "c7af9ecc8e6c92f06b9540a94312c347b4f2b1acae6557b6d3b83105f3488c2e",
+    "reviewer": "tools/review_engine_lookups.py",
+    "scope": "Pinned local initializer and lookup bounds only"
+  },
+  "document_reference_hash_convention": "Referenced JSON document SHA-256 values normalize CRLF to LF, matching committed Git text. Source/object/compiler-input hashes retain their recorded byte conventions.",
+  "capacity_witness": {
+    "ledger": "SHARED-ENGINE-CAPACITY.json",
+    "sha256": "c31a6efa0d2cc6e4113c4a1eeb2602cf39bca1bc572ca74a0e1d07ae3c1e5bb6",
+    "driver": "tools/probe_visibility_capacity.py",
+    "result": "Both original placements:513 sectors/2052 walls,write index512 value512 into colnext[0] low16,normal return1;512-sector controls stay in bounds."
+  },
+  "pointer_model": {
+    "ptrmod": {
+      "source_sha256": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
+      "object_sha256": "036b0127d255631eab9ababcdea957376361ee18587276119012ac42ef3ca1f6",
+      "log_sha256": "c61f2cc704304c9560e0c57ecda342b26edddd775cd72bd227d5bcbee1274139",
+      "code_hex": "c3",
+      "contract": "Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions."
+    },
+    "addrmod": {
+      "source_sha256": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
+      "object_sha256": "3f333ac749ea68475a18e0800ce4bc8e2455d2d8db60ddae1c2060439759ce05",
+      "log_sha256": "bdd51609aec2db7a34e7719acc5716b10f5578b4b18b7f879c4b3e7c4c3164ec",
+      "code_hex": "c3",
+      "contract": "Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement."
+    }
+  },
+  "color_review": {
+    "ledger": "SHARED-ENGINE-COLORS.json",
+    "sha256": "c94b5b1275a43e0a15eecdb64e5ad8c83b037f9dd260d4796708f13cf275a963",
+    "production_credit": 0
+  },
+  "format_note": "Compact manual ledger: retain exact bytes, source sites, branch targets, relocation tuples, body/frame and helper contracts. Regenerate disassembly from the pinned CODE; this ledger is not a production inline_assembly descriptor."
+}

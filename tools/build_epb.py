@@ -72,11 +72,16 @@ def hardware_span(nasm, scratch, version):
     return Span("hardware", (first - 1) * PAGE, payload, fixups)
 
 
-def runtime_spans(nasm, scratch, objects, sections):
+def runtime_spans(nasm, scratch, objects, sections, compiled=None):
     for section in sections:
         _, base, _, first, _, _ = objects[section.get("object", 1) - 1]
         offset = (first - 1) * PAGE + section["address"] - base
         source = section["source"]
+        key = (source, section['address'])
+        if compiled and key in compiled:
+            payload, fixups = compiled[key]
+            yield Span(source + " (C)", offset, payload, fixups)
+            continue
         payload = assemble(nasm, scratch, source, section["bindings"])
         if len(payload) != section["size"]:
             raise ValueError(f"{source} size differs")
@@ -93,7 +98,7 @@ def runtime_spans(nasm, scratch, objects, sections):
         yield Span(source, offset, payload, fixups)
 
 
-def build(nasm, scratch, target, version, sections, zero_fill, order, manifest):
+def build(nasm, scratch, target, version, sections, zero_fill, order, manifest, compiled=None):
     objects = version["objects"]
     update = target == "update"
     data_offset = (objects[2][3] - 1) * PAGE
@@ -102,10 +107,10 @@ def build(nasm, scratch, target, version, sections, zero_fill, order, manifest):
         hardware_span(nasm, scratch, version),
         *game_data_spans(nasm, scratch, data_offset, update),
         *(Span("zero fill", offset, bytes(size)) for offset, size in zero_fill),
-        *runtime_spans(nasm, scratch, objects, sections),
+        *runtime_spans(nasm, scratch, objects, sections, compiled),
         *(Span("inter-object padding", (first - 1) * PAGE + size, bytes(count * PAGE - size))
           for size, _, _, first, count, _ in objects[:-1]),
-        *link_inputs(manifest, objects, target),
+        *link_inputs(manifest, objects, target, compiled),
     ], key=lambda span: span.offset)
 
     payload_size = (sum(obj[4] for obj in objects) - 1) * PAGE + version["lastPage"]
@@ -142,7 +147,14 @@ def bundled_nasm():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nasm", type=Path, help="path to an alternative NASM executable")
+    parser.add_argument("--c-build", type=Path, default=ROOT / "work/restoration-build",
+                        help="provenance directory for registered C replacements")
     args = parser.parse_args()
+    from restoration_build import load_units, compile_units
+    from c_restoration import replacements, registrations
+    registrations()
+    if load_units():
+        compile_units(args.c_build, incremental=True)
     if args.nasm:
         nasm = args.nasm.resolve()
     else:
@@ -161,6 +173,7 @@ def main():
                 outputs[target] = build(
                     nasm, Path(directory), target, version, runtime[target],
                     zero_fill[target], order[target], manifest,
+                    replacements(target, runtime[target], version["objects"], args.c_build, manifest),
                 )
             except (OSError, ValueError, subprocess.CalledProcessError) as error:
                 parser.exit(1, f"{target}: {error}\n")

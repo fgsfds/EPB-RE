@@ -1,5 +1,18 @@
 bits 32
+%ifndef PART
+%define PART 0
+%endif
+
+%if PART = 2
+org START_ADDRESS + 169
+; The retained fixed writer shares the C exponent writer's pop/ret.
+local_000 equ START_ADDRESS + 6
+local_009 equ START_ADDRESS + 167
+%else
 org START_ADDRESS
+%endif
+
+%if PART = 0 || PART = 1
 
     mov dword [LINK_ADDRESS_1], eax
     ret
@@ -83,6 +96,8 @@ local_008:
 local_009:
     pop esi
     ret
+%endif
+%if PART = 0 || PART = 2
 local_010:
     push esi
     mov esi, ebx
@@ -457,3 +472,4 @@ local_049:
     pop esi
     pop ebp
     ret 0x14
+%endif

@@ -1,0 +1,402 @@
+{
+  "schema": 2,
+  "production_replacement": false,
+  "c_coverage_credit": 0,
+  "review_status": "unreviewed",
+  "parser": {
+    "name": "pycparser",
+    "version": "3.12"
+  },
+  "limitations": [
+    "Syntax inventory only: no signedness, bounds, path, range or ABI proof.",
+    "Only the active native preprocessing configuration is inventoried.",
+    "Operations may overlap or be valid; counts are not defect counts.",
+    "Pragmas include unused declarations; counts are not emitted assembly bytes.",
+    "The adapted view is analysis-only and must never be compiled."
+  ],
+  "raw_preprocessed_sha256": "db4608e644392f5ab2510ae0e0de9c129b07280a375124af89d2ea7e05745dba",
+  "analysis_view_sha256": "46246a1f88731fc2bbef24755f6eeb72853485809c648471eb4060fd8e6fc9d2",
+  "summary": {
+    "functions": 140,
+    "functions_by_file": {
+      "engine.c": 126,
+      "ves2.h": 14
+    },
+    "operations_by_kind": {
+      "array_access": 3653,
+      "binary_arithmetic": 4449,
+      "call": 1641,
+      "cast": 1214,
+      "compound_assignment": 437,
+      "pointer_operation": 547,
+      "unary_arithmetic": 784
+    },
+    "binary_arithmetic_by_operator": {
+      "%": 14,
+      "*": 526,
+      "+": 1561,
+      "-": 1526,
+      "/": 22,
+      "<<": 406,
+      ">>": 394
+    },
+    "pragmas_by_kind": {
+      "aux": 245,
+      "intrinsic": 3,
+      "pack": 18
+    },
+    "adapters_by_kind": {
+      "analysis_only_segment_typedef": 1,
+      "implicit_int_declaration": 1,
+      "removed_based_void": 8,
+      "removed_qualifier": 115,
+      "segmented_pointer_syntax_only": 2
+    }
+  },
+  "observed_utc": "2026-12-02T23:09:56.960523+00:00",
+  "provenance": {
+    "source_revision": "4109fb04260eaaddf9ccfcd5ef42bcd355b5f353",
+    "source_blobs": {
+      "engine.c": "3034afa28fb51f3d54b390dd34ce644f6fe5aaba",
+      "build.h": "9446962e445e9d9c868e5238b38d42dd4f515e03",
+      "pragmas.h": "54d03efba615a4197b4a47e3ab979244a081f6a3",
+      "ves2.h": "4a3ddf06a96c95391cb831c5b4c666e21dccabed",
+      "buildlic.txt": "2751ea106870d5acba69071fc0b105b952153c2c",
+      "makefile": "21df7bef89b9357acb759bc1f191e92a2cccc8d5"
+    },
+    "original_input_manifest_sha256": "621907457649d9303fed9b0124180eb8665ead7b4acdca4b112b225d707c0fc9",
+    "auditor_sha256": "6cd66cd642d95fd93192fd64b9a19e716bcea02898c7b46ba92e6ac035f14b25",
+    "source_configuration": "staged_profile",
+    "compilation_flags": "/4r /s /or /bt=dos /i=. /d1",
+    "input_files_note": "Full source/header/tool map remains in the hash-pinned local inputs.json; regenerate with qualify_shared_engine.py."
+  },
+  "arithmetic_qualification": {
+    "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
+    "compiled_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
+    "publics": 355,
+    "externals": 480,
+    "omf_fixups": 6367,
+    "targets": {
+      "retail-1.0": [
+        {
+          "section": 1,
+          "address": 379918,
+          "bytes": 119771,
+          "le_sites": 5788,
+          "payload_sha256": "d3ea514bcb9cf3d96f3f1f017ec7cca4cf90fda839e2c4b9ee022a82097cf782"
+        },
+        {
+          "section": 2,
+          "address": 802124,
+          "bytes": 340,
+          "le_sites": 0,
+          "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+        },
+        {
+          "section": 4,
+          "address": 827920,
+          "bytes": 464,
+          "le_sites": 0,
+          "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+        }
+      ],
+      "update": [
+        {
+          "section": 1,
+          "address": 368846,
+          "bytes": 119771,
+          "le_sites": 5788,
+          "payload_sha256": "416594bacbf2a94fb35b82ac8d71214d6fda3c41acebb2896b8cf8521abc8fc6"
+        },
+        {
+          "section": 2,
+          "address": 802160,
+          "bytes": 340,
+          "le_sites": 0,
+          "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+        },
+        {
+          "section": 4,
+          "address": 828072,
+          "bytes": 464,
+          "le_sites": 0,
+          "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+        }
+      ]
+    },
+    "owned_storage": {
+      "retail-1.0": [
+        {
+          "section": 2,
+          "name": "CONST",
+          "cls": "DATA",
+          "bytes": 340,
+          "object": 3,
+          "object_offset": 15692,
+          "definitions": 0,
+          "bound_native_definitions": 0
+        },
+        {
+          "section": 4,
+          "name": "_DATA",
+          "cls": "DATA",
+          "bytes": 464,
+          "object": 3,
+          "object_offset": 41488,
+          "definitions": 48,
+          "bound_native_definitions": 48
+        },
+        {
+          "section": 5,
+          "name": "_BSS",
+          "cls": "BSS",
+          "bytes": 1175469,
+          "object": 3,
+          "object_offset": 1209828,
+          "definitions": 285,
+          "bound_native_definitions": 273
+        }
+      ],
+      "update": [
+        {
+          "section": 2,
+          "name": "CONST",
+          "cls": "DATA",
+          "bytes": 340,
+          "object": 3,
+          "object_offset": 15728,
+          "definitions": 0,
+          "bound_native_definitions": 0
+        },
+        {
+          "section": 4,
+          "name": "_DATA",
+          "cls": "DATA",
+          "bytes": 464,
+          "object": 3,
+          "object_offset": 41640,
+          "definitions": 48,
+          "bound_native_definitions": 48
+        },
+        {
+          "section": 5,
+          "name": "_BSS",
+          "cls": "BSS",
+          "bytes": 1175469,
+          "object": 3,
+          "object_offset": 1805556,
+          "definitions": 285,
+          "bound_native_definitions": 273
+        }
+      ]
+    },
+    "ownership_verifier_sha256": {
+      "c_restoration.py": "2b7c372ac9e7f57519d284f39f01da0fc70ed947d25ec69176842933444f8a82",
+      "link_omf.py": "20ef8573dbd33c269526bd8d8ae6f39086ae921a51f2279949a9ce1fdc692ad3",
+      "omf_sections.py": "27007378af96b18b2fe1b59799fb11726f1650aa0b52055bbbc372b2d357ff56"
+    },
+    "sections": [
+      {
+        "name": "_TEXT",
+        "cls": "CODE",
+        "bytes": 119771,
+        "sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b"
+      },
+      {
+        "name": "CONST",
+        "cls": "DATA",
+        "bytes": 340,
+        "sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+      },
+      {
+        "name": "CONST2",
+        "cls": "DATA",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "_DATA",
+        "cls": "DATA",
+        "bytes": 464,
+        "sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+      },
+      {
+        "name": "_BSS",
+        "cls": "BSS",
+        "bytes": 1175469,
+        "sha256": "ae10fa273f51f7be6c9570bcf9f31507864da43894fe3fa61a712f9fb1bf73ce"
+      }
+    ],
+    "preprocessing": {
+      "file": "engpp.obj",
+      "kind": "native_preprocessor_text_not_OMF",
+      "sha256": "db4608e644392f5ab2510ae0e0de9c129b07280a375124af89d2ea7e05745dba",
+      "flags": "/4r /s /or /bt=dos /i=. /d1 /pl /zq"
+    },
+    "line_info": {
+      "modules": [
+        "C:\\engine.c"
+      ],
+      "records": 5175,
+      "metadata_sha256": "51d9b93e5eee312e7e16d757c9cf3348d5aad40f7fd93274b8576809da28ca13",
+      "parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f",
+      "authored_byte_credit": 0,
+      "limitations": [
+        "Module-level line metadata is not an instruction boundary or assembly provenance proof.",
+        "Included-header source-file attribution is not inferred.",
+        "Duplicate line/offset records are retained, not resolved by guessing."
+      ]
+    },
+    "word_model": {
+      "source_sha256": "3d3716bacbafd741cab2f89d3c05ca9bf7d16a51a1d173cde314441f535fc800",
+      "object_sha256": "8ed6894232f450fa45ad746f08fe7f6f16436a9dcb03eaa78c7667cceb3bcb27",
+      "log_sha256": "8a6916277fce48599ca17f03f534725676ee3815fab40e388cdedc13621cab71",
+      "code_hex": "c3",
+      "contract": "32-bit long/unsigned/int, 16-bit short, two-complement word and explicit low-word signed conversion. This is implementation-defined target behavior, not a portable signed cast claim."
+    },
+    "pointer_model": {
+      "ptrmod": {
+        "source_sha256": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
+        "object_sha256": "036b0127d255631eab9ababcdea957376361ee18587276119012ac42ef3ca1f6",
+        "log_sha256": "c61f2cc704304c9560e0c57ecda342b26edddd775cd72bd227d5bcbee1274139",
+        "code_hex": "c3",
+        "contract": "Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions."
+      },
+      "addrmod": {
+        "source_sha256": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
+        "object_sha256": "3f333ac749ea68475a18e0800ce4bc8e2455d2d8db60ddae1c2060439759ce05",
+        "log_sha256": "bdd51609aec2db7a34e7719acc5716b10f5578b4b18b7f879c4b3e7c4c3164ec",
+        "code_hex": "c3",
+        "contract": "Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement."
+      }
+    },
+    "observed_utc": "2026-12-02T23:07:05.773006+00:00",
+    "compiler_log_sha256": "2e9888f1e2e488b405e54a51e07f578af27ca52ffc22b2ed34d45729b8a0e394",
+    "inputs_sha256": "621907457649d9303fed9b0124180eb8665ead7b4acdca4b112b225d707c0fc9",
+    "production_replacement": false,
+    "c_coverage_credit": 0,
+    "semantic_review_complete": false
+  },
+  "remaining_gates": [
+    "Review remaining arithmetic, pointer and bounds contracts.",
+    "Normalize and manually map every emitted authored assembly site.",
+    "Register complete sections and pass both production images."
+  ],
+  "passed_ownership_gate": "Exact 285-entry BSS definition inventory, including 97 private definitions; 273 bound native definitions agree on each target base. Extent is 1,175,469 zero bytes wholly outside file-backed pages and inside the original virtual object. This establishes storage placement, not source-level object bounds.",
+  "inventory_configuration": "Fresh native preprocessing of the exact staged arithmetic + word-output-intrinsic profile; original six Git blobs are retained and verified separately under seed/.",
+  "arithmetic_review_summary": {
+    "functions": [
+      "alignceilslope",
+      "alignflorslope",
+      "cansee",
+      "clipinsidebox",
+      "clipinsideboxline",
+      "dosetaspect",
+      "getangle",
+      "getceilzofslope",
+      "getclosestcol",
+      "getflorzofslope",
+      "getpalookup",
+      "getzsofslope",
+      "initfastcolorlookup",
+      "inside",
+      "keepaway",
+      "krand",
+      "lintersect",
+      "preparemirror",
+      "raytrace",
+      "rintersect",
+      "rotatepoint",
+      "setview"
+    ],
+    "target_model": "Pinned Watcom DOS signed32 conversion, explicitly implementation-defined; width/endpoints checked at compile time and the dynamic cast compiles to RET only in a separate module.",
+    "unresolved_geometry_contracts": [
+      "inside: numsectors in 0..1024; accepted sectors need positive wallnum, wallptr..wallptr+wallnum inside wall[8192], and every point2 inside that array. These caller/data invariants still need integration proof.",
+      "Slope routines: valid sector and linked-wall indexes; output pointers denote valid writable long objects. No new no-alias assumption is introduced.",
+      "Only manually listed helper sites/contracts have local review; other emitted sites, caller bounds and API integration remain open. Unchanged assembly receives no C credit.",
+      "Other engine functions still require arithmetic and memory review before registration."
+    ],
+    "reviewed_expression_rows": 148,
+    "status": "Individual arithmetic rows exact-qualified; full functions/engine remain unaccepted.",
+    "new_contract_ledger": "SHARED-ENGINE-SITES.json:function_arithmetic_contracts",
+    "pointer_model": "Separate complete RET modules prove both flat32 pointer/address conversion directions; char is unsigned8. This does not prove bounds, effective types, alignment or arbitrary machine-memory access.",
+    "additional_no_rewrite_body": "setaspect: assignments and four authored helper sites, no ordinary arithmetic.",
+    "rows": 148
+  },
+  "retained_inventory": "work/engine-audit/aspect-map.json",
+  "auxiliary_review": {
+    "summary": {
+      "aux_occurrences": 245,
+      "unique_aux_names": 243,
+      "authored_occurrences": 201,
+      "unique_authored_names": 199,
+      "direct_called_authored_names": 103,
+      "direct_authored_calls": 1031,
+      "noncall_authored_identifiers": 0,
+      "names_without_direct_call": 96,
+      "line_records": 5175,
+      "mapped_c_functions": 140,
+      "line_status_counts": {
+        "candidate_offsets_only": 713,
+        "included_header_file_not_identified_by_d1": 40,
+        "no_matching_line_record_not_proof_of_absence": 278
+      }
+    },
+    "production_replacement": false,
+    "c_coverage_credit": 0,
+    "authored_byte_credit": 0,
+    "review_status": "unreviewed",
+    "limitations": [
+      "Direct AST calls and LINNUM candidates are not emitted-instruction or boundary proofs.",
+      "A missing direct call or line record does not establish that a declaration is un-emitted.",
+      "Included-header function lines are not inferred from the engine module name.",
+      "Every authored site still requires manual full-section byte/fixup review."
+    ],
+    "provenance": {
+      "line_object_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
+      "line_input_manifest_sha256": "621907457649d9303fed9b0124180eb8665ead7b4acdca4b112b225d707c0fc9",
+      "line_parser_sha256": "319d5ad250d3e629de6cd986d24b1879c3b02ee1775f6b772f2b63d658c8e25f"
+    },
+    "manual_site_ledger": "SHARED-ENGINE-SITES.json",
+    "manual_sites_sha256": "d1c90dc33882e8d7bdb7cbbaea954562f88ae6130a079deadbe7018bcd11cd44",
+    "reviewed_authored_spans": 53,
+    "reviewed_authored_bytes_unregistered": 652,
+    "reviewed_zero_authored_function_bodies": 5
+  },
+  "intrinsic_reduction": {
+    "ledger": "SHARED-ENGINE-INTRINSICS.json",
+    "ledger_sha256": "482faa676c489c82670c382cdb6b8840b4d395114284e211aeef3f2461f94242",
+    "site_count": 15,
+    "candidate_authored_bytes_removed_per_release": 30,
+    "production_c_credit": 0
+  },
+  "lookup_initialization_review": {
+    "ledger": "SHARED-ENGINE-LOOKUPS.json",
+    "ledger_sha256": "c7af9ecc8e6c92f06b9540a94312c347b4f2b1acae6557b6d3b83105f3488c2e",
+    "root_inputs_checked": 4096,
+    "shift_entries_initialized": 4352,
+    "input_words_covered": 4294967296,
+    "production_credit": 0,
+    "remaining_gate": "Public API/caller ordering before loadtables; broader engine semantics and emitted-site inventory."
+  },
+  "document_reference_hash_convention": "Referenced JSON document SHA-256 values normalize CRLF to LF, matching committed Git text. Source/object/compiler-input hashes retain their recorded byte conventions.",
+  "native_capacity_witness": {
+    "ledger": "SHARED-ENGINE-CAPACITY.json",
+    "ledger_sha256": "c31a6efa0d2cc6e4113c4a1eeb2602cf39bca1bc572ca74a0e1d07ae3c1e5bb6",
+    "result": "A header-count-valid513-sector corridor reaches worklist index512 and returns1 in both native releases;new cap or silently widened model is not accepted."
+  },
+  "color_lookup_review": {
+    "ledger": "SHARED-ENGINE-COLORS.json",
+    "ledger_sha256": "c94b5b1275a43e0a15eecdb64e5ad8c83b037f9dd260d4796708f13cf275a963",
+    "production_credit": 0,
+    "scope": "Conditional local graph/range/cursor proof, not all native inputs or memory continuations."
+  },
+  "source_recipes": {
+    "arithmetic": "tools/shared_engine_safety.py:REWRITES",
+    "word_output": "tools/shared_engine_intrinsics.py:REWRITES",
+    "staged_profile": "work/shared-engine/compile-20261202T230654222520Z",
+    "changes_in_local_inputs_json": true,
+    "repository_revision": "63efa776a499992affea07bb8a9c13dfa5bae6f7"
+  },
+  "inventory_regeneration": "See BUILD-SOURCE-REFERENCES.md. Full AST function/declaration/line-candidate inventory is regenerated into ignored scratch; counts are not semantic or emission proofs."
+}

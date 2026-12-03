@@ -2,6 +2,12 @@
 bits 32
 org START_ADDRESS
 
+%ifndef PART
+%define PART 0
+%endif
+
+%if PART = 0 || PART = 1
+
     push edx
     mov edx, eax
     mov ax, word [eax + 0xe]
@@ -131,8 +137,14 @@ loc_01b4:
     xor al, al
     pop edx
     ret
+%endif
+
+%if PART = 0 || PART = 2
     lea eax, [dword eax + 0]
     db 0x8b, 0xd2    ; mov edx, edx
+%endif
+
+%if PART = 0 || PART = 3
     push edx
     mov edx, eax
     cmp ax, 0x780
@@ -255,9 +267,15 @@ loc_035f:
     xor eax, eax
     pop edx
     ret
+%endif
+
+%if PART = 0 || PART = 4
     lea eax, [dword eax + 0]
     lea edx, [dword edx + 0]
     nop
+%endif
+
+%if PART = 0 || PART = 5
     push esi
     push edi
     push ebp
@@ -315,3 +333,4 @@ loc_038d:
     ret 4
     lea eax, [dword eax + 0]
     lea edx, [dword edx + 0]
+%endif

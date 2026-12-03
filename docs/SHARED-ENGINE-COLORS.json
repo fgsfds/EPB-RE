@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "conditional_local_review_not_API_acceptance",
+  "production_replacement": false,
+  "c_coverage_credit": 0,
+  "observed_utc": "2026-12-02T23:09:56.960523+00:00",
+  "compiled_object_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
+  "source_sha256": {
+    "engine.c": "296e7fbda5aa655dc18b467f9c4a477fb2eb88a8f21ffb7a896e47ae4fbc68e4",
+    "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
+  },
+  "pointer_model": {
+    "ptrmod": {
+      "source_sha256": "d7927e2c4c36198ff95aedf102842b945bdbab96b7ff84aaa3a9b7bf245a4b44",
+      "object_sha256": "036b0127d255631eab9ababcdea957376361ee18587276119012ac42ef3ca1f6",
+      "log_sha256": "c61f2cc704304c9560e0c57ecda342b26edddd775cd72bd227d5bcbee1274139",
+      "code_hex": "c3",
+      "contract": "Flat32 unsigned address to pointer is bit identity for the pinned compiler; char is unsigned8. This permits address value formation only, not arbitrary bounds, alignment or effective-type assumptions."
+    },
+    "addrmod": {
+      "source_sha256": "cc6881db81a2442fedfe9f767c349447edf953674dc6390406ea373407420df2",
+      "object_sha256": "3f333ac749ea68475a18e0800ce4bc8e2455d2d8db60ddae1c2060439759ce05",
+      "log_sha256": "bdd51609aec2db7a34e7719acc5716b10f5578b4b18b7f879c4b3e7c4c3164ec",
+      "code_hex": "c3",
+      "contract": "Flat32 pointer to unsigned32 address is bit identity for the pinned compiler. No memory dereference or object enlargement."
+    }
+  },
+  "functions": {
+    "initfastcolorlookup": {
+      "name": "initfastcolorlookup",
+      "offset": 94020,
+      "bytes": 490,
+      "code_sha256": "ae0b38d26b4537de9f5067a2bfb6f217c68dd291f9dbb4d3c9fb305e5985a32d",
+      "source_body_sha256": "56dbf5e6108f10aec608adcf115fd2e9da1c6915e54388ee10302b6591f6b865",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations_and_reverse_cursor",
+      "shared_epilogue_offset": 32376,
+      "frame": "20 bytes below entry ESP: ECX/ESI/EDI/EBP16 plus saved EAX4. Shared ADD ESP4/POP4/RET restores all saves."
+    },
+    "getclosestcol": {
+      "name": "getclosestcol",
+      "offset": 94510,
+      "bytes": 478,
+      "code_sha256": "8c6243158fa5a9a9fd28aa08c52a061fe4dea5c50ffabb6b491e8b16aa5b27ea",
+      "source_body_sha256": "89d5718d0f45607ce8ab535062850335875a27989aeb9aaf0406b849af3ae75c",
+      "authored_site_inventory": "manually_reviewed_for_this_pinned_body",
+      "semantic_acceptance": false,
+      "arithmetic_status": "normalized_wrapped_word_operations_and_reverse_cursor",
+      "shared_epilogue_offset": 17990,
+      "frame": "36 bytes below entry ESP: ECX/ESI/EDI/EBP16, locals16, saved EAX4. Both exits share ADD ESP20/POP4/RET."
+    }
+  },
+  "conditions": [
+    "All768 palette component bytes and query components are in0..63. No component clamp or public-domain restriction is added by the candidate.",
+    "initfastcolorlookup has completed with native ES=flat data, DF=0, and its graph/tables are not subsequently modified. Caller ordering is unproved.",
+    "The documented cansee overflow can modify colnext. The unchanged-graph condition is a conditional subproof only and cannot exclude that returning native path."
+  ],
+  "distance_tables": {
+    "entries_each": 129,
+    "stored_square_range": [
+      0,
+      4096
+    ],
+    "final_unused_recurrence": 4225,
+    "scale_domain": "All signed32 scale words; stored products wrap modulo32. No mathematical nearest-color/pruning claim for arbitrary signed weights."
+  },
+  "bucket_bounds": {
+    "grid_bins_per_axis": 8,
+    "query_bucket": [
+      73,
+      584
+    ],
+    "neighbor_offsets": [
+      -73,
+      73
+    ],
+    "candidate_bucket": [
+      0,
+      657
+    ],
+    "colhead_entries": 1000,
+    "colhere_bytes": 125,
+    "occupied_bit_index_max": 82
+  },
+  "distance_index_bounds": {
+    "initial_minimum": [
+      72,
+      76
+    ],
+    "component_distance": [
+      1,
+      127
+    ],
+    "declared_entries": 129
+  },
+  "graph_proof": "Process i255 down to0. A set occupied bit means the byte head was written at an earlier iteration with index>i; unsigned char preserves all0..255 heads. Each long link is-1 or strictly larger than its source index. Thus an untouched initialized chain has at most256 nodes and terminates. Empty heads are not consumed when the occupied bit is clear.",
+  "cursor_proof": "Iterations read three-byte palette records at offsets765 down to0. The final address palette-3 is formed by unsigned32 integer subtraction and checked target conversion, then fails the i>=0 loop test without a memory access. No before-base C pointer arithmetic remains.",
+  "remaining_gates": [
+    "Inputs outside the conditional6-bit domain and native returning memory continuations require a faithful representation, not exclusion.",
+    "Worklist graph mutation, broader caller/initialization/ES/DF and public return-use review remain open."
+  ],
+  "profile_reaffirmation": "Only view/aspect expressions changed; both palette bodies, source body hashes, helper spans, conditional graph/range/cursor proofs remain unchanged."
+}

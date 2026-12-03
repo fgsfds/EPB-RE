@@ -1,0 +1,206 @@
+{
+  "scope": "Pinned local initializer and lookup bounds only",
+  "production_replacement": false,
+  "c_coverage_credit": 0,
+  "inputs_sha256": "621907457649d9303fed9b0124180eb8665ead7b4acdca4b112b225d707c0fc9",
+  "compiled_object_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
+  "reviewer_sha256": "45bcabfab72b4709e069057c27428674e76b35fb9ad68b4b5f70bb27304d7788",
+  "source_body_sha256": {
+    "initksqrt": "50286db1be8dafc420e08ea87afa4229e7b0cb5a8d9cecda87d021f354da599e",
+    "loadtables": "c80c06922f13f0b08de3ec977e71b8aaa8467fc219ebcea5c206ff269dde80e1"
+  },
+  "primitive_offset": 35848,
+  "primitive_hex": "b800000040bb0000002039c17c0529c18d049829d8d1e8c1eb0275ee39c183d8ffd1e8",
+  "primitive_bytes": 35,
+  "matching_global_and_private_definitions": 473,
+  "root_model": {
+    "root_inputs": 4096,
+    "native_iterations_per_input": 15,
+    "root_result_max": 32765,
+    "root_table_word_max": 65530,
+    "input_min": 131072,
+    "input_max": 1073610752,
+    "signed_counter_bounds": {
+      "i_max": 4096,
+      "j_max": 4096,
+      "k_max": 6
+    },
+    "root_table_sha256": "43aecacad95faa3c17644ebac9f7bf5bddf4e1c77c8c653f86aff77365aa7fae",
+    "shift_table_sha256": "e94114862e07deb767a719847715f336460c82a5b554af6881219113d3d791c9",
+    "interval_proof": {
+      "intervals": 4351,
+      "covered_input_words": 4294967296,
+      "sqrtable_index_min": 0,
+      "sqrtable_index_max": 4095,
+      "first_shift_max": 20,
+      "final_shift_max": 10,
+      "full_eax_after_first_shift_max": 4095,
+      "result_word_max": 65535
+    }
+  },
+  "whole_object_comparison": {
+    "original_sha256": "2d2fe08148359770d6f839cfd7919dacfdc83957c5947efb26eca2110b9afee4",
+    "compiled_sha256": "dada9fcad9fafc4a2e54c027ec3fe1d3caed38039e2158c3ebc35aa2ac630a8f",
+    "publics": 355,
+    "externals": 480,
+    "omf_fixups": 6367,
+    "targets": {
+      "retail-1.0": [
+        {
+          "section": 1,
+          "address": 379918,
+          "bytes": 119771,
+          "le_sites": 5788,
+          "payload_sha256": "d3ea514bcb9cf3d96f3f1f017ec7cca4cf90fda839e2c4b9ee022a82097cf782"
+        },
+        {
+          "section": 2,
+          "address": 802124,
+          "bytes": 340,
+          "le_sites": 0,
+          "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+        },
+        {
+          "section": 4,
+          "address": 827920,
+          "bytes": 464,
+          "le_sites": 0,
+          "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+        }
+      ],
+      "update": [
+        {
+          "section": 1,
+          "address": 368846,
+          "bytes": 119771,
+          "le_sites": 5788,
+          "payload_sha256": "416594bacbf2a94fb35b82ac8d71214d6fda3c41acebb2896b8cf8521abc8fc6"
+        },
+        {
+          "section": 2,
+          "address": 802160,
+          "bytes": 340,
+          "le_sites": 0,
+          "payload_sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+        },
+        {
+          "section": 4,
+          "address": 828072,
+          "bytes": 464,
+          "le_sites": 0,
+          "payload_sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+        }
+      ]
+    },
+    "owned_storage": {
+      "retail-1.0": [
+        {
+          "section": 2,
+          "name": "CONST",
+          "cls": "DATA",
+          "bytes": 340,
+          "object": 3,
+          "object_offset": 15692,
+          "definitions": 0,
+          "bound_native_definitions": 0
+        },
+        {
+          "section": 4,
+          "name": "_DATA",
+          "cls": "DATA",
+          "bytes": 464,
+          "object": 3,
+          "object_offset": 41488,
+          "definitions": 48,
+          "bound_native_definitions": 48
+        },
+        {
+          "section": 5,
+          "name": "_BSS",
+          "cls": "BSS",
+          "bytes": 1175469,
+          "object": 3,
+          "object_offset": 1209828,
+          "definitions": 285,
+          "bound_native_definitions": 273
+        }
+      ],
+      "update": [
+        {
+          "section": 2,
+          "name": "CONST",
+          "cls": "DATA",
+          "bytes": 340,
+          "object": 3,
+          "object_offset": 15728,
+          "definitions": 0,
+          "bound_native_definitions": 0
+        },
+        {
+          "section": 4,
+          "name": "_DATA",
+          "cls": "DATA",
+          "bytes": 464,
+          "object": 3,
+          "object_offset": 41640,
+          "definitions": 48,
+          "bound_native_definitions": 48
+        },
+        {
+          "section": 5,
+          "name": "_BSS",
+          "cls": "BSS",
+          "bytes": 1175469,
+          "object": 3,
+          "object_offset": 1805556,
+          "definitions": 285,
+          "bound_native_definitions": 273
+        }
+      ]
+    },
+    "ownership_verifier_sha256": {
+      "c_restoration.py": "2b7c372ac9e7f57519d284f39f01da0fc70ed947d25ec69176842933444f8a82",
+      "link_omf.py": "20ef8573dbd33c269526bd8d8ae6f39086ae921a51f2279949a9ce1fdc692ad3",
+      "omf_sections.py": "27007378af96b18b2fe1b59799fb11726f1650aa0b52055bbbc372b2d357ff56"
+    },
+    "sections": [
+      {
+        "name": "_TEXT",
+        "cls": "CODE",
+        "bytes": 119771,
+        "sha256": "ee5a1046f35c42d7982a2662f8f0d37de043960005ede39acf9280495acc638b"
+      },
+      {
+        "name": "CONST",
+        "cls": "DATA",
+        "bytes": 340,
+        "sha256": "9ffe7f45b041c565cf7ea6854b6f759093b7937f14c09244c62c84773b44b1fa"
+      },
+      {
+        "name": "CONST2",
+        "cls": "DATA",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "_DATA",
+        "cls": "DATA",
+        "bytes": 464,
+        "sha256": "3f9d313a344da203b25d445432dcafffe6eaf8a508d4da16fcafe04124459ccf"
+      },
+      {
+        "name": "_BSS",
+        "cls": "BSS",
+        "bytes": 1175469,
+        "sha256": "ae10fa273f51f7be6c9570bcf9f31507864da43894fe3fa61a712f9fb1bf73ce"
+      }
+    ]
+  },
+  "initialization_order": "Pinned loadtables calls initksqrt before opening tables.dat when tablesloaded==0, then publishes tablesloaded=1. Missing/short files do not bypass root/shift initialization.",
+  "limitations": [
+    "API/caller ordering before loadtables remains an integration gate.",
+    "The 35-byte root primitive remains authored assembly.",
+    "The model checks exactly the 4096 initializer inputs, not every possible msqrtasm caller.",
+    "Expected table hashes describe initialized values, not stored BSS image bytes."
+  ]
+}

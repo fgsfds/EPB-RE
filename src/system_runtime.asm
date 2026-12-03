@@ -2,6 +2,12 @@
 bits 32
 org START_ADDRESS
 
+%ifndef PART
+%define PART 0
+%endif
+
+%if PART = 0 || PART = 1
+
     push ebx
     push ecx
     push edx
@@ -45,9 +51,12 @@ local_063:
     pop ecx
     pop ebx
     ret
+%endif
+%if PART = 0 || PART = 2
     push edx
     mov edx, eax
     mov eax, dword [LINK_ADDRESS_6]
     mov dword [LINK_ADDRESS_6], edx
     pop edx
     ret
+%endif
