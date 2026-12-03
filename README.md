@@ -10,6 +10,8 @@ Byte-identical reconstruction of both DOS `GAME.EXE` builds of Extreme Paintbraw
 - [Version changelog](CHANGELOG.md)
 - [Exact build and verification](docs/EXACT-BUILD.md)
 - [Exact C restoration workflow](docs/RESTORATION-WORKFLOW.md)
+- [Current restoration state](docs/C-RESTORATION-PROGRESS.md)
+- [Stopped probes and research leads](docs/C-RESTORATION-ATTEMPTS.md)
 - [Agent instructions](AGENTS.md)
 - [Executable layout and reconstruction](docs/reconstruction.md)
 - [Bundled tool checksums](tools/inputs.sha256)

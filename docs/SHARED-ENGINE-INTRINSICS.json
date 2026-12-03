@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "observed_utc": "2026-12-02T23:09:56.960523+00:00",
   "status": "qualified_research_intrinsic_substitution",
   "production_replacement": false,
@@ -20,108 +20,24 @@
       "offset": 31042,
       "source_calls": [
         {
-          "location": {
-            "file": "engine.c",
-            "line": 2305,
-            "column": 5
-          },
-          "expression": "outpw((unsigned) 0x3d4, (unsigned) (0xc + ((pageoffset >> 11) << 8)))"
+          "file": "engine.c",
+          "line": 2305,
+          "column": 5
         },
         {
-          "location": {
-            "file": "engine.c",
-            "line": 2311,
-            "column": 5
-          },
-          "expression": "outpw((unsigned) 0x3d4, (unsigned) (0xc + ((pageoffset >> 11) << 8)))"
+          "file": "engine.c",
+          "line": 2311,
+          "column": 5
         }
       ],
       "manually_identified_compiler_outputs": [
         {
           "offset": 31674,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 31653,
-              "mnemonic": "cmp",
-              "operands": "edi, dword ptr [0]"
-            },
-            {
-              "offset": 31659,
-              "mnemonic": "jne",
-              "operands": "0x7b24"
-            },
-            {
-              "offset": 31665,
-              "mnemonic": "jmp",
-              "operands": "0x7c02"
-            },
-            {
-              "offset": 31667,
-              "mnemonic": "mov",
-              "operands": "eax, edx"
-            },
-            {
-              "offset": 31669,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3d4"
-            }
-          ],
-          "following": [
-            {
-              "offset": 31676,
-              "mnemonic": "mov",
-              "operands": "dx, 0x3da"
-            },
-            {
-              "offset": 31680,
-              "mnemonic": "in",
-              "operands": "al, dx"
-            }
-          ]
+          "bytes": "66ef"
         },
         {
           "offset": 31712,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 31695,
-              "mnemonic": "mov",
-              "operands": "ebx, dword ptr [0]"
-            },
-            {
-              "offset": 31701,
-              "mnemonic": "sub",
-              "operands": "eax, ebx"
-            },
-            {
-              "offset": 31703,
-              "mnemonic": "jmp",
-              "operands": "0x7bfd"
-            },
-            {
-              "offset": 31705,
-              "mnemonic": "mov",
-              "operands": "eax, edx"
-            },
-            {
-              "offset": 31707,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3d4"
-            }
-          ],
-          "following": [
-            {
-              "offset": 31714,
-              "mnemonic": "mov",
-              "operands": "dx, 0x3da"
-            },
-            {
-              "offset": 31718,
-              "mnemonic": "in",
-              "operands": "al, dx"
-            }
-          ]
+          "bytes": "66ef"
         }
       ],
       "semantic_acceptance": false
@@ -131,159 +47,33 @@
       "offset": 74389,
       "source_calls": [
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5668,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3ce, (unsigned) (0x8 + (256 << ((x1 & 7) ^ 7))))"
+          "file": "engine.c",
+          "line": 5668,
+          "column": 4
         },
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5683,
-            "column": 5
-          },
-          "expression": "outpw((unsigned) 0x3ce, (unsigned) (0x8 + ((lmask & rmask) << 8)))"
+          "file": "engine.c",
+          "line": 5683,
+          "column": 5
         },
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5689,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3ce, (unsigned) (0x8 + (lmask << 8)))"
+          "file": "engine.c",
+          "line": 5689,
+          "column": 4
         }
       ],
       "manually_identified_compiler_outputs": [
         {
           "offset": 74953,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 74937,
-              "mnemonic": "xor",
-              "operands": "cl, 7"
-            },
-            {
-              "offset": 74940,
-              "mnemonic": "shl",
-              "operands": "eax, cl"
-            },
-            {
-              "offset": 74942,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3ce"
-            },
-            {
-              "offset": 74947,
-              "mnemonic": "add",
-              "operands": "eax, 8"
-            },
-            {
-              "offset": 74950,
-              "mnemonic": "mov",
-              "operands": "esi, dword ptr [esp]"
-            }
-          ],
-          "following": [
-            {
-              "offset": 74955,
-              "mnemonic": "mov",
-              "operands": "eax, edi"
-            },
-            {
-              "offset": 74957,
-              "mnemonic": "mov",
-              "operands": "ecx, dword ptr [esp + 8]"
-            }
-          ]
+          "bytes": "66ef"
         },
         {
           "offset": 75143,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 75128,
-              "mnemonic": "and",
-              "operands": "eax, ebx"
-            },
-            {
-              "offset": 75130,
-              "mnemonic": "shl",
-              "operands": "eax, 8"
-            },
-            {
-              "offset": 75133,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3ce"
-            },
-            {
-              "offset": 75138,
-              "mnemonic": "add",
-              "operands": "eax, 8"
-            },
-            {
-              "offset": 75141,
-              "mnemonic": "mov",
-              "operands": "edi, esi"
-            }
-          ],
-          "following": [
-            {
-              "offset": 75145,
-              "mnemonic": "mov",
-              "operands": "al, byte ptr [edi]"
-            },
-            {
-              "offset": 75147,
-              "mnemonic": "mov",
-              "operands": "byte ptr [edi], al"
-            }
-          ]
+          "bytes": "66ef"
         },
         {
           "offset": 75179,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 75166,
-              "mnemonic": "mov",
-              "operands": "edi, esi"
-            },
-            {
-              "offset": 75168,
-              "mnemonic": "shl",
-              "operands": "eax, 8"
-            },
-            {
-              "offset": 75171,
-              "mnemonic": "mov",
-              "operands": "dword ptr [esp + 0x14], ebp"
-            },
-            {
-              "offset": 75175,
-              "mnemonic": "add",
-              "operands": "eax, 8"
-            },
-            {
-              "offset": 75178,
-              "mnemonic": "inc",
-              "operands": "esi"
-            }
-          ],
-          "following": [
-            {
-              "offset": 75181,
-              "mnemonic": "mov",
-              "operands": "al, byte ptr [edi]"
-            },
-            {
-              "offset": 75183,
-              "mnemonic": "mov",
-              "operands": "byte ptr [edi], al"
-            }
-          ]
+          "bytes": "66ef"
         }
       ],
       "semantic_acceptance": false
@@ -293,159 +83,33 @@
       "offset": 75611,
       "source_calls": [
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5743,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3d4, (unsigned) (0xc + ((pageoffset >> 11) << 8)))"
+          "file": "engine.c",
+          "line": 5743,
+          "column": 4
         },
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5745,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3ce, (unsigned) 0x0f00)"
+          "file": "engine.c",
+          "line": 5745,
+          "column": 4
         },
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5746,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3ce, (unsigned) 0x0f01)"
+          "file": "engine.c",
+          "line": 5746,
+          "column": 4
         }
       ],
       "manually_identified_compiler_outputs": [
         {
           "offset": 75670,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 75646,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3d4"
-            },
-            {
-              "offset": 75651,
-              "mnemonic": "int",
-              "operands": "0x10"
-            },
-            {
-              "offset": 75653,
-              "mnemonic": "mov",
-              "operands": "eax, 0xc"
-            },
-            {
-              "offset": 75658,
-              "mnemonic": "mov",
-              "operands": "dword ptr [0], ebx"
-            },
-            {
-              "offset": 75664,
-              "mnemonic": "mov",
-              "operands": "dword ptr [0], esi"
-            }
-          ],
-          "following": [
-            {
-              "offset": 75672,
-              "mnemonic": "mov",
-              "operands": "eax, 0xf00"
-            },
-            {
-              "offset": 75677,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3ce"
-            }
-          ]
+          "bytes": "66ef"
         },
         {
           "offset": 75687,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 75664,
-              "mnemonic": "mov",
-              "operands": "dword ptr [0], esi"
-            },
-            {
-              "offset": 75670,
-              "mnemonic": "out",
-              "operands": "dx, ax"
-            },
-            {
-              "offset": 75672,
-              "mnemonic": "mov",
-              "operands": "eax, 0xf00"
-            },
-            {
-              "offset": 75677,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3ce"
-            },
-            {
-              "offset": 75682,
-              "mnemonic": "mov",
-              "operands": "ecx, 0x36b00"
-            }
-          ],
-          "following": [
-            {
-              "offset": 75689,
-              "mnemonic": "mov",
-              "operands": "eax, 0xf01"
-            },
-            {
-              "offset": 75694,
-              "mnemonic": "xor",
-              "operands": "edi, edi"
-            }
-          ]
+          "bytes": "66ef"
         },
         {
           "offset": 75696,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 75677,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3ce"
-            },
-            {
-              "offset": 75682,
-              "mnemonic": "mov",
-              "operands": "ecx, 0x36b00"
-            },
-            {
-              "offset": 75687,
-              "mnemonic": "out",
-              "operands": "dx, ax"
-            },
-            {
-              "offset": 75689,
-              "mnemonic": "mov",
-              "operands": "eax, 0xf01"
-            },
-            {
-              "offset": 75694,
-              "mnemonic": "xor",
-              "operands": "edi, edi"
-            }
-          ],
-          "following": [
-            {
-              "offset": 75698,
-              "mnemonic": "xor",
-              "operands": "eax, eax"
-            },
-            {
-              "offset": 75700,
-              "mnemonic": "mov",
-              "operands": "dx, 0x3ce"
-            }
-          ]
+          "bytes": "66ef"
         }
       ],
       "semantic_acceptance": false
@@ -455,210 +119,42 @@
       "offset": 75742,
       "source_calls": [
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5763,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3d4, (unsigned) (0x18 + ((i & 255) << 8)))"
+          "file": "engine.c",
+          "line": 5763,
+          "column": 4
         },
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5768,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3d4, (unsigned) (0xc + ((pageoffset >> 11) << 8)))"
+          "file": "engine.c",
+          "line": 5768,
+          "column": 4
         },
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5770,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3ce, (unsigned) 0x0f00)"
+          "file": "engine.c",
+          "line": 5770,
+          "column": 4
         },
         {
-          "location": {
-            "file": "engine.c",
-            "line": 5771,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3ce, (unsigned) 0x0f01)"
+          "file": "engine.c",
+          "line": 5771,
+          "column": 4
         }
       ],
       "manually_identified_compiler_outputs": [
         {
           "offset": 75788,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 75765,
-              "mnemonic": "mov",
-              "operands": "dword ptr [0], ebx"
-            },
-            {
-              "offset": 75771,
-              "mnemonic": "mov",
-              "operands": "eax, 0x12"
-            },
-            {
-              "offset": 75776,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3d4"
-            },
-            {
-              "offset": 75781,
-              "mnemonic": "int",
-              "operands": "0x10"
-            },
-            {
-              "offset": 75783,
-              "mnemonic": "mov",
-              "operands": "eax, 0x4f18"
-            }
-          ],
-          "following": [
-            {
-              "offset": 75790,
-              "mnemonic": "mov",
-              "operands": "eax, 7"
-            },
-            {
-              "offset": 75795,
-              "mnemonic": "out",
-              "operands": "dx, al"
-            }
-          ]
+          "bytes": "66ef"
         },
         {
           "offset": 75854,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 75832,
-              "mnemonic": "mov",
-              "operands": "ecx, 0x16800"
-            },
-            {
-              "offset": 75837,
-              "mnemonic": "out",
-              "operands": "dx, al"
-            },
-            {
-              "offset": 75838,
-              "mnemonic": "mov",
-              "operands": "eax, 0x2d0c"
-            },
-            {
-              "offset": 75843,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3d4"
-            },
-            {
-              "offset": 75848,
-              "mnemonic": "mov",
-              "operands": "dword ptr [0], ecx"
-            }
-          ],
-          "following": [
-            {
-              "offset": 75856,
-              "mnemonic": "mov",
-              "operands": "eax, 0xf00"
-            },
-            {
-              "offset": 75861,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3ce"
-            }
-          ]
+          "bytes": "66ef"
         },
         {
           "offset": 75866,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 75843,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3d4"
-            },
-            {
-              "offset": 75848,
-              "mnemonic": "mov",
-              "operands": "dword ptr [0], ecx"
-            },
-            {
-              "offset": 75854,
-              "mnemonic": "out",
-              "operands": "dx, ax"
-            },
-            {
-              "offset": 75856,
-              "mnemonic": "mov",
-              "operands": "eax, 0xf00"
-            },
-            {
-              "offset": 75861,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3ce"
-            }
-          ],
-          "following": [
-            {
-              "offset": 75868,
-              "mnemonic": "mov",
-              "operands": "eax, 0xf01"
-            },
-            {
-              "offset": 75873,
-              "mnemonic": "xor",
-              "operands": "edi, edi"
-            }
-          ]
+          "bytes": "66ef"
         },
         {
           "offset": 75875,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 75856,
-              "mnemonic": "mov",
-              "operands": "eax, 0xf00"
-            },
-            {
-              "offset": 75861,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3ce"
-            },
-            {
-              "offset": 75866,
-              "mnemonic": "out",
-              "operands": "dx, ax"
-            },
-            {
-              "offset": 75868,
-              "mnemonic": "mov",
-              "operands": "eax, 0xf01"
-            },
-            {
-              "offset": 75873,
-              "mnemonic": "xor",
-              "operands": "edi, edi"
-            }
-          ],
-          "following": [
-            {
-              "offset": 75877,
-              "mnemonic": "mov",
-              "operands": "eax, 8"
-            },
-            {
-              "offset": 75882,
-              "mnemonic": "mov",
-              "operands": "dx, 0x3ce"
-            }
-          ]
+          "bytes": "66ef"
         }
       ],
       "semantic_acceptance": false
@@ -668,57 +164,15 @@
       "offset": 117795,
       "source_calls": [
         {
-          "location": {
-            "file": "engine.c",
-            "line": 8500,
-            "column": 4
-          },
-          "expression": "outpw((unsigned) 0x3d4, (unsigned) ((((long) overtbits) << 8) + 0x11))"
+          "file": "engine.c",
+          "line": 8500,
+          "column": 4
         }
       ],
       "manually_identified_compiler_outputs": [
         {
           "offset": 117838,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 117820,
-              "mnemonic": "xor",
-              "operands": "eax, eax"
-            },
-            {
-              "offset": 117822,
-              "mnemonic": "mov",
-              "operands": "al, byte ptr [0]"
-            },
-            {
-              "offset": 117827,
-              "mnemonic": "shl",
-              "operands": "eax, 8"
-            },
-            {
-              "offset": 117830,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3d4"
-            },
-            {
-              "offset": 117835,
-              "mnemonic": "add",
-              "operands": "eax, 0x11"
-            }
-          ],
-          "following": [
-            {
-              "offset": 117840,
-              "mnemonic": "xor",
-              "operands": "eax, eax"
-            },
-            {
-              "offset": 117842,
-              "mnemonic": "mov",
-              "operands": "al, byte ptr [0]"
-            }
-          ]
+          "bytes": "66ef"
         }
       ],
       "semantic_acceptance": false
@@ -728,57 +182,15 @@
       "offset": 118405,
       "source_calls": [
         {
-          "location": {
-            "file": "engine.c",
-            "line": 8571,
-            "column": 3
-          },
-          "expression": "outpw((unsigned) 0x3d4, (unsigned) (((((long) overtbits) + 32) << 8) + 0x11))"
+          "file": "engine.c",
+          "line": 8571,
+          "column": 3
         }
       ],
       "manually_identified_compiler_outputs": [
         {
           "offset": 118471,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 118451,
-              "mnemonic": "xor",
-              "operands": "eax, eax"
-            },
-            {
-              "offset": 118453,
-              "mnemonic": "mov",
-              "operands": "al, byte ptr [0]"
-            },
-            {
-              "offset": 118458,
-              "mnemonic": "shl",
-              "operands": "eax, 8"
-            },
-            {
-              "offset": 118461,
-              "mnemonic": "mov",
-              "operands": "edx, 0x3d4"
-            },
-            {
-              "offset": 118466,
-              "mnemonic": "add",
-              "operands": "eax, 0x2011"
-            }
-          ],
-          "following": [
-            {
-              "offset": 118473,
-              "mnemonic": "mov",
-              "operands": "edx, 0xa1"
-            },
-            {
-              "offset": 118478,
-              "mnemonic": "call",
-              "operands": "0x1ced3"
-            }
-          ]
+          "bytes": "66ef"
         }
       ],
       "semantic_acceptance": false
@@ -788,57 +200,15 @@
       "offset": 118710,
       "source_calls": [
         {
-          "location": {
-            "file": "engine.c",
-            "line": 8594,
-            "column": 3
-          },
-          "expression": "outpw((unsigned) 0x70, (unsigned) 0x420b)"
+          "file": "engine.c",
+          "line": 8594,
+          "column": 3
         }
       ],
       "manually_identified_compiler_outputs": [
         {
           "offset": 118726,
-          "bytes": "66ef",
-          "preceding": [
-            {
-              "offset": 118713,
-              "mnemonic": "push",
-              "operands": "esi"
-            },
-            {
-              "offset": 118714,
-              "mnemonic": "push",
-              "operands": "edi"
-            },
-            {
-              "offset": 118715,
-              "mnemonic": "push",
-              "operands": "ebp"
-            },
-            {
-              "offset": 118716,
-              "mnemonic": "mov",
-              "operands": "eax, 0x420b"
-            },
-            {
-              "offset": 118721,
-              "mnemonic": "mov",
-              "operands": "edx, 0x70"
-            }
-          ],
-          "following": [
-            {
-              "offset": 118728,
-              "mnemonic": "mov",
-              "operands": "ecx, dword ptr [0]"
-            },
-            {
-              "offset": 118734,
-              "mnemonic": "sar",
-              "operands": "ecx, 4"
-            }
-          ]
+          "bytes": "66ef"
         }
       ],
       "semantic_acceptance": false
@@ -849,12 +219,5 @@
     "Other VGA helpers setcolor16/drawpixel16/fillscreen16 still contain authored word outputs; identical OUT opcodes are not automatically classified as compiler code.",
     "Source calls and instruction lists are grouped per function; source order is not assumed to identify machine instruction order.",
     "Caller arithmetic/bounds, other helper ABI contracts and the complete engine remain unreviewed. No production C coverage or assembly decrease is credited."
-  ],
-  "profile_reaffirmation": {
-    "previous_source_sha256": {
-      "engine.c": "2f08d423713bbf816ffcd9a340b6f2fda7e6cf2d83da65513a075d8e81e62ec2",
-      "pragmas.h": "5015f000d9a72d27850884cfe190e0d6c7f50d9c8d9fc131ceba13264e37b115"
-    },
-    "reason": "Twenty-two view/aspect rows leave all seven word-output bodies and15 compiler sites unchanged. No production credit."
-  }
+  ]
 }
