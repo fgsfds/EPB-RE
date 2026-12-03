@@ -1,4 +1,6 @@
-/* Complete pinned CRT ASCII case comparison; no authored instructions.
+/* Unregistered ASCII comparison baseline for valid NUL-terminated strings.
+ * Keyboard lookup109 can supply an arbitrary flat address, including zero;
+ * preserve its native load/fault contract before production reuse.
  * Original stricmp, _stricmp and strcmpi entries share offset zero.
  * Both byte fields are assigned before every comparison. Upper bytes are
  * initialized from the real pointer word and are never compared or read

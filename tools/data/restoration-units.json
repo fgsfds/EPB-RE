@@ -5562,53 +5562,6 @@
     }
   },
   {
-    "name": "rticmp",
-    "source": "runtime/rticmp",
-    "flags": "/4r /s /or /bt=dos /ms /r",
-    "targets": {
-      "retail-1.0": {
-        "omf": {
-          "sha256": "23ff1050b3582451f94614004b7f1a0b580e402d986fe6f5f189e59d59ae9b93",
-          "section": 1
-        },
-        "address": 670488,
-        "section": 1,
-        "bindings": {
-          "compare_folded_": [
-            1,
-            604952
-          ]
-        },
-        "instruction_ranges": [
-          [
-            0,
-            71
-          ]
-        ]
-      },
-      "update": {
-        "omf": {
-          "sha256": "23ff1050b3582451f94614004b7f1a0b580e402d986fe6f5f189e59d59ae9b93",
-          "section": 1
-        },
-        "address": 659416,
-        "section": 1,
-        "bindings": {
-          "compare_folded_": [
-            1,
-            593880
-          ]
-        },
-        "instruction_ranges": [
-          [
-            0,
-            71
-          ]
-        ]
-      }
-    }
-  },
-  {
     "name": "rtnicmp",
     "source": "runtime/rtnicmp",
     "flags": "/4r /s /or /bt=dos /ms /r",
@@ -10565,6 +10518,337 @@
               "offset": 276,
               "bytes": "dd5c2458df6c2450",
               "declaration": "src/game/penttime.c:finish_scaled_word"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "game/keyboard",
+    "name": "keyboard",
+    "flags": "/omaxnet /zp4 /5r /s /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "f8039e940e3dc2288c9b1bff1d526a4fbfa3ad16fdabd965dd606cb3ec66f681",
+          "section": 1
+        },
+        "address": 650784,
+        "section": 1,
+        "bindings": {
+          "_KB_KeyDown": [
+            3,
+            2892672
+          ],
+          "_KB_LastScan": [
+            3,
+            2892812
+          ],
+          "_KeyPadActive": [
+            3,
+            2892804
+          ],
+          "_ShiftNames": [
+            3,
+            80708
+          ],
+          "_ASCIINames": [
+            3,
+            80580
+          ],
+          "_Keytail": [
+            3,
+            2892800
+          ],
+          "_Keyhead": [
+            3,
+            2892808
+          ],
+          "_KeyboardQueue": [
+            3,
+            2892416
+          ],
+          "ServiceEvents_": [
+            1,
+            570600
+          ],
+          "memset_": [
+            1,
+            604928
+          ],
+          "_ScanStrings": [
+            3,
+            80836
+          ],
+          "strcmpi_": [
+            1,
+            604952
+          ],
+          "_KeyboardStarted": [
+            3,
+            80576
+          ],
+          "KEYBOARD_Startup_": [
+            1,
+            571156
+          ],
+          "@segment:CONST": [
+            3,
+            27764
+          ],
+          "printf_": [
+            1,
+            599940
+          ],
+          "KEYBOARD_Shutdown_": [
+            1,
+            571236
+          ],
+          "_KB_start_message": [
+            3,
+            28328
+          ],
+          "foreign_compare_": [
+            1,
+            604952
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            185
+          ],
+          [
+            188,
+            20
+          ],
+          [
+            208,
+            61
+          ],
+          [
+            272,
+            44
+          ],
+          [
+            316,
+            11
+          ],
+          [
+            328,
+            11
+          ],
+          [
+            340,
+            6
+          ],
+          [
+            348,
+            17
+          ],
+          [
+            368,
+            30
+          ],
+          [
+            400,
+            19
+          ],
+          [
+            420,
+            48
+          ],
+          [
+            468,
+            84
+          ],
+          [
+            552,
+            64
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/game/keyboard.c": "d5932bfd3e2b20ea45287a815470400a887131d54b779b41b4123318db40b876"
+          },
+          "declarations": {
+            "src/game/keyboard.c:native_scan": "87e44fae2fb0991cb65ec26a4827c70b8b1e32493bbf3787af981f239653c053",
+            "src/game/keyboard.c:native_compare": "27631a1d27cdbc65246a8f4256a08e7da521395f4bda9e89a91b7aa5b27d5e73"
+          },
+          "code_sha256": "d951c18679cd36dcd6aa87d08983a53df3a1c1bf8fc0617411d0ed23a71f9356",
+          "ranges": [
+            {
+              "offset": 411,
+              "bytes": "8b048500000000",
+              "declaration": "src/game/keyboard.c:native_scan"
+            },
+            {
+              "offset": 433,
+              "bytes": "8b048500000000e800000000",
+              "declaration": "src/game/keyboard.c:native_compare"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "f8039e940e3dc2288c9b1bff1d526a4fbfa3ad16fdabd965dd606cb3ec66f681",
+          "section": 1
+        },
+        "address": 639712,
+        "section": 1,
+        "bindings": {
+          "_KB_KeyDown": [
+            3,
+            3488400
+          ],
+          "_KB_LastScan": [
+            3,
+            3488540
+          ],
+          "_KeyPadActive": [
+            3,
+            3488532
+          ],
+          "_ShiftNames": [
+            3,
+            80868
+          ],
+          "_ASCIINames": [
+            3,
+            80740
+          ],
+          "_Keytail": [
+            3,
+            3488528
+          ],
+          "_Keyhead": [
+            3,
+            3488536
+          ],
+          "_KeyboardQueue": [
+            3,
+            3488144
+          ],
+          "ServiceEvents_": [
+            1,
+            559528
+          ],
+          "memset_": [
+            1,
+            593856
+          ],
+          "_ScanStrings": [
+            3,
+            80996
+          ],
+          "strcmpi_": [
+            1,
+            593880
+          ],
+          "_KeyboardStarted": [
+            3,
+            80736
+          ],
+          "KEYBOARD_Startup_": [
+            1,
+            560084
+          ],
+          "@segment:CONST": [
+            3,
+            27800
+          ],
+          "printf_": [
+            1,
+            588868
+          ],
+          "KEYBOARD_Shutdown_": [
+            1,
+            560164
+          ],
+          "_KB_start_message": [
+            3,
+            28364
+          ],
+          "foreign_compare_": [
+            1,
+            593880
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            185
+          ],
+          [
+            188,
+            20
+          ],
+          [
+            208,
+            61
+          ],
+          [
+            272,
+            44
+          ],
+          [
+            316,
+            11
+          ],
+          [
+            328,
+            11
+          ],
+          [
+            340,
+            6
+          ],
+          [
+            348,
+            17
+          ],
+          [
+            368,
+            30
+          ],
+          [
+            400,
+            19
+          ],
+          [
+            420,
+            48
+          ],
+          [
+            468,
+            84
+          ],
+          [
+            552,
+            64
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/game/keyboard.c": "d5932bfd3e2b20ea45287a815470400a887131d54b779b41b4123318db40b876"
+          },
+          "declarations": {
+            "src/game/keyboard.c:native_scan": "87e44fae2fb0991cb65ec26a4827c70b8b1e32493bbf3787af981f239653c053",
+            "src/game/keyboard.c:native_compare": "27631a1d27cdbc65246a8f4256a08e7da521395f4bda9e89a91b7aa5b27d5e73"
+          },
+          "code_sha256": "d951c18679cd36dcd6aa87d08983a53df3a1c1bf8fc0617411d0ed23a71f9356",
+          "ranges": [
+            {
+              "offset": 411,
+              "bytes": "8b048500000000",
+              "declaration": "src/game/keyboard.c:native_scan"
+            },
+            {
+              "offset": 433,
+              "bytes": "8b048500000000e800000000",
+              "declaration": "src/game/keyboard.c:native_compare"
             }
           ]
         }
