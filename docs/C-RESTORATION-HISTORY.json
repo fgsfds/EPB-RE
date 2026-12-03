@@ -31,12 +31,12 @@
     }
   },
   "last_estimate": {
-    "rolling_whole_code_projection_active_days": 43.0,
+    "rolling_whole_code_projection_active_days": 64.4,
     "eta_window_intervals": 3,
-    "eta_anchor_utc": "2026-12-03T05:33:56+00:00",
-    "eta_window_seconds": 4523.0,
+    "eta_anchor_utc": "2026-12-03T05:53:44+00:00",
+    "eta_window_seconds": 3732.0,
     "eta_window_excluded_pause_seconds": 0,
-    "eta_window_c_bytes_both_releases": 1526
+    "eta_window_c_bytes_both_releases": 840
   },
   "eta_limit": "Use three recent completed intervals, including zero-credit research checkpoints. If that window has zero C gain, expand backward through the most recent positive conversion interval. Subtract documented goal pause overlap. Research, integration, exact verification and publication overhead count as active time. Latest zero-throughput intervals have no finite estimate; rolling linear estimates are uncertain and hardware/ABI assembly may be irreducible.",
   "pauses": [
@@ -150,6 +150,7 @@
     {"observed_utc": "2026-12-03T05:33:56+00:00","kind": "production_conversion","c_bytes_both_releases": 29049},
     {"observed_utc": "2026-12-03T05:53:44+00:00","kind": "production_conversion","c_bytes_both_releases": 29735},
     {"observed_utc": "2026-12-03T06:29:46+00:00","kind": "research_checkpoint","c_bytes_both_releases": 29735},
-    {"observed_utc": "2026-12-03T06:49:19+00:00","kind": "production_conversion","c_bytes_both_releases": 30575}
+    {"observed_utc": "2026-12-03T06:49:19+00:00","kind": "production_conversion","c_bytes_both_releases": 30575},
+    {"observed_utc": "2026-12-03T06:55:56+00:00","kind": "research_checkpoint","c_bytes_both_releases": 30575}
   ]
 }
