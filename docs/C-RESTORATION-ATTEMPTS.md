@@ -60,6 +60,8 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## Audio and shared utilities
 
+- **GUS DRAM,915 bytes** - A +`/of+`; `work/omf-gusdram/variants/first/` retains the919-byte baseline; removing `/or` gives932 with an exact unbound124-byte peek, while the third trial emits954. Block address homes, CH/CL state and shared temporaries still differ; need native scalar lifetimes and source/count bounds. The DRAM test consumes AL after `gf1_poke`: qualify its EAX context through `gf1_leave`, preserve early returns, and do not substitute a saved DRAM byte for that private result.
+
 - **GUS ISR ES setup,4 authored bytes** - Accepted `gusirq` retains two DS-to-ES copies; probes are in `work/omf-gusirq/`. Flat-model ES clobbers fail E1122, while the small model accepts the truthful contract; Watcom10.5 rejects `__asm` blocks. Need a compiler-supported segment assignment before replacing these copies.
 
 - **Digital position,331 bytes** - A +`/of+`; `work/omf-digpos/variants/first/` retains the317-byte baseline; lifetime/port refinements emit357/357. Native EDI voice pointer, EBX/ESI read copies and command scheduling still differ; voice and selected-buffer producer bounds remain open. Need natural register lifetimes and verified index producers before registration.
