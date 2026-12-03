@@ -51,7 +51,7 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## Game
 
-- **Pentium timing,527 bytes** - `work/omf-penttime/`; trials503/563/527, with the final `/omaxnet /oe=1 /zp4 /5r` source retaining native calls and matching all entry offsets, five trailing functions, CONST82 and BSS24. Init still changes total/conversion/work homes and EAX setup around Start/Stop; reconcile default public ABI versus stronger `exact []` guarantees before changing declarations. Need actual scalar lifetimes; no partial registration or dummy locals.
+- **Pentium timing,527 bytes** - The real sample/conversion/work aggregate in `work/omf-pentframe/` recovers all stack homes, entry offsets, CONST82, BSS24 and the five trailing functions; the sole remaining instruction difference is an early FSTP before four integer instructions. Default public Start/Stop declarations recover native EAX setup; `exact []` had allowed hoisting. The audited x87 handoff in `work/omf-pentbridge/` recovers CODE order but splits the scale constant into a separate section, so DATA ownership/fixups fail; typed64 conversion is rejected by Watcom10.5, and a separate double adds a spill. Both three-variant groups stopped: need independent cache scheduling or constant-section evidence, with no partial registration or fabricated clobbers.
 
 - **MACT utilities,961 bytes** - The Duke utility reconstruction is a source lead; no EPB compile is qualified. Before probing, resolve the128-byte unbounded argument copy/narrow counter, signed parser/endian wrap and the heapsort pointer formed before its array; integer address arithmetic still requires bounds for every eventual pointer.
 

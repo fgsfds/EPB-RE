@@ -25,6 +25,7 @@
 - Keep one unresolved entry per target in `docs/C-RESTORATION-ATTEMPTS.md`, normally 2-4 sentences: relevant flags, best baseline path, meaningful mismatch and next hypothesis. Summarize findings rather than every variant; remove resolved blockers and success narratives. Label unverified ideas as hypotheses and state the evidence needed to resolve them.
 - Put full logs, generated AST inventories, disassembly and header-hash lists in ignored `work/`. Keep committed evidence compact while preserving necessary manual ABI/bounds/site/relocation proofs, pins and reproduction references.
 - Keep timing history to timestamps, C totals and pauses, with current metrics stored once. Do not repeat target tables or checkpoint prose in every sample.
+- A completed checkpoint alone does not warrant a documentation update. Record a failed attempt only when it rules out an approach or gives a concrete next research step; omit trial narration and unchanged findings.
 - Before committing, trim the documentation diff: replace existing notes rather than appending parallel reports, and ensure each addition supports future work and cannot be shortened without losing actionable evidence. Do not create another document for information an existing one already owns.
 
 ## Historical source references
