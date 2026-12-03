@@ -11,6 +11,8 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## CRT
 
+- **Init/fini priority dispatcher,154 bytes** - C; `work/omf-initrtn/first.log`,168-byte candidate. Native save order and EDX priority/end lifetimes differ; packed6-byte tables have9 init/2 fini records, NULL callbacks are skipped, and finalization still marks records above its upper priority as processed. A separate `work/feature-naked/` trial rejects `__declspec(naked)` with E1169. Need a supported complete-section frame/callback representation; no partial wrapper registration or invented clobbers.
+
 - **Environment initializer,212 bytes** - C; `work/omf-envp/`. Far-pointer trial215 adds segment reloads; the204-byte based-pointer baseline (`variants/second/`) keeps its selector in SI instead of native FS and changes count/byte scheduling. An explicit `__segment` FS return is E1121, so that trial has no valid object. Need a supported selector lifetime, then prove stable environment storage and both allocation/copy extents before registration.
 
 - **Near malloc,227 bytes** - C; `work/omf-malloc/`, first227-byte baseline in `variants/first/`. The apparent EBP zero is a relocated heap-head address used by FP_SEG; scoped rounding, bottom-tested traversal and `__saveregs` +`/ol` give216, still missing native ES/FS/GS saves and changing rounding/callback scheduling. Need the original segment-preservation ABI/prologue and real rounded-size lifetime; do not invent segment clobbers, and qualify owned DATA before registration.
@@ -55,6 +57,8 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 - **RGB palette utility,743 bytes** - No C candidate. `rgb.c-de2040e5237e.obj` has RGB_Lookup262144, EGA16, then three256-entry DWORD weight tables. Signed channel-minus-palette indexes can go negative; native MakeColorTable supplies0..252. Need actual domains or a lawful whole-object memory representation. No widened tables or abs substitution.
 
 ## Audio and shared utilities
+
+- **GUS timer entry handoffs,80 authored bytes** - Accepted `gustimer` retains four20-byte FLAGS/semaphore/handler handoffs. Ordinary C setup hoists registration operands before the semaphore call (`work/omf-gustimer/variants/first/`); need real post-entry dependencies before shrinking those blocks, preserving every returning path.
 
 - **Math utilities,527 bytes** - `/5r /s /ot /ol /or /bt=dos /mf /r`; `work/omf-mathutil/`. Explicit wrap arithmetic and XOR-swap operand order make complete FindDistance2D/3D exact, but three whole-section trials emit523/532/532 bytes; best-size baseline is `variants/first/`, matching simpler functions are in `variants/second/`. HP still schedules SAR/partial-sum LEA differently; angle spills the opposite absolute operand and retains EDX for the result, while a root end label alone does not emit the native NOP. Need independent compiler/intrinsic scheduling evidence and native end-label provenance; no filler, partial registration or C credit.
 

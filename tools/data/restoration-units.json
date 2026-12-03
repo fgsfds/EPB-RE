@@ -8622,5 +8622,306 @@
         }
       }
     }
+  },
+  {
+    "name": "gustimer",
+    "source": "audio/gustimer",
+    "flags": "/5r /s /of+ /ot /ol /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "2343f712e61aaf1165412270c7b74ae9b208a07de5ad41cd3dc2d95b5cadf912",
+          "section": 1
+        },
+        "address": 530576,
+        "section": 1,
+        "bindings": {
+          "_gf1_timer_init_data": [
+            3,
+            68490
+          ],
+          "_adlib_timer_mask": [
+            3,
+            2495136
+          ],
+          "_gf1_adlib_control": [
+            3,
+            2504736
+          ],
+          "gf1_enter1_": [
+            1,
+            491551
+          ],
+          "gf1_add_timer_handler_": [
+            1,
+            487796
+          ],
+          "gf1_leave_": [
+            1,
+            491590
+          ],
+          "_gf1_register_select": [
+            3,
+            68398
+          ],
+          "outp_": [
+            1,
+            606751
+          ],
+          "_gf1_data_high": [
+            3,
+            68402
+          ],
+          "_gf1_timer_control": [
+            3,
+            68384
+          ],
+          "_gf1_timer_data": [
+            3,
+            68386
+          ],
+          "@segment:_BSS": [
+            3,
+            2495136
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            230
+          ],
+          [
+            232,
+            194
+          ],
+          [
+            428,
+            106
+          ],
+          [
+            536,
+            106
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/audio/gustimer.c": "e0e43f92a4d6c911399fc8546bd934c9b1558837c0f459907b0674e506abd381"
+          },
+          "declarations": {
+            "src/audio/gustimer.c:flags_end": "2ed24fd3c3d54a1e064304181c36d75dd73adc4c76c46bd1d546405bdb1812aa",
+            "src/audio/gustimer.c:enable2_begin": "933109896fcbe52ee5b8e3e80d1e87e8c5802af74d2fe47c68095054ddc986aa",
+            "src/audio/gustimer.c:enable1_begin": "905005b2028b055ccd392da9ec15aa2f5db646c0b0340654e5d7c856a2bcebd4",
+            "src/audio/gustimer.c:disable1_begin": "e877832bc60eb65fc4b12fb0073423a9cf8cbd7ed1893a95b0337d96b18f500b",
+            "src/audio/gustimer.c:disable2_begin": "b2a032aa7695a6ae5efbe32adffbae2fee6061926227a6f0bfe8304973bf9c7c"
+          },
+          "code_sha256": "e96da977625bb20cc307db8ad03d39d7e59daf03fe0359b381c6002ed72d4d54",
+          "ranges": [
+            {
+              "offset": 45,
+              "bytes": "669cfae800000000b80200000089dae800000000",
+              "declaration": "src/audio/gustimer.c:enable2_begin"
+            },
+            {
+              "offset": 76,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 219,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 241,
+              "bytes": "669cfae800000000b80100000089dae800000000",
+              "declaration": "src/audio/gustimer.c:enable1_begin"
+            },
+            {
+              "offset": 272,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 415,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 432,
+              "bytes": "669cfae800000000b80100000031d2e800000000",
+              "declaration": "src/audio/gustimer.c:disable1_begin"
+            },
+            {
+              "offset": 526,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 540,
+              "bytes": "669cfae800000000b80200000031d2e800000000",
+              "declaration": "src/audio/gustimer.c:disable2_begin"
+            },
+            {
+              "offset": 634,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            }
+          ]
+        },
+        "bss_sections": [
+          {
+            "section": 5,
+            "omf_section": 5
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "2343f712e61aaf1165412270c7b74ae9b208a07de5ad41cd3dc2d95b5cadf912",
+          "section": 1
+        },
+        "address": 519504,
+        "section": 1,
+        "bindings": {
+          "_gf1_timer_init_data": [
+            3,
+            68650
+          ],
+          "_adlib_timer_mask": [
+            3,
+            3090864
+          ],
+          "_gf1_adlib_control": [
+            3,
+            3100464
+          ],
+          "gf1_enter1_": [
+            1,
+            480479
+          ],
+          "gf1_add_timer_handler_": [
+            1,
+            476724
+          ],
+          "gf1_leave_": [
+            1,
+            480518
+          ],
+          "_gf1_register_select": [
+            3,
+            68558
+          ],
+          "outp_": [
+            1,
+            595679
+          ],
+          "_gf1_data_high": [
+            3,
+            68562
+          ],
+          "_gf1_timer_control": [
+            3,
+            68544
+          ],
+          "_gf1_timer_data": [
+            3,
+            68546
+          ],
+          "@segment:_BSS": [
+            3,
+            3090864
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            230
+          ],
+          [
+            232,
+            194
+          ],
+          [
+            428,
+            106
+          ],
+          [
+            536,
+            106
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/audio/gustimer.c": "e0e43f92a4d6c911399fc8546bd934c9b1558837c0f459907b0674e506abd381"
+          },
+          "declarations": {
+            "src/audio/gustimer.c:flags_end": "2ed24fd3c3d54a1e064304181c36d75dd73adc4c76c46bd1d546405bdb1812aa",
+            "src/audio/gustimer.c:enable2_begin": "933109896fcbe52ee5b8e3e80d1e87e8c5802af74d2fe47c68095054ddc986aa",
+            "src/audio/gustimer.c:enable1_begin": "905005b2028b055ccd392da9ec15aa2f5db646c0b0340654e5d7c856a2bcebd4",
+            "src/audio/gustimer.c:disable1_begin": "e877832bc60eb65fc4b12fb0073423a9cf8cbd7ed1893a95b0337d96b18f500b",
+            "src/audio/gustimer.c:disable2_begin": "b2a032aa7695a6ae5efbe32adffbae2fee6061926227a6f0bfe8304973bf9c7c"
+          },
+          "code_sha256": "e96da977625bb20cc307db8ad03d39d7e59daf03fe0359b381c6002ed72d4d54",
+          "ranges": [
+            {
+              "offset": 45,
+              "bytes": "669cfae800000000b80200000089dae800000000",
+              "declaration": "src/audio/gustimer.c:enable2_begin"
+            },
+            {
+              "offset": 76,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 219,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 241,
+              "bytes": "669cfae800000000b80100000089dae800000000",
+              "declaration": "src/audio/gustimer.c:enable1_begin"
+            },
+            {
+              "offset": 272,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 415,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 432,
+              "bytes": "669cfae800000000b80100000031d2e800000000",
+              "declaration": "src/audio/gustimer.c:disable1_begin"
+            },
+            {
+              "offset": 526,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            },
+            {
+              "offset": 540,
+              "bytes": "669cfae800000000b80200000031d2e800000000",
+              "declaration": "src/audio/gustimer.c:disable2_begin"
+            },
+            {
+              "offset": 634,
+              "bytes": "669d",
+              "declaration": "src/audio/gustimer.c:flags_end"
+            }
+          ]
+        },
+        "bss_sections": [
+          {
+            "section": 5,
+            "omf_section": 5
+          }
+        ]
+      }
+    }
   }
 ]

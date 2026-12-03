@@ -23,6 +23,7 @@ The [registry](../tools/data/restoration-units.json) is authoritative for origin
 | [FPS display](../src/game/fps.c), [sound owners](../src/game/sound_owner.c) | Ring16/numerator1920; equal ticks skip division, elapsed/index arithmetic wraps. Sound-owner stride16 retail/44 update. Register phases must remain live across the complete draw/lookup sequence. |
 | [MPU-401](../src/audio/mpu401.c), [DPMI](../src/audio/dpmi.c) | Reused Duke source is independently qualified. Preserve original DATA, rollback/unlock order, unsigned port/region wrap and actual interrupt ABI. Notices and exact donor revisions are in [SOURCE.md](../src/audio/SOURCE.md). |
 | [GUS UART](../src/audio/gusuart.c), [DMA](../src/audio/gusdma.c), [mixer](../src/audio/gusmixer.c) | These are EPB reconstructions, not donor imports. Preserve packed controller state, native shared masks/port widths, bounded counters and implicit flag/port-helper contracts documented beside the functions. |
+| [GUS timer controls](../src/audio/gustimer.c) | Preserve the four-byte mask BSS, byte AdLib control versus halfword timer-port objects, and every fixed-frame critical-section return. |
 | [Timer clients](../src/game/timedos.c), [Ultrasound parser](../src/audio/ultracfg.c) | Keep actual client record layout and callback publication/order; parser globals, environment string and original pointer ownership remain intact. Neither implies that the separate clock/DMA/keyboard candidates qualify. |
 | [CRT clock](../src/runtime/rtclock.c), [register blocks](../src/runtime/dosregs.h) | DOS time initializes AH only; retain raw unspecified input-field loads at the foreign boundary, then read fully produced outputs. Block28 bytes, ECX8/EDX12; normal centiseconds0..8639999 and single-midnight adjustment. Preserve both volatile start reads. |
 | [Common initialization](../src/runtime/rtcommon.c) | Retain unconditional growth-quantum publication, the exact hosted-result check and native CODE endpoint lock ordering. |
@@ -56,5 +57,6 @@ Counts below are instruction bytes per applicable release, not restored C. Exact
 | `rtdebug` | 13 | Breakpoint message pushes/INT3/marker jump and returning stack cleanup; marker6 bytes is data. |
 | `rtcommon` | 33 | Relocated immediate range subtraction, native register packing and DPMI lock/carry boundary. |
 | `rtenable` | 1 | STI only; preserve native direction flag and delayed interrupt recognition through RET. |
+| `gustimer` | 92 | Four20-byte FLAGS/semaphore/handler handoffs and six2-byte POPF16 restores. |
 
 Raw boundaries must preserve known returning/faulting continuations. A nullable machine store is not permission to dereference NULL in C. Paired stack operations require balanced paths and proof that no C stack access uses a stale ESP. Private getters are valid only after their actual initialized producer and while every consumed bit remains intact. Changed source requires re-auditing the complete context, not just refreshing hashes.
