@@ -11,6 +11,8 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## CRT
 
+- **Pentium FDIV check,85 bytes** - C +`/fpi87`; correct-threshold82-byte baseline in `work/omf-chipbug/src/chipbug.c`. Ordinary constants fold the hardware check to RET; explicit word initialization retains the test and native1e-8 threshold, but volatile members change cached x87 operations to memory operands. Need observable initialization with cacheable arithmetic, preserving the4195835/3145727 operand representations and original startup record; the three-variant group is stopped.
+
 - **Init/fini priority dispatcher,154 bytes** - C; `work/omf-initrtn/first.log`,168-byte candidate. Native save order and EDX priority/end lifetimes differ; packed6-byte tables have9 init/2 fini records, NULL callbacks are skipped, and finalization still marks records above its upper priority as processed. A separate `work/feature-naked/` trial rejects `__declspec(naked)` with E1169. Need a supported complete-section frame/callback representation; no partial wrapper registration or invented clobbers.
 
 - **Environment initializer,212 bytes** - C; `work/omf-envp/`. Far-pointer trial215 adds segment reloads; the204-byte based-pointer baseline (`variants/second/`) keeps its selector in SI instead of native FS and changes count/byte scheduling. An explicit `__segment` FS return is E1121, so that trial has no valid object. Need a supported selector lifetime, then prove stable environment storage and both allocation/copy extents before registration.
