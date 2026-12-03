@@ -58,6 +58,12 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## Audio and shared utilities
 
+- **GUS interrupt services,250 bytes** - A +`/of+`; valid235-byte baseline in `work/omf-gusirq/variants/first/` reproduces the interrupt frames and semaphore loops. IRQ AX-to-EAX promotion plus ES=DS setup reports250 bytes but fails E1122 for an ES clobber; a third trial confirms Watcom10.5 rejects `__asm` blocks. Need a supported truthful segment contract; the failed compile is not an exact object.
+
+- **Digital position,331 bytes** - A +`/of+`; `work/omf-digpos/variants/first/` retains the317-byte baseline; lifetime/port refinements emit357/357. Native EDI voice pointer, EBX/ESI read copies and command scheduling still differ; voice and selected-buffer producer bounds remain open. Need natural register lifetimes and verified index producers before registration.
+
+- **Waveform update,333 bytes** - A +`/of+`; `work/omf-wave/`,316-byte baseline in `variants/first/`. Three variants316/338/322 still differ in AH/EDX lifetimes, field-store order and the two rate reads; removing `/or` gives322, without fixing those contracts. Candidate table lookup and DIV remain machine boundaries; `reset_ultra` has a14..32 clamp, but the voice-count BSS starts0 and initialization/alias coverage remains open (`voice-domain-lead.json`). Reset callees preserve ECX, but startup ordering and aliases still need proof; getter-based or partial-stage matches do not qualify.
+
 - **GUS timer entry handoffs,80 authored bytes** - Accepted `gustimer` retains four20-byte FLAGS/semaphore/handler handoffs. Ordinary C setup hoists registration operands before the semaphore call (`work/omf-gustimer/variants/first/`); need real post-entry dependencies before shrinking those blocks, preserving every returning path.
 
 - **Math utilities,527 bytes** - `/5r /s /ot /ol /or /bt=dos /mf /r`; `work/omf-mathutil/`. Explicit wrap arithmetic and XOR-swap operand order make complete FindDistance2D/3D exact, but three whole-section trials emit523/532/532 bytes; best-size baseline is `variants/first/`, matching simpler functions are in `variants/second/`. HP still schedules SAR/partial-sum LEA differently; angle spills the opposite absolute operand and retains EDX for the result, while a root end label alone does not emit the native NOP. Need independent compiler/intrinsic scheduling evidence and native end-label provenance; no filler, partial registration or C credit.
