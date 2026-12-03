@@ -9929,5 +9929,224 @@
         }
       }
     }
+  },
+  {
+    "name": "mactmath",
+    "source": "math/mactmath",
+    "flags": "/5r /s /ot /ol /or /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "54f290360b9fe86ccafd9bc7f1a1cd1ba58001efa3927c9aaeb3a24fffa74e4b",
+          "section": 1
+        },
+        "address": 648448,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            91
+          ],
+          [
+            92,
+            87
+          ],
+          [
+            180,
+            162
+          ],
+          [
+            344,
+            183
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/math/mactmath.c": "29eb51980ec72507bc34c7ab81d79962ab19618203f3f3fe1182e8393f8f3701"
+          },
+          "declarations": {
+            "src/math/mactmath.c:absolute": "eca9efde1c67575e3a687268e5998c1e8bf7d03ab1a5dfeb710ebc1e0d36c675",
+            "src/math/mactmath.c:rounded_mul": "e27fb95ec68656195f4799f3c7eda641dd9b44fec0a315ecd3a322eaa374d3da",
+            "src/math/mactmath.c:ratio16": "6444e34c368db51f09ef7e77223d81c2ac738f114cce5c96a6dcb0ab76e1329f",
+            "src/math/mactmath.c:root16": "26886ff90ca48b9c8802a8ce5613d7350f6cdda4645540e9227311640f20b2ed"
+          },
+          "code_sha256": "e75a03e49d1b565dcab3b15bc7022f7f64d0d3be2db2e833bb1df16a86d6175e",
+          "ranges": [
+            {
+              "offset": 7,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 18,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 100,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 111,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 122,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 195,
+              "bytes": "f7eb050080000083d2000facd010",
+              "declaration": "src/math/mactmath.c:rounded_mul"
+            },
+            {
+              "offset": 218,
+              "bytes": "f7eb050080000083d2000facd010",
+              "declaration": "src/math/mactmath.c:rounded_mul"
+            },
+            {
+              "offset": 240,
+              "bytes": "f7eb050080000083d2000facd010",
+              "declaration": "src/math/mactmath.c:rounded_mul"
+            },
+            {
+              "offset": 256,
+              "bytes": "31c0bb0000004089ca29da721129c2720d89d1d1e809d8c1eb0275eb7407d1e8c1eb0275e2bb00400000c1e010c1e11089ca29da721129c2720d89d1d1e809d8c1eb0275ebeb07d1e8c1eb0275e290",
+              "declaration": "src/math/mactmath.c:root16"
+            },
+            {
+              "offset": 370,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 381,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 401,
+              "bytes": "990fa4c210c1e010f7fb",
+              "declaration": "src/math/mactmath.c:ratio16"
+            },
+            {
+              "offset": 499,
+              "bytes": "f7eb050080000083d2000facd010",
+              "declaration": "src/math/mactmath.c:rounded_mul"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "54f290360b9fe86ccafd9bc7f1a1cd1ba58001efa3927c9aaeb3a24fffa74e4b",
+          "section": 1
+        },
+        "address": 637376,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            91
+          ],
+          [
+            92,
+            87
+          ],
+          [
+            180,
+            162
+          ],
+          [
+            344,
+            183
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/math/mactmath.c": "29eb51980ec72507bc34c7ab81d79962ab19618203f3f3fe1182e8393f8f3701"
+          },
+          "declarations": {
+            "src/math/mactmath.c:absolute": "eca9efde1c67575e3a687268e5998c1e8bf7d03ab1a5dfeb710ebc1e0d36c675",
+            "src/math/mactmath.c:rounded_mul": "e27fb95ec68656195f4799f3c7eda641dd9b44fec0a315ecd3a322eaa374d3da",
+            "src/math/mactmath.c:ratio16": "6444e34c368db51f09ef7e77223d81c2ac738f114cce5c96a6dcb0ab76e1329f",
+            "src/math/mactmath.c:root16": "26886ff90ca48b9c8802a8ce5613d7350f6cdda4645540e9227311640f20b2ed"
+          },
+          "code_sha256": "e75a03e49d1b565dcab3b15bc7022f7f64d0d3be2db2e833bb1df16a86d6175e",
+          "ranges": [
+            {
+              "offset": 7,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 18,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 100,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 111,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 122,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 195,
+              "bytes": "f7eb050080000083d2000facd010",
+              "declaration": "src/math/mactmath.c:rounded_mul"
+            },
+            {
+              "offset": 218,
+              "bytes": "f7eb050080000083d2000facd010",
+              "declaration": "src/math/mactmath.c:rounded_mul"
+            },
+            {
+              "offset": 240,
+              "bytes": "f7eb050080000083d2000facd010",
+              "declaration": "src/math/mactmath.c:rounded_mul"
+            },
+            {
+              "offset": 256,
+              "bytes": "31c0bb0000004089ca29da721129c2720d89d1d1e809d8c1eb0275eb7407d1e8c1eb0275e2bb00400000c1e010c1e11089ca29da721129c2720d89d1d1e809d8c1eb0275ebeb07d1e8c1eb0275e290",
+              "declaration": "src/math/mactmath.c:root16"
+            },
+            {
+              "offset": 370,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 381,
+              "bytes": "9931d029d0",
+              "declaration": "src/math/mactmath.c:absolute"
+            },
+            {
+              "offset": 401,
+              "bytes": "990fa4c210c1e010f7fb",
+              "declaration": "src/math/mactmath.c:ratio16"
+            },
+            {
+              "offset": 499,
+              "bytes": "f7eb050080000083d2000facd010",
+              "declaration": "src/math/mactmath.c:rounded_mul"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
