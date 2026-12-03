@@ -9354,5 +9354,76 @@
         ]
       }
     }
+  },
+  {
+    "name": "useropts",
+    "source": "audio/useropts",
+    "flags": "/omaxnet /zp4 /5r /s /bt=dos /mf /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "0ef0bb2153c66ab0e54cffd9b44eeac644294a1c8cd0b4bbf70c2873920797f1",
+          "section": 1
+        },
+        "address": 557392,
+        "section": 1,
+        "bindings": {
+          "__argc": [
+            3,
+            82012
+          ],
+          "__argv": [
+            3,
+            82016
+          ],
+          "stricmp_": [
+            1,
+            604952
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            95
+          ],
+          [
+            96,
+            99
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "0ef0bb2153c66ab0e54cffd9b44eeac644294a1c8cd0b4bbf70c2873920797f1",
+          "section": 1
+        },
+        "address": 546320,
+        "section": 1,
+        "bindings": {
+          "__argc": [
+            3,
+            82172
+          ],
+          "__argv": [
+            3,
+            82176
+          ],
+          "stricmp_": [
+            1,
+            593880
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            95
+          ],
+          [
+            96,
+            99
+          ]
+        ]
+      }
+    }
   }
 ]
