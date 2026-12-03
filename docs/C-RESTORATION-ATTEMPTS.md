@@ -11,6 +11,9 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## CRT
 
+- **Near malloc,227 bytes** - C; `work/omf-malloc/`, first227-byte baseline in `variants/first/`. The apparent EBP zero is a relocated heap-head address used by FP_SEG; scoped rounding, bottom-tested traversal and `__saveregs` +`/ol` give216, still missing native ES/FS/GS saves and changing rounding/callback scheduling. Need the original segment-preservation ABI/prologue and real rounded-size lifetime; do not invent segment clobbers, and qualify owned DATA before registration.
+- **Text write,469 bytes** - C; `work/omf-write/`, `variants/second/` has the482-byte candidate. Frame/local/parameter-home trials emit489/482/488: native has24-byte locals plus three pushed inputs; volatile parameters reload the first handle, while saved locals allocate36 bytes and MOV stores. Stop this group; need natural input homes and exact state offsets, then verify every private EAX seed, dynamic-buffer bound and returning stack-overflow continuation before registration.
+
 - **DOS vector lookup,50 bytes** - C profile; `work/omf-getvec/`, with `variants/first/` the55-byte baseline. Signed extender checks, selector return and exact interrupt encoding are recovered, but three allocation trials emit55/56/56 bytes: command merges in EDX, adding transfers instead of native EAX/AH construction. Need a real command/index lifetime or compiler phi-allocation clue; repeated EAX identities do not reserve the register.
 
 - **Interrupt enable,2 bytes** - `_enable` emits STI/CLD/RET rather than native STI/RET; `_disable` already qualifies separately. Need documented compiler support for the native sequence, not a fake empty operation.

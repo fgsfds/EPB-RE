@@ -17,7 +17,7 @@ Latest conversion: complete105-byte common-init runtime section,72 C +33 authore
 
 ## Resume points
 
-- [Failed attempts](C-RESTORATION-ATTEMPTS.md): read before another compiler group. Mathutil has two exact simpler functions but a mismatching complete section; DOS vector lookup still adds command-register transfers.
+- [Failed attempts](C-RESTORATION-ATTEMPTS.md): read before another compiler group. Near-malloc segment preservation and text-write parameter homes remain unqualified; see their saved baselines and open correctness checks.
 - [Shared engine](BUILD-SOURCE-REFERENCES.md): 148 source rewrites, exact research compile, **zero registered credit**. Main gates are native worklist overflow representation, remaining arithmetic/memory/caller/initialization review and complete authored-site accounting.
 
-[Timing history](C-RESTORATION-HISTORY.json) retains timestamps and C totals for future estimates. Use three completed intervals, including zero-credit research; if gain is zero, expand backward through the last positive conversion. Subtract recorded pauses only. The last estimate was 65.2 continuous active days, highly uncertain; recompute after completed restoration or research intervals rather than treating it as a deadline.
+[Timing history](C-RESTORATION-HISTORY.json) retains timestamps and C totals for future estimates. Use three completed intervals, including zero-credit research; if gain is zero, expand backward through the last positive conversion. Subtract recorded pauses only. The last estimate was 79.0 continuous active days, highly uncertain; recompute after completed restoration or research intervals rather than treating it as a deadline.
