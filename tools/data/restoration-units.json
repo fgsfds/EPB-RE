@@ -10414,7 +10414,7 @@
         ],
         "inline_assembly": {
           "sources": {
-            "src/game/penttime.c": "f8b59d20de68fc75cf16db8808d1c6d4693b0cdf0c9d038c9210b9db920dc623"
+            "src/game/penttime.c": "50010decf00afabd2a8668f9c6c19918ee00fceaa58c0836b5d0759b14cd3990"
           },
           "declarations": {
             "src/game/penttime.c:begin_scaled_word": "f6d96d1f9b97b7cc72b29ad0031763c923ff21338d1eb256f9bd7bb2bd88d3f8",
@@ -10548,7 +10548,7 @@
         ],
         "inline_assembly": {
           "sources": {
-            "src/game/penttime.c": "f8b59d20de68fc75cf16db8808d1c6d4693b0cdf0c9d038c9210b9db920dc623"
+            "src/game/penttime.c": "50010decf00afabd2a8668f9c6c19918ee00fceaa58c0836b5d0759b14cd3990"
           },
           "declarations": {
             "src/game/penttime.c:begin_scaled_word": "f6d96d1f9b97b7cc72b29ad0031763c923ff21338d1eb256f9bd7bb2bd88d3f8",
