@@ -55,5 +55,6 @@ Counts below are instruction bytes per applicable release, not restored C. Exact
 | `rtdfile` | 33 | BX partial transfers, XCHG, INT/carry CALLs, commit CLC and conditional raw store. |
 | `rtdebug` | 13 | Breakpoint message pushes/INT3/marker jump and returning stack cleanup; marker6 bytes is data. |
 | `rtcommon` | 33 | Relocated immediate range subtraction, native register packing and DPMI lock/carry boundary. |
+| `rtenable` | 1 | STI only; preserve native direction flag and delayed interrupt recognition through RET. |
 
 Raw boundaries must preserve known returning/faulting continuations. A nullable machine store is not permission to dereference NULL in C. Paired stack operations require balanced paths and proof that no C stack access uses a stale ESP. Private getters are valid only after their actual initialized producer and while every consumed bit remains intact. Changed source requires re-auditing the complete context, not just refreshing hashes.

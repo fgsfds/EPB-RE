@@ -8559,5 +8559,68 @@
         }
       }
     }
+  },
+  {
+    "name": "rtenable",
+    "source": "runtime/rtenable",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "source": "remaining_runtime",
+        "address": 671402,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            2
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtenable.c": "d2f8ecb0d111ef7e8ec7f2d15220ce649f7d01ba9503e4b07091800f4eb98e7b"
+          },
+          "declarations": {
+            "src/runtime/rtenable.c:set_interrupt_flag": "b4855cf43652380466bbb5590b436a1ebd12cf3f9f155f6031c3a23678af99d7"
+          },
+          "code_sha256": "250eacd2a331a3eabd1449122661231d5a8f533098398c3872ee34f183516742",
+          "ranges": [
+            {
+              "offset": 0,
+              "bytes": "fb",
+              "declaration": "src/runtime/rtenable.c:set_interrupt_flag"
+            }
+          ]
+        }
+      },
+      "update": {
+        "source": "remaining_runtime",
+        "address": 660330,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            2
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtenable.c": "d2f8ecb0d111ef7e8ec7f2d15220ce649f7d01ba9503e4b07091800f4eb98e7b"
+          },
+          "declarations": {
+            "src/runtime/rtenable.c:set_interrupt_flag": "b4855cf43652380466bbb5590b436a1ebd12cf3f9f155f6031c3a23678af99d7"
+          },
+          "code_sha256": "250eacd2a331a3eabd1449122661231d5a8f533098398c3872ee34f183516742",
+          "ranges": [
+            {
+              "offset": 0,
+              "bytes": "fb",
+              "declaration": "src/runtime/rtenable.c:set_interrupt_flag"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
