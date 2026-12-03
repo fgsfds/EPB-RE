@@ -10148,5 +10148,152 @@
         }
       }
     }
+  },
+  {
+    "source": "runtime/rtfwrite",
+    "name": "rtfwrite",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "519c8aa656bcb3a7140cee2de5a897ae982c7f1771bffba54bf7a6a92dd2b186",
+          "section": 1
+        },
+        "address": 668143,
+        "section": 1,
+        "bindings": {
+          "store_errno_": [
+            1,
+            613706
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            618544
+          ],
+          "write_descriptor_": [
+            1,
+            618663
+          ],
+          "errno_address_": [
+            1,
+            608183
+          ],
+          "flush_buffered_stream_": [
+            1,
+            612949
+          ],
+          "write_character_": [
+            1,
+            613537
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            448
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/crtfile.h": "51473db55feeb75b66b19e09368d779d7bb98d5795f4307d3d99f717474e54c3",
+            "src/runtime/crtstrm.h": "5f9b6efa235bf849ac94248ef67189d561060125172e578d0b570f2d5484fe0e",
+            "src/runtime/rtfwrite.c": "a503b0345ac3d5c7a5528ba8a449a0cbfdc15439a8704f9f60198a6a2f6bcc7e"
+          },
+          "declarations": {
+            "src/runtime/rtfwrite.c:copy_forward": "1fb14397ce9930fd98ab422cf0e38b9ddb3a24216aea1cbbcba29cdae6c900df",
+            "src/runtime/rtfwrite.c:prepare_quotient": "ed1527f09dabb5f03206382d1a4c96a28b1ecd7ea7c475ce4187d8b92807ed89",
+            "src/runtime/rtfwrite.c:divide_words": "16eb53c547701cdb531e9210c26b04194104f67bb4013cd5738e1beaa53129fd"
+          },
+          "code_sha256": "8838d408e91b62bb65e9b426a19975f85f7422230016d95ec8dfe42e0168f37a",
+          "ranges": [
+            {
+              "offset": 201,
+              "bytes": "068cd88ec05789c8c1e902f2a58ac880e103f2a45f07",
+              "declaration": "src/runtime/rtfwrite.c:copy_forward"
+            },
+            {
+              "offset": 428,
+              "bytes": "31d209c3",
+              "declaration": "src/runtime/rtfwrite.c:prepare_quotient"
+            },
+            {
+              "offset": 439,
+              "bytes": "f7f1",
+              "declaration": "src/runtime/rtfwrite.c:divide_words"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "519c8aa656bcb3a7140cee2de5a897ae982c7f1771bffba54bf7a6a92dd2b186",
+          "section": 1
+        },
+        "address": 657057,
+        "section": 1,
+        "bindings": {
+          "store_errno_": [
+            1,
+            602634
+          ],
+          "allocate_stream_buffer_": [
+            1,
+            607472
+          ],
+          "write_descriptor_": [
+            1,
+            607591
+          ],
+          "errno_address_": [
+            1,
+            597111
+          ],
+          "flush_buffered_stream_": [
+            1,
+            601877
+          ],
+          "write_character_": [
+            1,
+            602465
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            448
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/crtfile.h": "51473db55feeb75b66b19e09368d779d7bb98d5795f4307d3d99f717474e54c3",
+            "src/runtime/crtstrm.h": "5f9b6efa235bf849ac94248ef67189d561060125172e578d0b570f2d5484fe0e",
+            "src/runtime/rtfwrite.c": "a503b0345ac3d5c7a5528ba8a449a0cbfdc15439a8704f9f60198a6a2f6bcc7e"
+          },
+          "declarations": {
+            "src/runtime/rtfwrite.c:copy_forward": "1fb14397ce9930fd98ab422cf0e38b9ddb3a24216aea1cbbcba29cdae6c900df",
+            "src/runtime/rtfwrite.c:prepare_quotient": "ed1527f09dabb5f03206382d1a4c96a28b1ecd7ea7c475ce4187d8b92807ed89",
+            "src/runtime/rtfwrite.c:divide_words": "16eb53c547701cdb531e9210c26b04194104f67bb4013cd5738e1beaa53129fd"
+          },
+          "code_sha256": "8838d408e91b62bb65e9b426a19975f85f7422230016d95ec8dfe42e0168f37a",
+          "ranges": [
+            {
+              "offset": 201,
+              "bytes": "068cd88ec05789c8c1e902f2a58ac880e103f2a45f07",
+              "declaration": "src/runtime/rtfwrite.c:copy_forward"
+            },
+            {
+              "offset": 428,
+              "bytes": "31d209c3",
+              "declaration": "src/runtime/rtfwrite.c:prepare_quotient"
+            },
+            {
+              "offset": 439,
+              "bytes": "f7f1",
+              "declaration": "src/runtime/rtfwrite.c:divide_words"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

@@ -64,5 +64,6 @@ Counts below are instruction bytes per applicable release, not restored C. Exact
 | [Substring search](../src/runtime/rtsearch.c) | 17 | Sequential comparison stops on a short suffix's NUL; no full-pattern C span is assumed. |
 | [MACT utilities](../src/game/mactutil.c) | 31 | Fault-preserving signed division and four indirect callback ABI handoffs. |
 | [MACT fixed math](../src/math/mactmath.c) | 180 | Wrapped absolute, rounded product, faulting ratio and the two-stage root from preserved headers. |
+| [Buffered write](../src/runtime/rtfwrite.c) | 28 | Overlap-preserving forward copy and native flag-merge/division scheduling. |
 
 Raw boundaries must preserve known returning/faulting continuations. A nullable machine store is not permission to dereference NULL in C. Paired stack operations require balanced paths and proof that no C stack access uses a stale ESP. Private getters are valid only after their actual initialized producer and while every consumed bit remains intact. Changed source requires re-auditing the complete context, not just refreshing hashes.
