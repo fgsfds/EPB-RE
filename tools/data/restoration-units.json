@@ -8250,5 +8250,122 @@
         }
       }
     }
+  },
+  {
+    "name": "rtdebug",
+    "source": "runtime/rtdebug",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "8191b3f9e465c5d2b493a569ae7f22781d29ff31fa1e26891a49c93912152526",
+          "section": 1
+        },
+        "address": 692720,
+        "section": 1,
+        "bindings": {
+          "___WD_Present": [
+            3,
+            83100
+          ],
+          "@segment:_DATA": [
+            3,
+            83100
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            20
+          ],
+          [
+            26,
+            12
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtdebug.c": "cc1ace2021a7da1a27f6aab1b385d6129aa945e3ce4e956309d3e7d86403c344"
+          },
+          "declarations": {
+            "src/runtime/rtdebug.c:debugger_trap": "a1ebfeca5e5ef19f8ff93f40837568944fa5bc32e05486d55540f9c8b676126a"
+          },
+          "code_sha256": "ec8f41fc80e1b5d312bee16156fa6db10587386f6e50d4cecea5b82059ea8fd0",
+          "ranges": [
+            {
+              "offset": 15,
+              "bytes": "5250cceb06",
+              "declaration": "src/runtime/rtdebug.c:debugger_trap"
+            },
+            {
+              "offset": 26,
+              "bytes": "b80100000083c408",
+              "declaration": "src/runtime/rtdebug.c:debugger_trap"
+            }
+          ]
+        },
+        "data_sections": [
+          {
+            "section": 4,
+            "omf_section": 4
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "8191b3f9e465c5d2b493a569ae7f22781d29ff31fa1e26891a49c93912152526",
+          "section": 1
+        },
+        "address": 681648,
+        "section": 1,
+        "bindings": {
+          "___WD_Present": [
+            3,
+            83260
+          ],
+          "@segment:_DATA": [
+            3,
+            83260
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            20
+          ],
+          [
+            26,
+            12
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtdebug.c": "cc1ace2021a7da1a27f6aab1b385d6129aa945e3ce4e956309d3e7d86403c344"
+          },
+          "declarations": {
+            "src/runtime/rtdebug.c:debugger_trap": "a1ebfeca5e5ef19f8ff93f40837568944fa5bc32e05486d55540f9c8b676126a"
+          },
+          "code_sha256": "ec8f41fc80e1b5d312bee16156fa6db10587386f6e50d4cecea5b82059ea8fd0",
+          "ranges": [
+            {
+              "offset": 15,
+              "bytes": "5250cceb06",
+              "declaration": "src/runtime/rtdebug.c:debugger_trap"
+            },
+            {
+              "offset": 26,
+              "bytes": "b80100000083c408",
+              "declaration": "src/runtime/rtdebug.c:debugger_trap"
+            }
+          ]
+        },
+        "data_sections": [
+          {
+            "section": 4,
+            "omf_section": 4
+          }
+        ]
+      }
+    }
   }
 ]

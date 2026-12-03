@@ -11,6 +11,8 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## CRT
 
+- **DOS vector lookup,50 bytes** - C profile; `work/omf-getvec/`, with `variants/first/` the55-byte baseline. Signed extender checks, selector return and exact interrupt encoding are recovered, but three allocation trials emit55/56/56 bytes: command merges in EDX, adding transfers instead of native EAX/AH construction. Need a real command/index lifetime or compiler phi-allocation clue; repeated EAX identities do not reserve the register.
+
 - **Interrupt enable,2 bytes** - `_enable` emits STI/CLD/RET rather than native STI/RET; `_disable` already qualifies separately. Need documented compiler support for the native sequence, not a fake empty operation.
 - **frexp,111 bytes** - C +`/fpi87`. Keep `work/omf-frexp/baseline-111.c`: masked halfword widening, extension placement and final x87 load/output-store schedule differ. Later lifetime/frame groups also fail. Need natural typed exponent/sign lifetimes; a compiler DWORD load within the valid eight-byte union is not itself a source overread.
 - **modf,25 bytes** - C +`/fpi87`, `work/omf-modf/`. External `__CHP`, an inline CALL boundary, and truthful no-observable-memory annotations all emit46 bytes: EDX save, integral spill, input reload and output store before FSUB. Native keeps both x87 values live and stores afterward. Need documented live-x87-stack/operand behavior; do not repeat call/nomemory variants or ignore exception/store order.
