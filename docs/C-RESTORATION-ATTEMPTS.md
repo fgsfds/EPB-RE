@@ -49,6 +49,8 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## Game
 
+- **Double-vector math,735 bytes** - `work/omf-vector/`, second/third variants retain exact first216 bytes; complete trials emit657/894/698 bytes. `/5r /om` plus the native EAX-only scratch accessor recovers sqrt handling; memcpy and aggregate-union snapshots instead introduce string copies, extra saves and24-byte cross-product locals versus native16. Need scalar representation transfers preserving the native floating-point/alias order and rotation temporary layout; no prefix credit.
+
 - **Update sound-sprite scan,395 instruction bytes** - G; `work/round5/variants/`. Hidden owner overwrites ECX counter or a flag load overwrites EDX owner. 396-byte volatile variant uses MOV/TEST instead of memory CMP; ordinary locals give361 with different frame. Need actual owner/counter/flag liveness, not register getters treated as storage.
 - **Player sound dispatch,196 bytes** - G; `work/player-sound/`, `work/player-arms/`. Switch158 prunes no-sound tiles;186 starts comparison0xa46 instead of0x7fd; ordered guards221 add comparisons. Need original comparison-tree selection without artificial side effects.
 - **Sprite draw wrapper,164 bytes** - G; `work/draw-sprite/`. Same-size candidate reads AH flag/sign-extends angle too early; branch-local ECX form161 swaps saved x/y at+7. Need genuine input/angle-call lifetimes without an addressable temporary.
