@@ -9247,5 +9247,112 @@
         ]
       }
     }
+  },
+  {
+    "name": "rtchip",
+    "source": "runtime/rtchip",
+    "flags": "/4r /s /or /bt=dos /ms /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "806247baa3935a7b105eb5d311c988493e79301ac5399cc45c601ac94dbc22b2",
+          "section": 1
+        },
+        "address": 706738,
+        "section": 1,
+        "bindings": {
+          "__real87": [
+            3,
+            82797
+          ],
+          "@segment:CONST": [
+            3,
+            30996
+          ],
+          "___chipbug": [
+            3,
+            83064
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            85
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtchip.c": "108496ceb831d02e166ba24f2a1ae54bd5970edb832eead7fddf9f4dac659947"
+          },
+          "declarations": {
+            "src/runtime/rtchip.c:hardware_residual": "24a7efcb44a23d058b8d7b26aa24409fad157cd12b89913f9a5c9384bc290136"
+          },
+          "code_sha256": "deeaabe1377a7d4b873641b0ebe0f7385fe40080c8fa9f8ab31023ce095763d4",
+          "ranges": [
+            {
+              "offset": 46,
+              "bytes": "dd442408d9c0dd0424d9c9d8f1dec9dee9",
+              "declaration": "src/runtime/rtchip.c:hardware_residual"
+            }
+          ]
+        },
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "806247baa3935a7b105eb5d311c988493e79301ac5399cc45c601ac94dbc22b2",
+          "section": 1
+        },
+        "address": 695666,
+        "section": 1,
+        "bindings": {
+          "__real87": [
+            3,
+            82957
+          ],
+          "@segment:CONST": [
+            3,
+            31032
+          ],
+          "___chipbug": [
+            3,
+            83224
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            85
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtchip.c": "108496ceb831d02e166ba24f2a1ae54bd5970edb832eead7fddf9f4dac659947"
+          },
+          "declarations": {
+            "src/runtime/rtchip.c:hardware_residual": "24a7efcb44a23d058b8d7b26aa24409fad157cd12b89913f9a5c9384bc290136"
+          },
+          "code_sha256": "deeaabe1377a7d4b873641b0ebe0f7385fe40080c8fa9f8ab31023ce095763d4",
+          "ranges": [
+            {
+              "offset": 46,
+              "bytes": "dd442408d9c0dd0424d9c9d8f1dec9dee9",
+              "declaration": "src/runtime/rtchip.c:hardware_residual"
+            }
+          ]
+        },
+        "data_sections": [
+          {
+            "section": 2,
+            "omf_section": 2
+          }
+        ]
+      }
+    }
   }
 ]

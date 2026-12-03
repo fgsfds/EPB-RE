@@ -11,7 +11,7 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## CRT
 
-- **Pentium FDIV check,85 bytes** - C +`/fpi87`; correct-threshold82-byte baseline in `work/omf-chipbug/src/chipbug.c`. Ordinary constants fold the hardware check to RET; explicit word initialization retains the test and native1e-8 threshold, but volatile members change cached x87 operations to memory operands. Need observable initialization with cacheable arithmetic, preserving the4195835/3145727 operand representations and original startup record; the three-variant group is stopped.
+- **Pentium FDIV calculation,17 authored bytes** - Accepted `rtchip` retains the cached x87 arithmetic; pure-C82-byte baseline is in `work/omf-chipbug/src/chipbug.c`. Ordinary constants fold the check to RET; volatile-member/access variants and size optimization do not recover the native cached sequence. Need hardware-visible initialization with matching cacheable arithmetic; retain the1e-8 threshold and original startup record.
 
 - **Init/fini priority dispatcher,154 bytes** - C; `work/omf-initrtn/first.log`,168-byte candidate. Native save order and EDX priority/end lifetimes differ; packed6-byte tables have9 init/2 fini records, NULL callbacks are skipped, and finalization still marks records above its upper priority as processed. A separate `work/feature-naked/` trial rejects `__declspec(naked)` with E1169. Need a supported complete-section frame/callback representation; no partial wrapper registration or invented clobbers.
 
