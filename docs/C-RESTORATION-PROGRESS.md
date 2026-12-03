@@ -1,6 +1,6 @@
 # Current restoration state
 
-The restoration goal is paused. Last production checkpoint: `63efa776a499992affea07bb8a9c13dfa5bae6f7` ([CI passed](https://github.com/fgsfds/EPB-RE/actions/runs/46996870429)); 85 tests and both pinned executable sizes/hashes/LE records passed. Documentation cleanup adds no C credit or new production acceptance.
+The restoration goal is active. Last production checkpoint: `63efa776a499992affea07bb8a9c13dfa5bae6f7` ([CI passed](https://github.com/fgsfds/EPB-RE/actions/runs/46996870429)); 85 tests and both pinned executable sizes/hashes/LE records passed. Documentation cleanup adds no C credit or new production acceptance.
 
 | Measure | Retail | Update |
 | --- | ---: | ---: |
@@ -17,8 +17,7 @@ Latest conversion: complete46-byte DOS close/commit/open module,13 C +33 authore
 
 ## Resume points
 
-- [Failed attempts](C-RESTORATION-ATTEMPTS.md): read before another compiler group. The final short-BX routing and modf x87 trials did not qualify; production stayed unchanged.
+- [Failed attempts](C-RESTORATION-ATTEMPTS.md): read before another compiler group. Mathutil now has two exact simpler distance functions, but its complete527-byte section still differs; production stays unchanged.
 - [Shared engine](BUILD-SOURCE-REFERENCES.md): 148 source rewrites, exact research compile, **zero registered credit**. Main gates are native worklist overflow representation, remaining arithmetic/memory/caller/initialization review and complete authored-site accounting.
-- Local pause/probe details: `work/paused-restoration-state.json`; scratch is ignored and not guaranteed on another checkout.
 
-[Timing history](C-RESTORATION-HISTORY.json) retains timestamps and C totals for future estimates. Use three completed intervals, including zero-credit research; if gain is zero, expand backward through the last positive conversion. Subtract recorded pauses only. The last estimate was 452.7 continuous active days, highly uncertain; recompute after actual restoration progress rather than treating it as a deadline.
+[Timing history](C-RESTORATION-HISTORY.json) retains timestamps and C totals for future estimates. Use three completed intervals, including zero-credit research; if gain is zero, expand backward through the last positive conversion. Subtract recorded pauses only. The last estimate was 613.6 continuous active days, highly uncertain; recompute after completed restoration or research intervals rather than treating it as a deadline.

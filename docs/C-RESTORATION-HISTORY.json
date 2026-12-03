@@ -31,11 +31,11 @@
     }
   },
   "last_estimate": {
-    "rolling_whole_code_projection_active_days": 452.7,
+    "rolling_whole_code_projection_active_days": 613.6,
     "eta_window_intervals": 3,
-    "eta_anchor_utc": "2026-12-02T23:01:43+00:00",
-    "eta_window_seconds": 2295.0,
-    "eta_window_excluded_pause_seconds": 0,
+    "eta_anchor_utc": "2026-12-02T23:12:35+00:00",
+    "eta_window_seconds": 3111.0,
+    "eta_window_excluded_pause_seconds": 2945.0,
     "eta_window_c_bytes_both_releases": 74
   },
   "eta_limit": "Use three recent completed intervals, including zero-credit research checkpoints. If that window has zero C gain, expand backward through the most recent positive conversion interval. Subtract documented goal pause overlap. Research, integration, exact verification and publication overhead count as active time. Latest zero-throughput intervals have no finite estimate; rolling linear estimates are uncertain and hardware/ABI assembly may be irreducible.",
@@ -45,6 +45,12 @@
       "end_utc": "2026-12-02T15:34:40+00:00",
       "seconds": 51880,
       "basis": "Resume boundary inferred from recorded goal active-time accounting, at one-second resolution."
+    },
+    {
+      "start_utc": "2026-12-02T23:50:47+00:00",
+      "end_utc": "2026-12-03T00:39:52+00:00",
+      "seconds": 2945,
+      "basis": "Explicit pause; resume inferred from first resumed goal active-time delta at one-second resolution."
     }
   ],
   "samples": [
@@ -121,6 +127,7 @@
     {"observed_utc": "2026-12-02T23:01:43+00:00","kind": "research_checkpoint","c_bytes_both_releases": 22797},
     {"observed_utc": "2026-12-02T23:12:35+00:00","kind": "research_checkpoint","c_bytes_both_releases": 22797},
     {"observed_utc": "2026-12-02T23:24:52+00:00","kind": "production_conversion","c_bytes_both_releases": 22845},
-    {"observed_utc": "2026-12-02T23:39:58+00:00","kind": "production_conversion","c_bytes_both_releases": 22871}
+    {"observed_utc": "2026-12-02T23:39:58+00:00","kind": "production_conversion","c_bytes_both_releases": 22871},
+    {"observed_utc": "2026-12-03T00:53:31+00:00","kind": "research_checkpoint","c_bytes_both_releases": 22871}
   ]
 }
