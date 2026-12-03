@@ -10295,5 +10295,280 @@
         }
       }
     }
+  },
+  {
+    "source": "game/penttime",
+    "name": "penttime",
+    "flags": "/omaxnet /oe=1 /zp4 /5r /s /bt=dos /mf /r /fpi87",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "ccc3dee88ecb219a78bbeee349616b3c191156325022be852c071d28f0448cc2",
+          "section": 1
+        },
+        "address": 627904,
+        "section": 1,
+        "bindings": {
+          "PENT_Start_": [
+            2,
+            0
+          ],
+          "PENT_Stop_": [
+            2,
+            22
+          ],
+          "_PENT_timer": [
+            3,
+            2561032
+          ],
+          "PENT_GetTime_": [
+            1,
+            562692
+          ],
+          "TIME_AddTimer_": [
+            1,
+            573048
+          ],
+          "ServiceEvents_": [
+            1,
+            570600
+          ],
+          "PENT_Cycles_": [
+            1,
+            562748
+          ],
+          "@segment:CONST": [
+            3,
+            22344
+          ],
+          "_PENT_megahertz": [
+            3,
+            2561024
+          ],
+          "printf_": [
+            1,
+            599940
+          ],
+          "TIME_RemoveTimer_": [
+            1,
+            573188
+          ],
+          "_PENT_overhead": [
+            3,
+            2561040
+          ],
+          "_PENT_timeh": [
+            3,
+            78112
+          ],
+          "_PENT_timel": [
+            3,
+            78116
+          ],
+          "_pent_constants": [
+            3,
+            22344
+          ],
+          "@segment:_BSS": [
+            3,
+            2561024
+          ]
+        },
+        "data_sections": [
+          {
+            "section": 6,
+            "omf_section": 2
+          }
+        ],
+        "bss_sections": [
+          {
+            "section": 5,
+            "omf_section": 5
+          }
+        ],
+        "instruction_ranges": [
+          [
+            0,
+            324
+          ],
+          [
+            324,
+            20
+          ],
+          [
+            344,
+            5
+          ],
+          [
+            352,
+            26
+          ],
+          [
+            380,
+            69
+          ],
+          [
+            452,
+            75
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/game/penttime.c": "f8b59d20de68fc75cf16db8808d1c6d4693b0cdf0c9d038c9210b9db920dc623"
+          },
+          "declarations": {
+            "src/game/penttime.c:begin_scaled_word": "f6d96d1f9b97b7cc72b29ad0031763c923ff21338d1eb256f9bd7bb2bd88d3f8",
+            "src/game/penttime.c:finish_scaled_word": "809b2b02d81a163080122583c6e77a5d5d031e445efffc5a37ba494d67c69a19"
+          },
+          "code_sha256": "a04d461c4eaa397d81bc7598ad093bbdbbd561756adb9f2b906641057a024cf3",
+          "ranges": [
+            {
+              "offset": 251,
+              "bytes": "df6c2450dc0d3a00000031d2",
+              "declaration": "src/game/penttime.c:begin_scaled_word"
+            },
+            {
+              "offset": 276,
+              "bytes": "dd5c2458df6c2450",
+              "declaration": "src/game/penttime.c:finish_scaled_word"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "ccc3dee88ecb219a78bbeee349616b3c191156325022be852c071d28f0448cc2",
+          "section": 1
+        },
+        "address": 616832,
+        "section": 1,
+        "bindings": {
+          "PENT_Start_": [
+            2,
+            0
+          ],
+          "PENT_Stop_": [
+            2,
+            22
+          ],
+          "_PENT_timer": [
+            3,
+            3156760
+          ],
+          "PENT_GetTime_": [
+            1,
+            551620
+          ],
+          "TIME_AddTimer_": [
+            1,
+            561976
+          ],
+          "ServiceEvents_": [
+            1,
+            559528
+          ],
+          "PENT_Cycles_": [
+            1,
+            551676
+          ],
+          "@segment:CONST": [
+            3,
+            22380
+          ],
+          "_PENT_megahertz": [
+            3,
+            3156752
+          ],
+          "printf_": [
+            1,
+            588868
+          ],
+          "TIME_RemoveTimer_": [
+            1,
+            562116
+          ],
+          "_PENT_overhead": [
+            3,
+            3156768
+          ],
+          "_PENT_timeh": [
+            3,
+            78272
+          ],
+          "_PENT_timel": [
+            3,
+            78276
+          ],
+          "_pent_constants": [
+            3,
+            22380
+          ],
+          "@segment:_BSS": [
+            3,
+            3156752
+          ]
+        },
+        "data_sections": [
+          {
+            "section": 6,
+            "omf_section": 2
+          }
+        ],
+        "bss_sections": [
+          {
+            "section": 5,
+            "omf_section": 5
+          }
+        ],
+        "instruction_ranges": [
+          [
+            0,
+            324
+          ],
+          [
+            324,
+            20
+          ],
+          [
+            344,
+            5
+          ],
+          [
+            352,
+            26
+          ],
+          [
+            380,
+            69
+          ],
+          [
+            452,
+            75
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/game/penttime.c": "f8b59d20de68fc75cf16db8808d1c6d4693b0cdf0c9d038c9210b9db920dc623"
+          },
+          "declarations": {
+            "src/game/penttime.c:begin_scaled_word": "f6d96d1f9b97b7cc72b29ad0031763c923ff21338d1eb256f9bd7bb2bd88d3f8",
+            "src/game/penttime.c:finish_scaled_word": "809b2b02d81a163080122583c6e77a5d5d031e445efffc5a37ba494d67c69a19"
+          },
+          "code_sha256": "a04d461c4eaa397d81bc7598ad093bbdbbd561756adb9f2b906641057a024cf3",
+          "ranges": [
+            {
+              "offset": 251,
+              "bytes": "df6c2450dc0d3a00000031d2",
+              "declaration": "src/game/penttime.c:begin_scaled_word"
+            },
+            {
+              "offset": 276,
+              "bytes": "dd5c2458df6c2450",
+              "declaration": "src/game/penttime.c:finish_scaled_word"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

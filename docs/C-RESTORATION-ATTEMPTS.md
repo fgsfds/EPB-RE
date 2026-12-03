@@ -51,7 +51,7 @@ Common Watcom profiles (individual scratch provenance remains authoritative):
 
 ## Game
 
-- **Pentium timing,527 bytes** - The real sample/conversion/work aggregate in `work/omf-pentframe/` recovers all stack homes, entry offsets, CONST82, BSS24 and the five trailing functions; the sole remaining instruction difference is an early FSTP before four integer instructions. Default public Start/Stop declarations recover native EAX setup; `exact []` had allowed hoisting. The audited x87 handoff in `work/omf-pentbridge/` recovers CODE order but splits the scale constant into a separate section, so DATA ownership/fixups fail; typed64 conversion is rejected by Watcom10.5, and a separate double adds a spill. Both three-variant groups stopped: need independent cache scheduling or constant-section evidence, with no partial registration or fabricated clobbers.
+- **Pentium conversion residual** - `work/omf-pentframe/` preserves the ordinary-C527-byte baseline: native FSTP follows four integer instructions, while C stores early. Typed64 conversion is rejected by Watcom10.5, and a separate double adds a spill (`work/fild-typed-union/`). Need a compiler-supported cached integer-to-x87 expression with that store order before shrinking `penttime`'s paired handoff.
 
 - **MACT heap boundaries,31 authored bytes** - `mactutil` retains7 bytes for fault-preserving IDIV and four6-byte indirect callback calls. The exact whole961-byte source is in `work/omf-utilsafe/`; its977-byte first trial duplicated base loads, while the first961-byte trial moved EAX setup before publishing n. Pure C needs compatible actual callback types and a defined division/fault contract with the same scheduling; do not reintroduce signed wrap or a pointer before the array.
 
