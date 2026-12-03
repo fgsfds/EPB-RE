@@ -9425,5 +9425,74 @@
         ]
       }
     }
+  },
+  {
+    "name": "rtsearch",
+    "source": "runtime/rtsearch",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "0394dfb9d871452ded99a4340ab83cf9bdaf476bd30177ca829dc1fff14a4b6a",
+          "section": 1
+        },
+        "address": 673139,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            190
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtsearch.c": "53187dda9e0971c95c05a21cd4cc4a2a6f5e0526d8fe5f7ae4b27b1181fae521"
+          },
+          "declarations": {
+            "src/runtime/rtsearch.c:compare_candidate": "2e324a0a9b342d60db7a102a08808839f2c6766987cb5b1641ca1cce8fc1448c"
+          },
+          "code_sha256": "163a49d97d0a39664430d28a4098d1afcdeec5bba2d4d1e5418f73e6b9889d03",
+          "ranges": [
+            {
+              "offset": 149,
+              "bytes": "068cd88ec031c0f3a6740519c083d8ff07",
+              "declaration": "src/runtime/rtsearch.c:compare_candidate"
+            }
+          ]
+        }
+      },
+      "update": {
+        "omf": {
+          "sha256": "0394dfb9d871452ded99a4340ab83cf9bdaf476bd30177ca829dc1fff14a4b6a",
+          "section": 1
+        },
+        "address": 662067,
+        "section": 1,
+        "bindings": {},
+        "instruction_ranges": [
+          [
+            0,
+            190
+          ]
+        ],
+        "inline_assembly": {
+          "sources": {
+            "src/runtime/rtsearch.c": "53187dda9e0971c95c05a21cd4cc4a2a6f5e0526d8fe5f7ae4b27b1181fae521"
+          },
+          "declarations": {
+            "src/runtime/rtsearch.c:compare_candidate": "2e324a0a9b342d60db7a102a08808839f2c6766987cb5b1641ca1cce8fc1448c"
+          },
+          "code_sha256": "163a49d97d0a39664430d28a4098d1afcdeec5bba2d4d1e5418f73e6b9889d03",
+          "ranges": [
+            {
+              "offset": 149,
+              "bytes": "068cd88ec031c0f3a6740519c083d8ff07",
+              "declaration": "src/runtime/rtsearch.c:compare_candidate"
+            }
+          ]
+        }
+      }
+    }
   }
 ]
