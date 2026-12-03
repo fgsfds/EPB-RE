@@ -8367,5 +8367,92 @@
         ]
       }
     }
+  },
+  {
+    "name": "rtreall",
+    "source": "runtime/rtreall",
+    "flags": "/4r /s /or /bt=dos /ms /r",
+    "targets": {
+      "retail-1.0": {
+        "omf": {
+          "sha256": "aa52b33f130584f880e8d03e080bf8f1054d75ef26f03c941d448ea5b40799a9",
+          "section": 1
+        },
+        "address": 673757,
+        "section": 1,
+        "bindings": {
+          "_nmalloc_": [
+            1,
+            604404
+          ],
+          "_nfree_": [
+            1,
+            604631
+          ],
+          "_nmsize_": [
+            1,
+            608212
+          ],
+          "_nexpand_": [
+            1,
+            622597
+          ],
+          "__Extender": [
+            3,
+            82962
+          ],
+          "__ReAllocDPMIBlock_": [
+            1,
+            620124
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            158
+          ]
+        ]
+      },
+      "update": {
+        "omf": {
+          "sha256": "aa52b33f130584f880e8d03e080bf8f1054d75ef26f03c941d448ea5b40799a9",
+          "section": 1
+        },
+        "address": 662685,
+        "section": 1,
+        "bindings": {
+          "_nmalloc_": [
+            1,
+            593345
+          ],
+          "_nfree_": [
+            1,
+            593572
+          ],
+          "_nmsize_": [
+            1,
+            597140
+          ],
+          "_nexpand_": [
+            1,
+            611525
+          ],
+          "__Extender": [
+            3,
+            83122
+          ],
+          "__ReAllocDPMIBlock_": [
+            1,
+            609052
+          ]
+        },
+        "instruction_ranges": [
+          [
+            0,
+            158
+          ]
+        ]
+      }
+    }
   }
 ]

@@ -6,37 +6,37 @@
     "retail-1.0": {
       "assembly": 317176,
       "data_or_padding": 5310,
-      "c": 11456,
-      "opaque_code": 318504,
+      "c": 11614,
+      "opaque_code": 318346,
       "authored_inline_assembly": 280,
-      "c_from_omf": 9273,
-      "source_owned_instruction_bytes": 328912,
+      "c_from_omf": 9431,
+      "source_owned_instruction_bytes": 329070,
       "code_and_opaque_bytes": 647416,
-      "assembly_percent_of_source_owned": 96.517002,
+      "assembly_percent_of_source_owned": 96.47066,
       "assembly_percent_of_code_and_opaque": 49.034315,
-      "opaque_percent": 49.196189
+      "opaque_percent": 49.171784
     },
     "update": {
       "assembly": 306299,
       "data_or_padding": 5145,
-      "c": 11453,
-      "opaque_code": 318504,
+      "c": 11611,
+      "opaque_code": 318346,
       "authored_inline_assembly": 282,
-      "c_from_omf": 9300,
-      "source_owned_instruction_bytes": 318034,
+      "c_from_omf": 9458,
+      "source_owned_instruction_bytes": 318192,
       "code_and_opaque_bytes": 636538,
-      "assembly_percent_of_source_owned": 96.398813,
+      "assembly_percent_of_source_owned": 96.350945,
       "assembly_percent_of_code_and_opaque": 48.163817,
-      "opaque_percent": 50.036918
+      "opaque_percent": 50.012097
     }
   },
   "last_estimate": {
-    "rolling_whole_code_projection_active_days": 690.1,
+    "rolling_whole_code_projection_active_days": 119.4,
     "eta_window_intervals": 3,
-    "eta_anchor_utc": "2026-12-02T23:24:52+00:00",
-    "eta_window_seconds": 3026.0,
+    "eta_anchor_utc": "2026-12-02T23:39:58+00:00",
+    "eta_window_seconds": 2896.0,
     "eta_window_excluded_pause_seconds": 2945.0,
-    "eta_window_c_bytes_both_releases": 64
+    "eta_window_c_bytes_both_releases": 354
   },
   "eta_limit": "Use three recent completed intervals, including zero-credit research checkpoints. If that window has zero C gain, expand backward through the most recent positive conversion interval. Subtract documented goal pause overlap. Research, integration, exact verification and publication overhead count as active time. Latest zero-throughput intervals have no finite estimate; rolling linear estimates are uncertain and hardware/ABI assembly may be irreducible.",
   "pauses": [
@@ -129,6 +129,7 @@
     {"observed_utc": "2026-12-02T23:24:52+00:00","kind": "production_conversion","c_bytes_both_releases": 22845},
     {"observed_utc": "2026-12-02T23:39:58+00:00","kind": "production_conversion","c_bytes_both_releases": 22871},
     {"observed_utc": "2026-12-03T00:53:31+00:00","kind": "research_checkpoint","c_bytes_both_releases": 22871},
-    {"observed_utc": "2026-12-03T01:04:23+00:00","kind": "production_conversion","c_bytes_both_releases": 22909}
+    {"observed_utc": "2026-12-03T01:04:23+00:00","kind": "production_conversion","c_bytes_both_releases": 22909},
+    {"observed_utc": "2026-12-03T01:17:19+00:00","kind": "production_conversion","c_bytes_both_releases": 23225}
   ]
 }
